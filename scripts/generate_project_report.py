@@ -234,6 +234,7 @@ add_body(
     "Engineering Tier, (3) Hybrid 2D-CNN + BiLSTM Deep Learning Model Tier, and (4) GIS Decision-Support Presentation Tier."
 )
 
+add_image_safe("art/EarthEngine.png", "Google Earth Engine Multi-Spectral Cloud Processing and Geospatial Extraction Pipeline", width=5.6)
 add_image_safe("docs/images/diagram1_system_architecture.png", "End-to-End System Architecture of the Spatiotemporal Framework", width=5.8)
 
 add_heading_2("5.1 Mathematical Formulations")
@@ -263,6 +264,8 @@ add_bullet("Tensor Construction: ", "Form satellite tensor (Batch x 6 x 8 x 64 x
 add_bullet("Deep Learning Forward Pass: ", "2D-CNN extracts 64-dim spatial representations; BiLSTM integrates spatial and climate features across T=6 time steps; MLP generates failure probability P(Failure).")
 add_bullet("Interactive GIS Rendering: ", "Expose predictions via JSON API to the React 18 client; update choropleth colors, KPI badges, and synchronized trend lines.")
 
+add_image_safe("art/Planning.jpeg", "Procedural Planning, Architectural Flow, and Model Tensor Pipeline Diagram", width=5.4)
+
 # -------------------------------------------------------------
 # CHAPTER 7: SYSTEM IMPLEMENTATION
 # -------------------------------------------------------------
@@ -270,6 +273,9 @@ add_heading_1("7. System Implementation")
 add_body(
     "The system was implemented using Python 3.10 and PyTorch for deep learning training, and modern web technologies for the decision interface."
 )
+
+add_image_safe("art/SatteliteImagerySentinel2.png", "ESA Copernicus Sentinel-2 Multi-Spectral Surface Reflectance Patches across Kharif Windows", width=5.6)
+
 add_heading_2("7.1 Neural Network Architecture")
 add_body(
     "• Spatial CNN: Two consecutive convolutional blocks: Conv2d(8, 32, kernel=3, padding=1) -> BatchNorm2d -> ReLU -> MaxPool2d(2), "
@@ -288,7 +294,7 @@ add_body(
     "learning rate scheduler over 60 epochs."
 )
 
-add_image_safe("art/Screenshot 2026-10-21 014716.png", "Production Interactive React GIS Dashboard Interface with District Risk Map", width=5.6)
+add_image_safe("art/Frontend.jpeg", "Production Interactive React 18 GIS Decision Dashboard Interface with Liquid Glass Theme & Risk Maps", width=5.6)
 
 # -------------------------------------------------------------
 # CHAPTER 8: RESULTS AND ANALYSIS
@@ -299,6 +305,7 @@ add_body(
     "In each fold, one complete Kharif season was held out exclusively for testing while the remaining seasons served as training data."
 )
 
+add_image_safe("art/CropsFiltered.png", "District-Wise Filtered Kharif Rice Statistics, Production Metrics, and Ground Truth Baseline Analysis", width=5.6)
 add_image_safe("docs/images/diagram3_pmfby_baseline.png", "PMFBY 5-Year Rolling Olympic Baseline Comparison and Failure Ground Truth", width=5.6)
 
 add_heading_2("8.1 Comparative Ablation Study")
@@ -339,5 +346,10 @@ add_bullet("[5] ", "Directorate of Economics and Statistics (DES), 'District-wis
 add_bullet("[6] ", "S. Hochreiter and J. Schmidhuber, 'Long Short-Term Memory', Neural Computation, vol. 9, no. 8, pp. 1735–1780, 1997.")
 add_bullet("[7] ", "K. He, X. Zhang, S. Ren, and J. Sun, 'Deep Residual Learning for Image Recognition', in IEEE CVPR, 2016, pp. 770–778.")
 
-doc.save(OUT_PATH)
-print(f"[+] Successfully generated Final PBL Report: {OUT_PATH}")
+try:
+    doc.save(OUT_PATH)
+    print(f"[+] Successfully generated Final PBL Report: {OUT_PATH}")
+except PermissionError:
+    alt_path = OUT_PATH.replace(".docx", "_Enhanced.docx")
+    doc.save(alt_path)
+    print(f"[!] File currently open in Word. Saved updated report with new images to: {alt_path}")
