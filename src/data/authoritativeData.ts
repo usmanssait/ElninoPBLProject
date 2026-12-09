@@ -243,17 +243,17 @@ export function getJoinedObservation(
       year,
       cropYearStr,
       crop: cropFilter,
-      rainfallMm: imd ? imd.kharifRainfallMm : null,
-      yieldTonnesHa: des ? des.yieldTonnesHa : null,
-      yieldKgHa: des ? des.yieldKgHa : null,
-      baselineYieldTonnesHa: des ? des.districtMeanYieldTonnesHa : null,
-      yieldAnomalyPct: des ? des.yieldAnomalyPct : null,
+      rainfallMm: imd && Number.isFinite(imd.kharifRainfallMm) ? imd.kharifRainfallMm : null,
+      yieldTonnesHa: des && Number.isFinite(des.yieldTonnesHa) ? des.yieldTonnesHa : null,
+      yieldKgHa: des && Number.isFinite(des.yieldKgHa) ? des.yieldKgHa : null,
+      baselineYieldTonnesHa: des && Number.isFinite(des.districtMeanYieldTonnesHa) ? des.districtMeanYieldTonnesHa : null,
+      yieldAnomalyPct: des && Number.isFinite(des.yieldAnomalyPct) ? des.yieldAnomalyPct : null,
       failureEvent: des ? des.cropFailureInitial : null,
       isRiceProducer: cropsGrownHere.includes('Rice'),
       hasDesRecord: des !== undefined,
       hasImdRecord: imd !== undefined,
-      areaHa: des ? des.areaHa : null,
-      productionTonnes: des ? des.productionTonnes : null,
+      areaHa: des && Number.isFinite(des.areaHa) ? des.areaHa : null,
+      productionTonnes: des && Number.isFinite(des.productionTonnes) ? des.productionTonnes : null,
       gridPointsUsed: imd ? imd.gridPointsUsed : null,
       cropsGrownHere,
     };
@@ -286,13 +286,32 @@ export function getJoinedObservation(
   }
 
   // Sort by area descending to find the district's primary cash/food crop
-  const sortedByArea = [...allRecordsForDistrictYear].sort((a, b) => b.areaHa - a.areaHa);
+  const sortedByArea = [...allRecordsForDistrictYear].sort(
+    (a, b) => (Number.isFinite(b.areaHa) ? b.areaHa : 0) - (Number.isFinite(a.areaHa) ? a.areaHa : 0)
+  );
   const dominant = sortedByArea[0];
 
-  // Weighted average anomaly across all crops grown in this district
-  const totalArea = allRecordsForDistrictYear.reduce((acc, r) => acc + r.areaHa, 0);
-  const totalProd = allRecordsForDistrictYear.reduce((acc, r) => acc + r.productionTonnes, 0);
-  const weightedAnomaly = allRecordsForDistrictYear.reduce((acc, r) => acc + r.yieldAnomalyPct * (r.areaHa / totalArea), 0);
+  // Weighted average anomaly across all crops with finite anomaly and positive area
+  const totalArea = allRecordsForDistrictYear.reduce(
+    (acc, r) => acc + (Number.isFinite(r.areaHa) && r.areaHa > 0 ? r.areaHa : 0),
+    0
+  );
+  const totalProd = allRecordsForDistrictYear.reduce(
+    (acc, r) => acc + (Number.isFinite(r.productionTonnes) && r.productionTonnes > 0 ? r.productionTonnes : 0),
+    0
+  );
+  const validAnomalyRecords = allRecordsForDistrictYear.filter(
+    r => Number.isFinite(r.yieldAnomalyPct) && Number.isFinite(r.areaHa) && r.areaHa > 0
+  );
+  const validAnomalyArea = validAnomalyRecords.reduce((acc, r) => acc + r.areaHa, 0);
+  const weightedAnomaly =
+    validAnomalyArea > 0
+      ? Number(
+          validAnomalyRecords
+            .reduce((acc, r) => acc + r.yieldAnomalyPct * (r.areaHa / validAnomalyArea), 0)
+            .toFixed(1)
+        )
+      : null;
   const anyCropFailed = allRecordsForDistrictYear.some(r => r.cropFailureInitial === 1) ? 1 : 0;
 
   return {
@@ -302,11 +321,13 @@ export function getJoinedObservation(
     year,
     cropYearStr,
     crop: dominant.crop,
-    rainfallMm: imd ? imd.kharifRainfallMm : null,
-    yieldTonnesHa: Number((totalProd / totalArea).toFixed(2)),
-    yieldKgHa: Math.round((totalProd / totalArea) * 1000),
-    baselineYieldTonnesHa: dominant.districtMeanYieldTonnesHa,
-    yieldAnomalyPct: Number(weightedAnomaly.toFixed(1)),
+    rainfallMm: imd && Number.isFinite(imd.kharifRainfallMm) ? imd.kharifRainfallMm : null,
+    yieldTonnesHa: totalArea > 0 ? Number((totalProd / totalArea).toFixed(2)) : null,
+    yieldKgHa: totalArea > 0 ? Math.round((totalProd / totalArea) * 1000) : null,
+    baselineYieldTonnesHa: Number.isFinite(dominant.districtMeanYieldTonnesHa)
+      ? dominant.districtMeanYieldTonnesHa
+      : null,
+    yieldAnomalyPct: weightedAnomaly,
     failureEvent: anyCropFailed,
     isRiceProducer: cropsGrownHere.includes('Rice'),
     hasDesRecord: true,

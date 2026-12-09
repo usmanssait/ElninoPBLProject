@@ -16,7 +16,7 @@ export const DistrictRiskMapPage: React.FC = () => {
       {/* Page Header */}
       <div
         className={`flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b ${
-          isDark ? 'border-[#14261F]' : 'border-[#CCD2C4]'
+          isDark ? 'border-[#14261F]' : 'border-[#CBD3C5]'
         }`}
       >
         <div>
@@ -25,10 +25,10 @@ export const DistrictRiskMapPage: React.FC = () => {
               isDark ? 'text-white' : 'text-[#16221B]'
             }`}
           >
-            District Risk &amp; Spatiotemporal Map
+            District Risk Map
           </h1>
           <p className={`text-xs mt-0.5 font-medium ${isDark ? 'text-[#7A9187]' : 'text-[#526458]'}`}>
-            Full-state choropleth inspection across Kharif seasons with layer switches for crop failure events, rainfall, and harvest yield
+            Maharashtra district choropleth map across Kharif seasons with layers for crop failure events, IMD rainfall, and harvest yield
           </p>
         </div>
 
@@ -36,7 +36,7 @@ export const DistrictRiskMapPage: React.FC = () => {
           {/* Layer Switcher */}
           <div
             className={`flex items-center p-1 rounded-xl shadow-xs border ${
-              isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-white border-[#CCD2C4]'
+              isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#EEF1EA] border-[#CBD3C5]'
             }`}
           >
             <button
@@ -45,7 +45,7 @@ export const DistrictRiskMapPage: React.FC = () => {
                 mapLayer === 'historical'
                   ? isDark
                     ? 'bg-[#0E241C] text-[#22C55E] border border-[#22C55E]/40 font-bold shadow-xs'
-                    : 'bg-[#12382B] text-white font-bold shadow-xs'
+                    : 'bg-[#D6EEDD] text-[#15803D] border border-[#7BC496] font-bold shadow-xs'
                   : isDark
                   ? 'text-[#7A9187] hover:text-white'
                   : 'text-[#526458] hover:text-[#16221B]'
@@ -60,7 +60,7 @@ export const DistrictRiskMapPage: React.FC = () => {
                 mapLayer === 'rainfall'
                   ? isDark
                     ? 'bg-[#0E241C] text-[#22C55E] border border-[#22C55E]/40 font-bold shadow-xs'
-                    : 'bg-[#12382B] text-white font-bold shadow-xs'
+                    : 'bg-[#D6EEDD] text-[#15803D] border border-[#7BC496] font-bold shadow-xs'
                   : isDark
                   ? 'text-[#7A9187] hover:text-white'
                   : 'text-[#526458] hover:text-[#16221B]'
@@ -75,7 +75,7 @@ export const DistrictRiskMapPage: React.FC = () => {
                 mapLayer === 'yield'
                   ? isDark
                     ? 'bg-[#0E241C] text-[#22C55E] border border-[#22C55E]/40 font-bold shadow-xs'
-                    : 'bg-[#12382B] text-white font-bold shadow-xs'
+                    : 'bg-[#D6EEDD] text-[#15803D] border border-[#7BC496] font-bold shadow-xs'
                   : isDark
                   ? 'text-[#7A9187] hover:text-white'
                   : 'text-[#526458] hover:text-[#16221B]'

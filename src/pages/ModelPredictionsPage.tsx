@@ -42,7 +42,7 @@ export const ModelPredictionsPage: React.FC = () => {
       {/* Header */}
       <div
         className={`flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b ${
-          isDark ? 'border-[#14261F]' : 'border-[#CCD2C4]'
+          isDark ? 'border-[#14261F]' : 'border-[#CBD3C5]'
         }`}
       >
         <div>
@@ -58,7 +58,7 @@ export const ModelPredictionsPage: React.FC = () => {
               className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold border ${
                 isDark
                   ? 'bg-[#0E241C] text-[#22C55E] border-[#183B2B]'
-                  : 'bg-[#DCE1D4] text-[#12382B] border-[#CCD2C4]'
+                  : 'bg-[#D6EEDD] text-[#15803D] border-[#CBD3C5]'
               }`}
             >
               All-Kharif Multi-Crop Model (17,449 params)
@@ -81,16 +81,16 @@ export const ModelPredictionsPage: React.FC = () => {
         className={`px-4 py-2.5 rounded-xl border flex items-center justify-between gap-3 text-xs font-mono shadow-2xs ${
           isDark
             ? 'bg-[#091410] border-[#14261F] text-[#A3B8AF]'
-            : 'bg-[#EAECE4] border-[#CCD2C4] text-[#16221B]'
+            : 'bg-[#EEF1EA] border-[#CBD3C5] text-[#16221B]'
         }`}
       >
         <div className="flex items-center gap-2.5">
           <span className="w-2.5 h-2.5 rounded-full bg-[#22C55E] shrink-0 animate-pulse" />
           <span>
-            <strong className={isDark ? 'text-[#22C55E]' : 'text-[#12382B]'}>
-              Active Neural Model Inference (Kharif {cropYearStr} — {selectedCrop === 'ALL' ? 'All Kharif Crops Composite' : selectedCrop}):
+            <strong className={isDark ? 'text-[#22C55E]' : 'text-[#15803D]'}>
+              Model Predictions (Kharif {cropYearStr} — {selectedCrop === 'ALL' ? 'All Kharif Crops Composite' : selectedCrop}):
             </strong>{' '}
-            Evaluated from trained PyTorch checkpoint (<code className={`font-bold ${isDark ? 'text-[#22C55E]' : 'text-[#12382B]'}`}>crop_failure_model.pt</code>). Ingests 6 bi-weekly 8-band Sentinel-2 patches ($[B, 6, 8, 32, 32]$) and 10-dimensional temporal vector (IMD rainfall, departure %, ONI anomaly, coverage, and crop-specific one-hot vector).
+            Generated from the trained PyTorch checkpoint (<code className={`font-bold ${isDark ? 'text-[#22C55E]' : 'text-[#15803D]'}`}>crop_failure_model.pt</code>). Uses 6 bi-weekly 8-band Sentinel-2 patches (<code className="font-mono">[B, 6, 8, 32, 32]</code>) and a 10-dimensional temporal vector (IMD rainfall, departure %, ONI anomaly, coverage, and crop one-hot encoding).
           </span>
         </div>
       </div>
@@ -100,7 +100,7 @@ export const ModelPredictionsPage: React.FC = () => {
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div
             className={`p-3.5 rounded-xl border flex items-center justify-between shadow-xs ${
-              isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#E2E6DC] border-[#CCD2C4]'
+              isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#E5EAE0] border-[#CBD3C5]'
             }`}
           >
             <div>
@@ -116,7 +116,7 @@ export const ModelPredictionsPage: React.FC = () => {
 
           <div
             className={`p-3.5 rounded-xl border flex items-center justify-between shadow-xs ${
-              isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#E2E6DC] border-[#CCD2C4]'
+              isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#E5EAE0] border-[#CBD3C5]'
             }`}
           >
             <div>
@@ -132,7 +132,7 @@ export const ModelPredictionsPage: React.FC = () => {
 
           <div
             className={`p-3.5 rounded-xl border flex items-center justify-between shadow-xs ${
-              isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#E2E6DC] border-[#CCD2C4]'
+              isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#E5EAE0] border-[#CBD3C5]'
             }`}
           >
             <div>
@@ -161,10 +161,10 @@ export const ModelPredictionsPage: React.FC = () => {
         {/* Prediction Data Ledger */}
         <div
           className={`lg:col-span-5 rounded-2xl border p-4 sm:p-5 shadow-xs space-y-3 ${
-            isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#E2E6DC] border-[#CCD2C4]'
+            isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#E5EAE0] border-[#CBD3C5]'
           }`}
         >
-          <div className={`flex items-center justify-between pb-2 border-b ${isDark ? 'border-[#14261F]' : 'border-[#CCD2C4]'}`}>
+          <div className={`flex items-center justify-between pb-2 border-b ${isDark ? 'border-[#14261F]' : 'border-[#CBD3C5]'}`}>
             <h3 className={`text-sm font-bold ${isDark ? 'text-white' : 'text-[#16221B]'}`}>Neural Output Ledger</h3>
             <span className={`text-[10px] font-mono ${isDark ? 'text-[#7A9187]' : 'text-[#526458]'}`}>
               {readyDistricts.length} Monitored &middot; {selectedCrop}
@@ -173,7 +173,7 @@ export const ModelPredictionsPage: React.FC = () => {
 
           <div
             className={`overflow-x-auto max-h-[460px] rounded-xl border ${
-              isDark ? 'bg-[#060D0A] border-[#14261F]' : 'bg-white border-[#CCD2C4]'
+              isDark ? 'bg-[#060D0A] border-[#14261F]' : 'bg-[#EEF1EA] border-[#CBD3C5]'
             }`}
           >
             <table className="w-full text-left text-xs font-mono">
@@ -181,7 +181,7 @@ export const ModelPredictionsPage: React.FC = () => {
                 className={`sticky top-0 border-b ${
                   isDark
                     ? 'bg-[#060D0A] text-[#7A9187] border-[#14261F]'
-                    : 'bg-[#EAECE4] text-[#526458] border-[#CCD2C4]'
+                    : 'bg-[#EEF1EA] text-[#526458] border-[#CBD3C5]'
                 }`}
               >
                 <tr>
@@ -191,7 +191,7 @@ export const ModelPredictionsPage: React.FC = () => {
                   <th className="py-2 px-2 text-right">Patches</th>
                 </tr>
               </thead>
-              <tbody className={`divide-y ${isDark ? 'divide-[#14261F]' : 'divide-[#CCD2C4]'}`}>
+              <tbody className={`divide-y ${isDark ? 'divide-[#14261F]' : 'divide-[#CBD3C5]'}`}>
                 {monitoredDistrictsForCrop.map(d => {
                   const pred = inSeasonModelPredictions[d.id];
                   const isSelected = selectedDistrictId === d.id;
@@ -205,10 +205,10 @@ export const ModelPredictionsPage: React.FC = () => {
                         isSelected
                           ? isDark
                             ? 'bg-[#0E241C] font-semibold text-[#22C55E]'
-                            : 'bg-[#D9E2D5] font-semibold text-[#12382B]'
+                            : 'bg-[#D6EEDD] font-semibold text-[#15803D]'
                           : isDark
                           ? 'hover:bg-[#0E241C]/40 text-[#E8EFEB]'
-                          : 'hover:bg-[#F2F4EE] text-[#16221B]'
+                          : 'hover:bg-[#E4E9DF] text-[#16221B]'
                       }`}
                     >
                       <td className={`py-2 px-2.5 font-sans font-medium ${isDark ? 'text-white' : 'text-[#16221B]'}`}>
@@ -229,7 +229,7 @@ export const ModelPredictionsPage: React.FC = () => {
                             !isReady
                               ? isDark
                                 ? 'bg-[#091410] text-[#7A9187] border border-[#14261F]'
-                                : 'bg-[#EAECE4] text-[#718277] border border-[#CCD2C4]'
+                                : 'bg-[#EEF1EA] text-[#718277] border border-[#CBD3C5]'
                               : pred.riskCategory === 'High'
                               ? isDark
                                 ? 'bg-[#351214] text-[#F87171] border border-[#602022]'

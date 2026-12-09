@@ -11,14 +11,14 @@ export const DataSourcesPage: React.FC = () => {
       {/* Header */}
       <div
         className={`border rounded-2xl p-4 sm:p-5 shadow-xs ${
-          isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#E2E6DC] border-[#CCD2C4]'
+          isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#E5EAE0] border-[#CBD3C5]'
         }`}
       >
         <h1 className={`text-xl sm:text-2xl font-bold tracking-tight font-serif ${isDark ? 'text-white' : 'text-[#16221B]'}`}>
-          Data Sources, Portals & Engineering Ledger
+          Data Sources &amp; Reference Portals
         </h1>
         <p className={`text-xs mt-1 font-medium ${isDark ? 'text-[#7A9187]' : 'text-[#526458]'}`}>
-          Authoritative meteorological, agricultural, and satellite observation data streams supporting the CNN-LSTM pipeline
+          Official meteorological, agricultural, and satellite observation datasets used in the CNN-LSTM pipeline
         </p>
       </div>
 
@@ -27,7 +27,7 @@ export const DataSourcesPage: React.FC = () => {
         {/* Source 1: NOAA CPC ONI */}
         <div
           className={`p-5 sm:p-6 rounded-2xl border shadow-xs space-y-3 ${
-            isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#E2E6DC] border-[#CCD2C4]'
+            isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#E5EAE0] border-[#CBD3C5]'
           }`}
         >
           <div className="flex items-start justify-between">
@@ -52,7 +52,7 @@ export const DataSourcesPage: React.FC = () => {
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-mono transition-colors shadow-2xs font-semibold ${
                 isDark
                   ? 'bg-[#060D0A] border-[#14261F] text-[#22C55E] hover:bg-[#0E241C]'
-                  : 'bg-white border-[#CCD2C4] text-[#12382B] hover:bg-[#12382B] hover:text-white'
+                  : 'bg-[#EEF1EA] border-[#CBD3C5] text-[#15803D] hover:bg-[#D6EEDD] hover:border-[#7BC496]'
               }`}
             >
               <span>Portal</span>
@@ -64,7 +64,7 @@ export const DataSourcesPage: React.FC = () => {
           </p>
           <div
             className={`p-3.5 rounded-xl border text-xs font-mono space-y-1 shadow-2xs ${
-              isDark ? 'bg-[#060D0A] border-[#14261F] text-[#7A9187]' : 'bg-white border-[#CCD2C4] text-[#526458]'
+              isDark ? 'bg-[#060D0A] border-[#14261F] text-[#7A9187]' : 'bg-[#EEF1EA] border-[#CBD3C5] text-[#526458]'
             }`}
           >
             <div className="flex justify-between">
@@ -81,7 +81,7 @@ export const DataSourcesPage: React.FC = () => {
         {/* Source 2: IMD Gridded Rainfall */}
         <div
           className={`p-5 sm:p-6 rounded-2xl border shadow-xs space-y-3 ${
-            isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#E2E6DC] border-[#CCD2C4]'
+            isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#E5EAE0] border-[#CBD3C5]'
           }`}
         >
           <div className="flex items-start justify-between">
@@ -106,7 +106,7 @@ export const DataSourcesPage: React.FC = () => {
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-mono transition-colors shadow-2xs font-semibold ${
                 isDark
                   ? 'bg-[#060D0A] border-[#14261F] text-[#22C55E] hover:bg-[#0E241C]'
-                  : 'bg-white border-[#CCD2C4] text-[#12382B] hover:bg-[#12382B] hover:text-white'
+                  : 'bg-[#EEF1EA] border-[#CBD3C5] text-[#15803D] hover:bg-[#D6EEDD] hover:border-[#7BC496]'
               }`}
             >
               <span>Portal</span>
@@ -118,7 +118,7 @@ export const DataSourcesPage: React.FC = () => {
           </p>
           <div
             className={`p-3.5 rounded-xl border text-xs font-mono space-y-1 shadow-2xs ${
-              isDark ? 'bg-[#060D0A] border-[#14261F] text-[#7A9187]' : 'bg-white border-[#CCD2C4] text-[#526458]'
+              isDark ? 'bg-[#060D0A] border-[#14261F] text-[#7A9187]' : 'bg-[#EEF1EA] border-[#CBD3C5] text-[#526458]'
             }`}
           >
             <div className="flex justify-between">
@@ -135,7 +135,7 @@ export const DataSourcesPage: React.FC = () => {
         {/* Source 3: DES Maharashtra Ground Truth */}
         <div
           className={`p-5 sm:p-6 rounded-2xl border shadow-xs space-y-3 ${
-            isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#E2E6DC] border-[#CCD2C4]'
+            isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#E5EAE0] border-[#CBD3C5]'
           }`}
         >
           <div className="flex items-start justify-between">
@@ -160,7 +160,7 @@ export const DataSourcesPage: React.FC = () => {
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-mono transition-colors shadow-2xs font-semibold ${
                 isDark
                   ? 'bg-[#060D0A] border-[#14261F] text-[#22C55E] hover:bg-[#0E241C]'
-                  : 'bg-white border-[#CCD2C4] text-[#12382B] hover:bg-[#12382B] hover:text-white'
+                  : 'bg-[#EEF1EA] border-[#CBD3C5] text-[#15803D] hover:bg-[#D6EEDD] hover:border-[#7BC496]'
               }`}
             >
               <span>Portal</span>
@@ -172,7 +172,7 @@ export const DataSourcesPage: React.FC = () => {
           </p>
           <div
             className={`p-3.5 rounded-xl border text-xs font-mono space-y-1 shadow-2xs ${
-              isDark ? 'bg-[#060D0A] border-[#14261F] text-[#7A9187]' : 'bg-white border-[#CCD2C4] text-[#526458]'
+              isDark ? 'bg-[#060D0A] border-[#14261F] text-[#7A9187]' : 'bg-[#EEF1EA] border-[#CBD3C5] text-[#526458]'
             }`}
           >
             <div className="flex justify-between">
@@ -181,7 +181,7 @@ export const DataSourcesPage: React.FC = () => {
             </div>
             <div className="flex justify-between">
               <span>Failure Threshold:</span>
-              <span className="text-[#F87171] font-bold">&gt;10% Deficit below prior baseline</span>
+              <span className="text-[#F87171] font-bold">&gt;10% deficit (Rice) / &ge;15% PMFBY Olympic (Multi-crop)</span>
             </div>
           </div>
         </div>
@@ -189,7 +189,7 @@ export const DataSourcesPage: React.FC = () => {
         {/* Source 4: Copernicus Sentinel-2 & ESA WorldCover */}
         <div
           className={`p-5 sm:p-6 rounded-2xl border shadow-xs space-y-3 ${
-            isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#E2E6DC] border-[#CCD2C4]'
+            isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#E5EAE0] border-[#CBD3C5]'
           }`}
         >
           <div className="flex items-start justify-between">
@@ -215,7 +215,7 @@ export const DataSourcesPage: React.FC = () => {
                 className={`flex items-center gap-1 px-2.5 py-1.5 rounded-xl border text-[11px] font-mono transition-colors shadow-2xs font-semibold ${
                   isDark
                     ? 'bg-[#060D0A] border-[#14261F] text-[#22C55E] hover:bg-[#0E241C]'
-                    : 'bg-white border-[#CCD2C4] text-[#12382B] hover:bg-[#12382B] hover:text-white'
+                    : 'bg-[#EEF1EA] border-[#CBD3C5] text-[#15803D] hover:bg-[#D6EEDD] hover:border-[#7BC496]'
                 }`}
               >
                 <span>Copernicus</span>
@@ -228,7 +228,7 @@ export const DataSourcesPage: React.FC = () => {
                 className={`flex items-center gap-1 px-2.5 py-1.5 rounded-xl border text-[11px] font-mono transition-colors shadow-2xs font-semibold ${
                   isDark
                     ? 'bg-[#060D0A] border-[#14261F] text-[#22C55E] hover:bg-[#0E241C]'
-                    : 'bg-white border-[#CCD2C4] text-[#12382B] hover:bg-[#12382B] hover:text-white'
+                    : 'bg-[#EEF1EA] border-[#CBD3C5] text-[#15803D] hover:bg-[#D6EEDD] hover:border-[#7BC496]'
                 }`}
               >
                 <span>WorldCover</span>
@@ -241,7 +241,7 @@ export const DataSourcesPage: React.FC = () => {
           </p>
           <div
             className={`p-3.5 rounded-xl border text-xs font-mono space-y-1 shadow-2xs ${
-              isDark ? 'bg-[#060D0A] border-[#14261F] text-[#7A9187]' : 'bg-white border-[#CCD2C4] text-[#526458]'
+              isDark ? 'bg-[#060D0A] border-[#14261F] text-[#7A9187]' : 'bg-[#EEF1EA] border-[#CBD3C5] text-[#526458]'
             }`}
           >
             <div className="flex justify-between">
@@ -249,7 +249,7 @@ export const DataSourcesPage: React.FC = () => {
               <span className={`font-bold ${isDark ? 'text-white' : 'text-[#16221B]'}`}>[Batch, 6 Steps, 8 Bands, 32, 32]</span>
             </div>
             <div className="flex justify-between">
-              <span>Cadastral Mask:</span>
+              <span>Cropland Mask:</span>
               <span className={`font-bold ${isDark ? 'text-white' : 'text-[#16221B]'}`}>ESA WorldCover 10m Class 40 (Cropland)</span>
             </div>
           </div>
@@ -259,7 +259,7 @@ export const DataSourcesPage: React.FC = () => {
       {/* 8 Spectral Bands Table */}
       <div
         className={`rounded-2xl border p-5 sm:p-6 shadow-xs space-y-3 ${
-          isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#E2E6DC] border-[#CCD2C4]'
+          isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#E5EAE0] border-[#CBD3C5]'
         }`}
       >
         <h3 className={`text-sm font-bold font-serif ${isDark ? 'text-white' : 'text-[#16221B]'}`}>
@@ -270,11 +270,11 @@ export const DataSourcesPage: React.FC = () => {
             <div
               key={ch.band}
               className={`p-3.5 rounded-xl border text-xs font-mono shadow-2xs ${
-                isDark ? 'bg-[#060D0A] border-[#14261F]' : 'bg-white border-[#CCD2C4]'
+                isDark ? 'bg-[#060D0A] border-[#14261F]' : 'bg-[#EEF1EA] border-[#CBD3C5]'
               }`}
             >
               <div className="flex items-center justify-between mb-1">
-                <span className={`font-bold text-xs ${isDark ? 'text-[#22C55E]' : 'text-[#12382B]'}`}>
+                <span className={`font-bold text-xs ${isDark ? 'text-[#22C55E]' : 'text-[#15803D]'}`}>
                   Channel {idx + 1}: {ch.band}
                 </span>
                 <span className={`text-[10px] ${isDark ? 'text-[#7A9187]' : 'text-[#718277]'}`}>
@@ -286,7 +286,7 @@ export const DataSourcesPage: React.FC = () => {
               </div>
               <p
                 className={`text-[11px] font-sans mt-2 leading-relaxed border-t pt-1.5 ${
-                  isDark ? 'border-[#14261F] text-[#7A9187]' : 'border-[#CCD2C4] text-[#526458]'
+                  isDark ? 'border-[#14261F] text-[#7A9187]' : 'border-[#CBD3C5] text-[#526458]'
                 }`}
               >
                 {ch.spectralRole}

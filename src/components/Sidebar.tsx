@@ -130,7 +130,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   const navContent = (
     <div
       className={`flex flex-col h-full justify-between p-4 overflow-y-auto select-none ${
-        isDark ? 'bg-[#091410] text-[#E8EFEB]' : 'bg-[#E0E4D8] text-[#16221B]'
+        isDark ? 'bg-[#091410] text-[#E8EFEB]' : 'bg-[#E5EAE0] text-[#16221B]'
       }`}
     >
       {/* Brand Header */}
@@ -140,10 +140,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
             className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 shadow-xs border ${
               isDark
                 ? 'bg-[#0E241C] border-[#183B2B] text-[#22C55E]'
-                : 'bg-[#D0D6C6] border-[#BDC4B4] text-[#12382B]'
+                : 'bg-[#D6EEDD] border-[#7BC496] text-[#15803D]'
             }`}
           >
-            <Sprout className={`w-5 h-5 ${isDark ? 'text-[#22C55E]' : 'text-[#12382B]'}`} />
+            <Sprout className={`w-5 h-5 ${isDark ? 'text-[#22C55E]' : 'text-[#15803D]'}`} />
           </div>
           <div className="flex flex-col min-w-0">
             <span
@@ -177,21 +177,21 @@ export const Sidebar: React.FC<SidebarProps> = ({
             className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer shadow-xs group ${
               isDark
                 ? 'bg-[#0E241C] text-[#22C55E] hover:bg-[#133025] border border-[#183B2B]'
-                : 'bg-[#12382B] text-white hover:bg-[#1A4C3B] border border-[#0F3025]'
+                : 'bg-[#D6EEDD] text-[#15803D] hover:bg-[#C5E7D0] border border-[#7BC496]'
             }`}
             title="Return to Project Homepage"
           >
             <span className="flex items-center gap-2">
               <ArrowLeft
                 className={`w-3.5 h-3.5 transition-transform group-hover:-translate-x-1 ${
-                  isDark ? 'text-[#22C55E]' : 'text-[#4ADE80]'
+                  isDark ? 'text-[#22C55E]' : 'text-[#15803D]'
                 }`}
               />
               <span>Project Home</span>
             </span>
             <span
               className={`text-[10px] font-mono uppercase tracking-wider ${
-                isDark ? 'text-[#7A9187] group-hover:text-white' : 'text-[#A3B8AF] group-hover:text-white'
+                isDark ? 'text-[#7A9187] group-hover:text-white' : 'text-[#166534]/80 group-hover:text-[#15803D]'
               }`}
             >
               Exit
@@ -220,10 +220,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
                       isActive
                         ? isDark
                           ? 'bg-[#0E241C] text-[#22C55E] font-semibold border border-[#22C55E]/30 shadow-xs'
-                          : 'bg-[#12382B] text-white font-semibold shadow-xs'
+                          : 'bg-[#D6EEDD] text-[#15803D] font-semibold border border-[#7BC496] shadow-xs'
                         : isDark
                         ? 'text-[#7A9187] hover:text-white hover:bg-[#0E241C]/60'
-                        : 'text-[#3E5146] hover:text-[#16221B] hover:bg-[#D4D9CC]'
+                        : 'text-[#3E5146] hover:text-[#16221B] hover:bg-[#DCE3D6]'
                     }`}
                   >
                     <span
@@ -231,7 +231,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                         isActive
                           ? isDark
                             ? 'text-[#22C55E]'
-                            : 'text-[#4ADE80]'
+                            : 'text-[#15803D]'
                           : isDark
                           ? 'text-[#4D6559]'
                           : 'text-[#506659]'
@@ -251,7 +251,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       {/* Footer Info (ThemeToggle removed from left pane per user request) */}
       <div
         className={`mt-4 pt-3 border-t text-[10px] font-mono px-1 flex items-center justify-between ${
-          isDark ? 'border-[#14261F] text-[#4D6559]' : 'border-[#CCD2C4] text-[#607368]'
+          isDark ? 'border-[#14261F] text-[#4D6559]' : 'border-[#CBD3C5] text-[#607368]'
         }`}
       >
         <span>B.Tech PBL</span>
@@ -267,7 +267,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       {/* Desktop Locked Left Sidebar */}
       <aside
         className={`hidden lg:flex w-60 xl:w-64 shrink-0 flex-col h-full border-r z-30 select-none ${
-          isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#E0E4D8] border-[#CCD2C4]'
+          isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#E5EAE0] border-[#CBD3C5]'
         }`}
       >
         {navContent}
@@ -276,7 +276,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       {/* Mobile Top Header with Hamburger Toggle */}
       <div
         className={`lg:hidden flex items-center justify-between px-4 py-3 border-b sticky top-0 z-40 ${
-          isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#E0E4D8] border-[#CCD2C4]'
+          isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#E5EAE0] border-[#CBD3C5]'
         }`}
       >
         <div className="flex items-center gap-2.5">
@@ -284,10 +284,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
             className={`w-7 h-7 rounded-lg flex items-center justify-center border ${
               isDark
                 ? 'bg-[#0E241C] border-[#183B2B] text-[#22C55E]'
-                : 'bg-[#D0D6C6] border-[#BDC4B4] text-[#12382B]'
+                : 'bg-[#D6EEDD] border-[#7BC496] text-[#15803D]'
             }`}
           >
-            <Sprout className={`w-4 h-4 ${isDark ? 'text-[#22C55E]' : 'text-[#12382B]'}`} />
+            <Sprout className={`w-4 h-4 ${isDark ? 'text-[#22C55E]' : 'text-[#15803D]'}`} />
           </div>
           <span
             className={`text-xs font-bold ${isDark ? 'text-white' : 'text-[#16221B]'}`}
@@ -300,8 +300,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
           {onBackToLanding && (
             <button
               onClick={onBackToLanding}
-              className={`p-1.5 rounded-lg cursor-pointer ${
-                isDark ? 'bg-[#0E241C] text-[#22C55E]' : 'bg-[#12382B] text-white'
+              className={`p-1.5 rounded-lg cursor-pointer border ${
+                isDark ? 'bg-[#0E241C] text-[#22C55E] border-[#183B2B]' : 'bg-[#D6EEDD] text-[#15803D] border-[#7BC496]'
               }`}
               title="Back to Project Homepage"
             >
@@ -313,7 +313,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             className={`p-1.5 rounded-lg border cursor-pointer ${
               isDark
                 ? 'bg-[#0E241C] text-[#7A9187] border-[#183B2B] hover:text-white'
-                : 'bg-[#D4D9CC] text-[#35483D] border-[#CCD2C4] hover:text-[#16221B]'
+                : 'bg-[#EEF1EA] text-[#35483D] border-[#CBD3C5] hover:text-[#16221B]'
             }`}
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}

@@ -56,7 +56,7 @@ export const OverviewPage: React.FC = () => {
       {/* 1. Page Header with Title */}
       <div
         className={`flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2 border-b ${
-          isDark ? 'border-[#14261F]' : 'border-[#CCD2C4]'
+          isDark ? 'border-[#14261F]' : 'border-[#CBD3C5]'
         }`}
       >
         <div>
@@ -65,10 +65,10 @@ export const OverviewPage: React.FC = () => {
               isDark ? 'text-white' : 'text-[#16221B]'
             }`}
           >
-            Maharashtra District Risk &amp; Historical Intelligence
+            Maharashtra District Risk &amp; Historical Analysis
           </h1>
           <p className={`text-xs mt-0.5 font-medium ${isDark ? 'text-[#80978E]' : 'text-[#526458]'}`}>
-            Spatiotemporal CNN-LSTM Framework for All-Kharif Crop Failure Prediction using Satellite Imagery and IMD Data
+            Spatiotemporal CNN–LSTM Framework for Maharashtra Kharif Crop Failure Prediction
           </p>
         </div>
       </div>

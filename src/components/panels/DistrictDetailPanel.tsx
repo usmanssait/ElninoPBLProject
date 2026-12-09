@@ -76,7 +76,7 @@ export const DistrictDetailPanel: React.FC<DistrictDetailPanelProps> = ({
     const dists = monitoredDistrictsForCrop.filter(d => {
       if (regionName === 'Konkan') return d.division === 'Konkan';
       if (regionName === 'Western MH') return d.division === 'Pune' || d.division === 'Nashik';
-      if (regionName === 'Marathwada') return d.division === 'Chhatrapati Sambhajinagar';
+      if (regionName === 'Marathwada') return d.division === 'Marathwada';
       if (regionName === 'Vidarbha') return d.division === 'Nagpur' || d.division === 'Amravati';
       return false;
     });
@@ -97,13 +97,13 @@ export const DistrictDetailPanel: React.FC<DistrictDetailPanelProps> = ({
       className={`rounded-2xl p-3.5 sm:p-4 flex flex-col justify-between shadow-xs transition-colors space-y-3 ${
         isDark
           ? 'bg-[#091410] border border-[#14261F]'
-          : 'bg-[#E2E6DC] border border-[#CCD2C4]'
+          : 'bg-[#E5EAE0] border border-[#CBD3C5]'
       } ${className}`}
     >
       {/* 1. Header with Crop & Year Pickers */}
       <div
         className={`flex flex-col gap-2 pb-2.5 border-b ${
-          isDark ? 'border-[#14261F]' : 'border-[#CCD2C4]'
+          isDark ? 'border-[#14261F]' : 'border-[#CBD3C5]'
         }`}
       >
         <div
@@ -143,11 +143,11 @@ export const DistrictDetailPanel: React.FC<DistrictDetailPanelProps> = ({
               className={`p-2 rounded-xl border transition-all cursor-pointer shadow-xs ${
                 isDark
                   ? 'bg-[#060D0A] border-[#14261F] text-[#7A9187] hover:text-white hover:border-[#22C55E]'
-                  : 'bg-white border-[#CCD2C4] text-[#526458] hover:text-[#12382B] hover:border-[#12382B]'
+                  : 'bg-[#EEF1EA] border-[#CBD3C5] text-[#526458] hover:bg-[#E4E9DF] hover:text-[#15803D] hover:border-[#7BC496]'
               }`}
               title="Download CSV"
             >
-              <Download className={`w-3.5 h-3.5 ${isDark ? 'text-[#22C55E]' : 'text-[#12382B]'}`} />
+              <Download className={`w-3.5 h-3.5 ${isDark ? 'text-[#22C55E]' : 'text-[#15803D]'}`} />
             </button>
           )}
         </div>
@@ -172,7 +172,7 @@ export const DistrictDetailPanel: React.FC<DistrictDetailPanelProps> = ({
             {selectedDistrictMetric?.crop && (
               <span
                 className={`ml-1.5 font-mono font-semibold ${
-                  isDark ? 'text-[#22C55E]' : 'text-[#12382B]'
+                  isDark ? 'text-[#22C55E]' : 'text-[#15803D]'
                 }`}
               >
                 [{selectedDistrictMetric.crop}]
@@ -187,7 +187,7 @@ export const DistrictDetailPanel: React.FC<DistrictDetailPanelProps> = ({
             className={`px-2 py-0.5 rounded-lg text-[10px] font-mono font-bold flex items-center gap-1 shrink-0 border ${
               isDark
                 ? 'bg-[#14221C] text-[#7A9187] border-[#23332A]'
-                : 'bg-[#D2D8CA] text-[#526458] border-[#CCD2C4]'
+                : 'bg-[#E4E9DF] text-[#526458] border-[#CBD3C5]'
             }`}
             title="Crop not commercially monitored in this district"
           >
@@ -217,7 +217,7 @@ export const DistrictDetailPanel: React.FC<DistrictDetailPanelProps> = ({
         {/* Metric 1: Observed Yield */}
         <div
           className={`p-2.5 rounded-xl border ${
-            isDark ? 'bg-[#060D0A] border-[#14261F]' : 'bg-[#EAECE4] border-[#CCD2C4]'
+            isDark ? 'bg-[#060D0A] border-[#14261F]' : 'bg-[#EEF1EA] border-[#CBD3C5]'
           }`}
         >
           <span
@@ -248,7 +248,7 @@ export const DistrictDetailPanel: React.FC<DistrictDetailPanelProps> = ({
         {/* Metric 2: Yield Departure */}
         <div
           className={`p-2.5 rounded-xl border ${
-            isDark ? 'bg-[#060D0A] border-[#14261F]' : 'bg-[#EAECE4] border-[#CCD2C4]'
+            isDark ? 'bg-[#060D0A] border-[#14261F]' : 'bg-[#EEF1EA] border-[#CBD3C5]'
           }`}
         >
           <span
@@ -285,7 +285,7 @@ export const DistrictDetailPanel: React.FC<DistrictDetailPanelProps> = ({
         {/* Metric 3: IMD Monsoon Rain */}
         <div
           className={`p-2.5 rounded-xl border ${
-            isDark ? 'bg-[#060D0A] border-[#14261F]' : 'bg-[#EAECE4] border-[#CCD2C4]'
+            isDark ? 'bg-[#060D0A] border-[#14261F]' : 'bg-[#EEF1EA] border-[#CBD3C5]'
           }`}
         >
           <span
@@ -316,7 +316,7 @@ export const DistrictDetailPanel: React.FC<DistrictDetailPanelProps> = ({
         {/* Metric 4: Model Early Warning */}
         <div
           className={`p-2.5 rounded-xl border ${
-            isDark ? 'bg-[#060D0A] border-[#14261F]' : 'bg-[#EAECE4] border-[#CCD2C4]'
+            isDark ? 'bg-[#060D0A] border-[#14261F]' : 'bg-[#EEF1EA] border-[#CBD3C5]'
           }`}
         >
           <span
@@ -328,7 +328,7 @@ export const DistrictDetailPanel: React.FC<DistrictDetailPanelProps> = ({
           </span>
           <span
             className={`text-base font-bold font-mono block mt-0.5 ${
-              isDark ? 'text-[#22C55E]' : 'text-[#12382B]'
+              isDark ? 'text-[#22C55E]' : 'text-[#15803D]'
             }`}
           >
             T-60 to T-75d
@@ -346,7 +346,7 @@ export const DistrictDetailPanel: React.FC<DistrictDetailPanelProps> = ({
       {/* 4. Key Environmental Observations */}
       <div
         className={`space-y-1.5 pt-1.5 border-t ${
-          isDark ? 'border-[#14261F]/60' : 'border-[#CCD2C4]'
+          isDark ? 'border-[#14261F]/60' : 'border-[#CBD3C5]'
         }`}
       >
         <span
@@ -360,7 +360,7 @@ export const DistrictDetailPanel: React.FC<DistrictDetailPanelProps> = ({
           {/* Rainfall Badge */}
           <div
             className={`p-2 rounded-xl border flex flex-col justify-between ${
-              isDark ? 'bg-[#060D0A] border-[#14261F]' : 'bg-[#EAECE4] border-[#CCD2C4]'
+              isDark ? 'bg-[#060D0A] border-[#14261F]' : 'bg-[#EEF1EA] border-[#CBD3C5]'
             }`}
           >
             <div className={`flex items-center gap-1 ${isDark ? 'text-[#38BDF8]' : 'text-[#0284C7]'}`}>
@@ -381,7 +381,7 @@ export const DistrictDetailPanel: React.FC<DistrictDetailPanelProps> = ({
           {/* El Niño Badge */}
           <div
             className={`p-2 rounded-xl border flex flex-col justify-between ${
-              isDark ? 'bg-[#060D0A] border-[#14261F]' : 'bg-[#EAECE4] border-[#CCD2C4]'
+              isDark ? 'bg-[#060D0A] border-[#14261F]' : 'bg-[#EEF1EA] border-[#CBD3C5]'
             }`}
           >
             <div className={`flex items-center gap-1 ${isDark ? 'text-[#D93838]' : 'text-[#DC2626]'}`}>
@@ -402,10 +402,10 @@ export const DistrictDetailPanel: React.FC<DistrictDetailPanelProps> = ({
           {/* Cropland Area Badge */}
           <div
             className={`p-2 rounded-xl border flex flex-col justify-between ${
-              isDark ? 'bg-[#060D0A] border-[#14261F]' : 'bg-[#EAECE4] border-[#CCD2C4]'
+              isDark ? 'bg-[#060D0A] border-[#14261F]' : 'bg-[#EEF1EA] border-[#CBD3C5]'
             }`}
           >
-            <div className={`flex items-center gap-1 ${isDark ? 'text-[#22C55E]' : 'text-[#12382B]'}`}>
+            <div className={`flex items-center gap-1 ${isDark ? 'text-[#22C55E]' : 'text-[#15803D]'}`}>
               <Sprout className="w-3 h-3" />
               <span className={`text-[9px] font-bold ${isDark ? 'text-[#A4B8AF]' : ''}`}>Cropland</span>
             </div>
@@ -423,7 +423,7 @@ export const DistrictDetailPanel: React.FC<DistrictDetailPanelProps> = ({
       {/* 5. District Comparison Table */}
       <div
         className={`space-y-1.5 pt-1.5 border-t ${
-          isDark ? 'border-[#14261F]/60' : 'border-[#CCD2C4]'
+          isDark ? 'border-[#14261F]/60' : 'border-[#CBD3C5]'
         }`}
       >
         <div className="flex items-center justify-between">
@@ -448,7 +448,7 @@ export const DistrictDetailPanel: React.FC<DistrictDetailPanelProps> = ({
               className={`w-full pl-6 pr-2 py-0.5 rounded-lg text-[10px] focus:outline-hidden font-mono ${
                 isDark
                   ? 'bg-[#060D0A] border border-[#14261F] text-white placeholder:text-[#526458]'
-                  : 'bg-white border border-[#CCD2C4] text-[#16221B] placeholder:text-[#889B8F]'
+                  : 'bg-[#EEF1EA] border border-[#CBD3C5] text-[#16221B] placeholder:text-[#7F9185]'
               }`}
             />
           </div>
@@ -456,7 +456,7 @@ export const DistrictDetailPanel: React.FC<DistrictDetailPanelProps> = ({
 
         <div
           className={`overflow-x-auto max-h-36 rounded-xl border ${
-            isDark ? 'border-[#14261F] bg-[#060D0A]' : 'border-[#CCD2C4] bg-white'
+            isDark ? 'border-[#14261F] bg-[#060D0A]' : 'border-[#CBD3C5] bg-[#EEF1EA]'
           }`}
         >
           <table className="w-full text-left text-[10px] font-mono">
@@ -464,7 +464,7 @@ export const DistrictDetailPanel: React.FC<DistrictDetailPanelProps> = ({
               className={`sticky top-0 border-b ${
                 isDark
                   ? 'bg-[#091410] text-[#7A9187] border-[#14261F]'
-                  : 'bg-[#EAECE4] text-[#526458] border-[#CCD2C4]'
+                  : 'bg-[#E4E9DF] text-[#526458] border-[#CBD3C5]'
               }`}
             >
               <tr>
@@ -475,7 +475,7 @@ export const DistrictDetailPanel: React.FC<DistrictDetailPanelProps> = ({
                 <th className="py-1.5 px-2 text-center">Status</th>
               </tr>
             </thead>
-            <tbody className={`divide-y ${isDark ? 'divide-[#14261F]' : 'divide-[#CCD2C4]'}`}>
+            <tbody className={`divide-y ${isDark ? 'divide-[#14261F]' : 'divide-[#CBD3C5]'}`}>
               {comparisonDistricts.map(d => {
                 const metric = currentYearMetrics[d.id];
                 const isFail = metric?.failureEvent === 1;
@@ -489,15 +489,17 @@ export const DistrictDetailPanel: React.FC<DistrictDetailPanelProps> = ({
                       isSelected
                         ? isDark
                           ? 'bg-[#0E241B] text-white font-semibold shadow-xs'
-                          : 'bg-[#12382B] text-white font-semibold shadow-xs'
+                          : 'bg-[#D6EEDD] text-[#15803D] font-semibold'
                         : isDark
                         ? 'hover:bg-[#091611]'
-                        : 'hover:bg-[#F2F4EE]'
+                        : 'hover:bg-[#E4E9DF]'
                     }`}
                   >
                     <td
                       className={`py-1 px-2 font-medium ${
-                        isSelected ? 'text-white' : isDark ? 'text-white' : 'text-[#16221B]'
+                        isSelected
+                          ? isDark ? 'text-white' : 'text-[#15803D]'
+                          : isDark ? 'text-white' : 'text-[#16221B]'
                       }`}
                     >
                       {d.name}
@@ -505,7 +507,7 @@ export const DistrictDetailPanel: React.FC<DistrictDetailPanelProps> = ({
                     <td
                       className={`py-1 px-1.5 text-right ${
                         isSelected
-                          ? 'text-emerald-100'
+                          ? isDark ? 'text-emerald-100' : 'text-[#235642]'
                           : isDark
                           ? 'text-[#A4B8AF]'
                           : 'text-[#526458]'
@@ -518,7 +520,7 @@ export const DistrictDetailPanel: React.FC<DistrictDetailPanelProps> = ({
                     <td
                       className={`py-1 px-1.5 text-right ${
                         isSelected
-                          ? 'text-emerald-200/70'
+                          ? isDark ? 'text-emerald-200/70' : 'text-[#3C6856]'
                           : isDark
                           ? 'text-[#7A9187]'
                           : 'text-[#718277]'
@@ -532,8 +534,8 @@ export const DistrictDetailPanel: React.FC<DistrictDetailPanelProps> = ({
                       className={`py-1 px-1.5 text-right font-bold ${
                         isSelected
                           ? isFail
-                            ? 'text-red-300'
-                            : 'text-emerald-300'
+                            ? isDark ? 'text-red-300' : 'text-[#B91C1C]'
+                            : isDark ? 'text-emerald-300' : 'text-[#15803D]'
                           : isFail
                           ? isDark
                             ? 'text-[#D93838]'
@@ -573,7 +575,7 @@ export const DistrictDetailPanel: React.FC<DistrictDetailPanelProps> = ({
       {/* 6. Region-wise Status Breakdown */}
       <div
         className={`space-y-1 pt-1.5 border-t ${
-          isDark ? 'border-[#14261F]/60' : 'border-[#CCD2C4]'
+          isDark ? 'border-[#14261F]/60' : 'border-[#CBD3C5]'
         }`}
       >
         <div
@@ -622,7 +624,7 @@ export const DistrictDetailPanel: React.FC<DistrictDetailPanelProps> = ({
                   className={`h-2 w-full rounded-full flex overflow-hidden border ${
                     isDark
                       ? 'bg-[#060D0A] border-[#14261F]'
-                      : 'bg-[#CCD2C4] border-[#B8BFB0]'
+                      : 'bg-[#EEF1EA] border-[#CBD3C5]'
                   }`}
                 >
                   <div
@@ -645,7 +647,7 @@ export const DistrictDetailPanel: React.FC<DistrictDetailPanelProps> = ({
       {/* 7. Secondary Collapsibles */}
       <div
         className={`space-y-1.5 pt-1.5 border-t ${
-          isDark ? 'border-[#14261F]/60' : 'border-[#CCD2C4]'
+          isDark ? 'border-[#14261F]/60' : 'border-[#CBD3C5]'
         }`}
       >
         <Collapsible
@@ -656,7 +658,7 @@ export const DistrictDetailPanel: React.FC<DistrictDetailPanelProps> = ({
           <div className="space-y-1 max-h-32 overflow-y-auto pr-1">
             <div
               className={`grid grid-cols-4 gap-1 text-[9px] font-mono pb-1 border-b ${
-                isDark ? 'border-[#14261F] text-[#7A9187]' : 'border-[#CCD2C4] text-[#526458]'
+                isDark ? 'border-[#14261F] text-[#7A9187]' : 'border-[#CBD3C5] text-[#526458]'
               }`}
             >
               <span>Year</span>
@@ -714,7 +716,7 @@ export const DistrictDetailPanel: React.FC<DistrictDetailPanelProps> = ({
           <div className="space-y-1 text-[10px] font-mono">
             <div
               className={`flex justify-between py-0.5 border-b ${
-                isDark ? 'border-[#14261F]/60' : 'border-[#CCD2C4]/60'
+                isDark ? 'border-[#14261F]/60' : 'border-[#CBD3C5]/60'
               }`}
             >
               <span className={isDark ? 'text-[#7A9187]' : 'text-[#526458]'}>Tensor Dimensions:</span>
@@ -724,7 +726,7 @@ export const DistrictDetailPanel: React.FC<DistrictDetailPanelProps> = ({
             </div>
             <div
               className={`flex justify-between py-0.5 border-b ${
-                isDark ? 'border-[#14261F]/60' : 'border-[#CCD2C4]/60'
+                isDark ? 'border-[#14261F]/60' : 'border-[#CBD3C5]/60'
               }`}
             >
               <span className={isDark ? 'text-[#7A9187]' : 'text-[#526458]'}>Temporal Windows:</span>
@@ -734,7 +736,7 @@ export const DistrictDetailPanel: React.FC<DistrictDetailPanelProps> = ({
             </div>
             <div
               className={`flex justify-between py-0.5 border-b ${
-                isDark ? 'border-[#14261F]/60' : 'border-[#CCD2C4]/60'
+                isDark ? 'border-[#14261F]/60' : 'border-[#CBD3C5]/60'
               }`}
             >
               <span className={isDark ? 'text-[#7A9187]' : 'text-[#526458]'}>Channels (8 Bands):</span>
@@ -744,7 +746,7 @@ export const DistrictDetailPanel: React.FC<DistrictDetailPanelProps> = ({
             </div>
             <div
               className={`flex justify-between py-0.5 border-b ${
-                isDark ? 'border-[#14261F]/60' : 'border-[#CCD2C4]/60'
+                isDark ? 'border-[#14261F]/60' : 'border-[#CBD3C5]/60'
               }`}
             >
               <span className={isDark ? 'text-[#7A9187]' : 'text-[#526458]'}>Parcel Purity Mask:</span>

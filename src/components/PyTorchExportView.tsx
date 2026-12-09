@@ -63,13 +63,13 @@ export const PyTorchExportView: React.FC = () => {
       {/* 1. Header Banner */}
       <div
         className={`border rounded-2xl p-6 shadow-xs ${
-          isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#E2E6DC] border-[#CCD2C4]'
+          isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#E5EAE0] border-[#CBD3C5]'
         }`}
       >
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-1">
             <div className="flex items-center gap-2 text-xs font-mono">
-              <span className={`font-semibold tracking-wider uppercase ${isDark ? 'text-[#22C55E]' : 'text-[#12382B]'}`}>
+              <span className={`font-semibold tracking-wider uppercase ${isDark ? 'text-[#22C55E]' : 'text-[#15803D]'}`}>
                 Deep Learning Artifacts
               </span>
               <span aria-hidden="true" className={isDark ? 'text-[#3E5146]' : 'text-[#889B8F]'}>·</span>
@@ -89,7 +89,7 @@ export const PyTorchExportView: React.FC = () => {
               className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-mono font-semibold transition-colors border cursor-pointer shadow-2xs ${
                 isDark
                   ? 'bg-[#060D0A] border-[#14261F] text-[#22C55E] hover:bg-[#0E241C]'
-                  : 'bg-white hover:bg-[#12382B] hover:text-white text-[#12382B] border-[#CCD2C4]'
+                  : 'bg-[#EEF1EA] hover:bg-[#D6EEDD] hover:border-[#7BC496] text-[#15803D] border-[#CBD3C5]'
               }`}
             >
               {copied ? <Check className="w-3.5 h-3.5 text-[#22C55E]" /> : <Copy className="w-3.5 h-3.5" />}
@@ -97,10 +97,10 @@ export const PyTorchExportView: React.FC = () => {
             </button>
             <button
               onClick={handleDownload}
-              className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-mono font-bold transition-colors cursor-pointer shadow-xs ${
+              className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-mono font-bold transition-colors cursor-pointer shadow-xs border ${
                 isDark
-                  ? 'bg-[#0E241C] text-[#22C55E] border border-[#183B2B] hover:bg-[#133025]'
-                  : 'bg-[#12382B] hover:bg-[#1b4e3d] text-white'
+                  ? 'bg-[#0E241C] text-[#22C55E] border-[#183B2B] hover:bg-[#133025]'
+                  : 'bg-[#D6EEDD] hover:bg-[#C5E7D0] text-[#15803D] border-[#7BC496]'
               }`}
             >
               <Download className="w-3.5 h-3.5" />
@@ -113,17 +113,17 @@ export const PyTorchExportView: React.FC = () => {
       {/* 2. Hardware Acceleration Guide */}
       <div
         className={`p-5 rounded-2xl border shadow-xs flex items-start gap-3.5 text-xs ${
-          isDark ? 'bg-[#091410] border-[#14261F] text-[#7A9187]' : 'bg-[#E2E6DC] border-[#CCD2C4] text-[#526458]'
+          isDark ? 'bg-[#091410] border-[#14261F] text-[#7A9187]' : 'bg-[#E5EAE0] border-[#CBD3C5] text-[#526458]'
         }`}
       >
-        <Cpu className={`w-5 h-5 shrink-0 mt-0.5 ${isDark ? 'text-[#22C55E]' : 'text-[#12382B]'}`} />
+        <Cpu className={`w-5 h-5 shrink-0 mt-0.5 ${isDark ? 'text-[#22C55E]' : 'text-[#15803D]'}`} />
         <div className="space-y-1">
           <span className={`font-bold font-mono ${isDark ? 'text-white' : 'text-[#16221B]'}`}>
             Hardware Acceleration Compatibility:
           </span>
           <p className="leading-relaxed font-sans">
             To enable hardware acceleration on Windows with AMD Radeon GPUs, install{' '}
-            <code className={`px-1.5 py-0.5 rounded font-mono text-[11px] border ${isDark ? 'bg-[#060D0A] border-[#14261F] text-[#22C55E]' : 'bg-white text-[#12382B] border-[#CCD2C4]'}`}>
+            <code className={`px-1.5 py-0.5 rounded font-mono text-[11px] border ${isDark ? 'bg-[#060D0A] border-[#14261F] text-[#22C55E]' : 'bg-[#EEF1EA] text-[#15803D] border-[#CBD3C5]'}`}>
               pip install torch-directml
             </code>. On NVIDIA systems, standard CUDA is automatically detected in <code>train.py</code>.
           </p>
@@ -133,13 +133,13 @@ export const PyTorchExportView: React.FC = () => {
       {/* 3. Code Viewer Container */}
       <div
         className={`border rounded-2xl overflow-hidden shadow-xs ${
-          isDark ? 'border-[#14261F] bg-[#060D0A]' : 'border-[#CCD2C4] bg-[#0E1712]'
+          isDark ? 'border-[#14261F] bg-[#060D0A]' : 'border-[#CBD3C5] bg-[#0E1712]'
         }`}
       >
         {/* File Tabs */}
         <div
           className={`flex items-center overflow-x-auto border-b px-3 py-2 gap-1.5 ${
-            isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#EAECE4] border-[#CCD2C4]'
+            isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#EEF1EA] border-[#CBD3C5]'
           }`}
         >
           {Object.keys(files).map(filename => (
@@ -150,10 +150,10 @@ export const PyTorchExportView: React.FC = () => {
                 activeFile === filename
                   ? isDark
                     ? 'bg-[#0E241C] text-[#22C55E] border border-[#22C55E]/40 font-bold shadow-xs'
-                    : 'bg-[#12382B] text-white font-bold shadow-xs'
+                    : 'bg-[#D6EEDD] text-[#15803D] border border-[#7BC496] font-bold shadow-xs'
                   : isDark
                   ? 'text-[#7A9187] hover:text-white bg-[#060D0A] border border-[#14261F]'
-                  : 'text-[#526458] hover:text-[#16221B] bg-white border border-[#CCD2C4]'
+                  : 'text-[#526458] hover:text-[#16221B] bg-[#EEF1EA] border border-[#CBD3C5]'
               }`}
             >
               <FileCode2 className="w-3.5 h-3.5" />

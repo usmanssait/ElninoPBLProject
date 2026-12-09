@@ -19,7 +19,7 @@ export const RainfallTrendsPage: React.FC = () => {
       {/* Header */}
       <div
         className={`flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b ${
-          isDark ? 'border-[#14261F]' : 'border-[#CCD2C4]'
+          isDark ? 'border-[#14261F]' : 'border-[#CBD3C5]'
         }`}
       >
         <div>
@@ -28,21 +28,21 @@ export const RainfallTrendsPage: React.FC = () => {
               isDark ? 'text-white' : 'text-[#16221B]'
             }`}
           >
-            Monsoon Rainfall &amp; Climate Dynamics
+            Monsoon Rainfall &amp; Climate Trends
           </h1>
           <p
             className={`text-xs mt-0.5 font-medium ${
               isDark ? 'text-[#7A9187]' : 'text-[#526458]'
             }`}
           >
-            High-resolution IMD 0.25° gridded daily rainfall records and NOAA CPC Oceanic Niño Index (Niño 3.4 SST) forcing series
+            IMD 0.25° gridded daily rainfall records and NOAA CPC Oceanic Niño Index (Niño 3.4 SST) climate forcing series
           </p>
         </div>
 
         {/* Tab Switcher */}
         <div
           className={`flex items-center gap-1.5 p-1 rounded-xl border shadow-xs ${
-            isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-white border-[#CCD2C4]'
+            isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#EEF1EA] border-[#CBD3C5]'
           }`}
         >
           <button
@@ -51,7 +51,7 @@ export const RainfallTrendsPage: React.FC = () => {
               activeTab === 'imd'
                 ? isDark
                   ? 'bg-[#0E241C] text-[#22C55E] border border-[#22C55E]/40 font-bold shadow-xs'
-                  : 'bg-[#12382B] text-white font-bold shadow-xs'
+                  : 'bg-[#D6EEDD] text-[#15803D] border border-[#7BC496] font-bold shadow-xs'
                 : isDark
                 ? 'text-[#7A9187] hover:text-white'
                 : 'text-[#526458] hover:text-[#16221B]'
@@ -66,7 +66,7 @@ export const RainfallTrendsPage: React.FC = () => {
               activeTab === 'oni'
                 ? isDark
                   ? 'bg-[#0E241C] text-[#22C55E] border border-[#22C55E]/40 font-bold shadow-xs'
-                  : 'bg-[#12382B] text-white font-bold shadow-xs'
+                  : 'bg-[#D6EEDD] text-[#15803D] border border-[#7BC496] font-bold shadow-xs'
                 : isDark
                 ? 'text-[#7A9187] hover:text-white'
                 : 'text-[#526458] hover:text-[#16221B]'
@@ -85,12 +85,12 @@ export const RainfallTrendsPage: React.FC = () => {
       {activeTab === 'imd' && (
         <div
           className={`rounded-2xl border overflow-hidden shadow-xs space-y-0 ${
-            isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-white border-[#CCD2C4]'
+            isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#EEF1EA] border-[#CBD3C5]'
           }`}
         >
           <div
             className={`p-4 sm:p-5 border-b flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
-              isDark ? 'bg-[#060D0A] border-[#14261F]' : 'bg-[#EAECE4] border-[#CCD2C4]'
+              isDark ? 'bg-[#060D0A] border-[#14261F]' : 'bg-[#EEF1EA] border-[#CBD3C5]'
             }`}
           >
             <div>
@@ -113,7 +113,7 @@ export const RainfallTrendsPage: React.FC = () => {
                 className={`sticky top-0 z-10 border-b ${
                   isDark
                     ? 'bg-[#060D0A] text-[#7A9187] border-[#14261F]'
-                    : 'bg-[#EAECE4] text-[#526458] border-[#CCD2C4]'
+                    : 'bg-[#EEF1EA] text-[#526458] border-[#CBD3C5]'
                 }`}
               >
                 <tr>
@@ -125,7 +125,7 @@ export const RainfallTrendsPage: React.FC = () => {
                   <th className="py-3 px-4 text-right">Grid Points</th>
                 </tr>
               </thead>
-              <tbody className={`divide-y ${isDark ? 'divide-[#14261F]' : 'divide-[#CCD2C4]'}`}>
+              <tbody className={`divide-y ${isDark ? 'divide-[#14261F]' : 'divide-[#CBD3C5]'}`}>
                 {rainfallForYear.map(row => {
                   const districtAllYears = IMD_RAINFALL_2015_2022.filter(r => r.district === row.district);
                   const meanRainfall = districtAllYears.length > 0
@@ -139,7 +139,7 @@ export const RainfallTrendsPage: React.FC = () => {
                     <tr
                       key={`${row.district}-${row.year}`}
                       className={`transition-colors ${
-                        isDark ? 'hover:bg-[#0E241C]/40' : 'hover:bg-[#F2F4EE]'
+                        isDark ? 'hover:bg-[#0E241C]/40' : 'hover:bg-[#E4E9DF]'
                       }`}
                     >
                       <td
@@ -207,10 +207,10 @@ export const RainfallTrendsPage: React.FC = () => {
       {activeTab === 'oni' && (
         <div
           className={`rounded-2xl border p-5 sm:p-6 shadow-xs space-y-4 ${
-            isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#E2E6DC] border-[#CCD2C4]'
+            isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#E5EAE0] border-[#CBD3C5]'
           }`}
         >
-          <div className={`pb-3 border-b ${isDark ? 'border-[#14261F]' : 'border-[#CCD2C4]'}`}>
+          <div className={`pb-3 border-b ${isDark ? 'border-[#14261F]' : 'border-[#CBD3C5]'}`}>
             <h3 className={`text-base font-bold ${isDark ? 'text-white' : 'text-[#16221B]'}`}>
               NOAA CPC Oceanic Niño Index (ONI) 2015–2022 Records
             </h3>
@@ -236,7 +236,7 @@ export const RainfallTrendsPage: React.FC = () => {
                         : 'bg-[#FEF3C7] border-[#FDE68A]'
                       : isDark
                       ? 'bg-[#060D0A] border-[#14261F]'
-                      : 'bg-[#EAECE4] border-[#CCD2C4]'
+                      : 'bg-[#EEF1EA] border-[#CBD3C5]'
                   }`}
                 >
                   <div className="flex items-center justify-between font-mono mb-2">
@@ -293,7 +293,7 @@ export const RainfallTrendsPage: React.FC = () => {
                   </div>
                   <p
                     className={`mt-3 pt-2 border-t text-[11px] leading-relaxed font-sans ${
-                      isDark ? 'border-[#14261F] text-[#7A9187]' : 'border-[#CCD2C4] text-[#526458]'
+                      isDark ? 'border-[#14261F] text-[#7A9187]' : 'border-[#CBD3C5] text-[#526458]'
                     }`}
                   >
                     {rec.notes}

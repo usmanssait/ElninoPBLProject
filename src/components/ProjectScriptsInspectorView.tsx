@@ -137,7 +137,7 @@ result_df.to_csv(OUTPUT_FILE, index=False)`
         'Tri-modal choropleth comparison: side-by-side Rainfall, Rice Yield, and Crop Failure Events',
         'Zero target-year leakage: baseline calculated strictly from prior years',
         'Robust path resolution avoiding hardcoded absolute directories',
-        'District event telemetry ledger with color-coded failure warnings',
+        'District crop failure event table with color-coded warnings',
       ],
       code: PYTHON_STREAMLIT_APP_PY,
     },
@@ -230,13 +230,13 @@ pause`
       {/* Title Banner */}
       <div
         className={`border rounded-2xl p-6 shadow-xs ${
-          isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#E2E6DC] border-[#CCD2C4]'
+          isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#E5EAE0] border-[#CBD3C5]'
         }`}
       >
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-1">
             <div className="flex items-center gap-2 text-xs font-mono">
-              <span className={`font-semibold tracking-wider uppercase ${isDark ? 'text-[#22C55E]' : 'text-[#12382B]'}`}>
+              <span className={`font-semibold tracking-wider uppercase ${isDark ? 'text-[#22C55E]' : 'text-[#15803D]'}`}>
                 Local Execution Engine
               </span>
               <span aria-hidden="true" className={isDark ? 'text-[#3E5146]' : 'text-[#889B8F]'}>·</span>
@@ -255,7 +255,7 @@ pause`
               className={`px-3.5 py-2 rounded-xl border text-xs font-mono font-bold shadow-2xs ${
                 isDark
                   ? 'bg-[#060D0A] border-[#14261F] text-[#22C55E]'
-                  : 'bg-white border-[#CCD2C4] text-[#12382B]'
+                  : 'bg-[#EEF1EA] border-[#CBD3C5] text-[#15803D]'
               }`}
             >
               Standalone Python 3.11
@@ -264,7 +264,7 @@ pause`
         </div>
 
         {/* Script Selector Tabs */}
-        <div className={`flex flex-wrap items-center gap-2 mt-6 pt-5 border-t ${isDark ? 'border-[#14261F]' : 'border-[#CCD2C4]'}`}>
+        <div className={`flex flex-wrap items-center gap-2 mt-6 pt-5 border-t ${isDark ? 'border-[#14261F]' : 'border-[#CBD3C5]'}`}>
           {(Object.keys(scriptsData) as Array<keyof typeof scriptsData>).map(key => {
             const item = scriptsData[key];
             const isActive = activeScript === key;
@@ -276,10 +276,10 @@ pause`
                   isActive
                     ? isDark
                       ? 'bg-[#0E241C] text-[#22C55E] border border-[#22C55E]/40 font-bold shadow-xs'
-                      : 'bg-[#12382B] text-white font-bold shadow-xs'
+                      : 'bg-[#D6EEDD] text-[#15803D] border border-[#7BC496] font-bold shadow-xs'
                     : isDark
                     ? 'text-[#7A9187] hover:text-white bg-[#060D0A] border border-[#14261F]'
-                    : 'text-[#526458] hover:text-[#16221B] bg-white border border-[#CCD2C4]'
+                    : 'text-[#526458] hover:text-[#16221B] bg-[#EEF1EA] border border-[#CBD3C5]'
                 }`}
               >
                 <FileCode2 className="w-3.5 h-3.5" />
@@ -293,10 +293,10 @@ pause`
       {/* Script Detail Card */}
       <div
         className={`p-6 rounded-2xl border shadow-xs space-y-4 ${
-          isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#E2E6DC] border-[#CCD2C4]'
+          isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#E5EAE0] border-[#CBD3C5]'
         }`}
       >
-        <div className={`flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b ${isDark ? 'border-[#14261F]' : 'border-[#CCD2C4]'}`}>
+        <div className={`flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b ${isDark ? 'border-[#14261F]' : 'border-[#CBD3C5]'}`}>
           <div>
             <div className="flex items-center gap-2">
               <h3 className={`text-base font-bold font-mono flex items-center gap-2 ${isDark ? 'text-white' : 'text-[#16221B]'}`}>
@@ -313,7 +313,7 @@ pause`
               className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-mono font-semibold transition-colors cursor-pointer shadow-2xs border ${
                 isDark
                   ? 'bg-[#060D0A] border-[#14261F] text-[#22C55E] hover:bg-[#0E241C]'
-                  : 'bg-white hover:bg-[#12382B] hover:text-white text-[#12382B] border-[#CCD2C4]'
+                  : 'bg-[#EEF1EA] hover:bg-[#D6EEDD] hover:border-[#7BC496] text-[#15803D] border-[#CBD3C5]'
               }`}
             >
               {copied === activeScript ? (
@@ -334,14 +334,14 @@ pause`
         {/* Technical Highlights */}
         <div
           className={`p-4 rounded-xl border text-xs shadow-2xs ${
-            isDark ? 'bg-[#060D0A] border-[#14261F]' : 'bg-white border-[#CCD2C4]'
+            isDark ? 'bg-[#060D0A] border-[#14261F]' : 'bg-[#EEF1EA] border-[#CBD3C5]'
           }`}
         >
           <div className={`text-xs font-bold mb-2 flex items-center gap-1.5 font-mono ${isDark ? 'text-white' : 'text-[#16221B]'}`}>
-            <Layers className={`w-3.5 h-3.5 ${isDark ? 'text-[#22C55E]' : 'text-[#12382B]'}`} />
+            <Layers className={`w-3.5 h-3.5 ${isDark ? 'text-[#22C55E]' : 'text-[#15803D]'}`} />
             <span>Key Computational Workflow:</span>
           </div>
-          <ul className={`space-y-1 pl-4 list-disc ${isDark ? 'text-[#7A9187] marker:text-[#22C55E]' : 'text-[#526458] marker:text-[#12382B]'}`}>
+          <ul className={`space-y-1 pl-4 list-disc ${isDark ? 'text-[#7A9187] marker:text-[#22C55E]' : 'text-[#526458] marker:text-[#15803D]'}`}>
             {current.highlights.map((h, i) => (
               <li key={i}>{h}</li>
             ))}
@@ -349,7 +349,7 @@ pause`
         </div>
 
         {/* Code Content Box */}
-        <div className={`relative rounded-xl overflow-hidden border ${isDark ? 'border-[#14261F] bg-[#060D0A]' : 'border-[#CCD2C4] bg-[#0E1712]'}`}>
+        <div className={`relative rounded-xl overflow-hidden border ${isDark ? 'border-[#14261F] bg-[#060D0A]' : 'border-[#CBD3C5] bg-[#0E1712]'}`}>
           <div className={`flex items-center justify-between px-4 py-2 border-b text-[11px] font-mono ${isDark ? 'bg-[#040806] border-[#14261F] text-[#7A9187]' : 'bg-[#080E0B] border-[#1A2E24] text-[#80978E]'}`}>
             <span className="flex items-center gap-1.5">
               <Terminal className="w-3 h-3 text-[#22C55E]" />

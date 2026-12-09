@@ -38,13 +38,13 @@ export const LosoValidationView: React.FC = () => {
       {/* 1. Header Banner */}
       <div
         className={`border rounded-2xl p-4 sm:p-5 shadow-xs ${
-          isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#E2E6DC] border-[#CCD2C4]'
+          isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#E5EAE0] border-[#CBD3C5]'
         }`}
       >
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-1">
             <div className="flex items-center gap-2 text-xs font-mono">
-              <span className={`font-semibold uppercase tracking-wider ${isDark ? 'text-[#22C55E]' : 'text-[#12382B]'}`}>
+              <span className={`font-semibold uppercase tracking-wider ${isDark ? 'text-[#22C55E]' : 'text-[#15803D]'}`}>
                 Spatial Generalization
               </span>
               <span aria-hidden="true" className={isDark ? 'text-[#3E5146]' : 'text-[#889B8F]'}>·</span>
@@ -56,7 +56,7 @@ export const LosoValidationView: React.FC = () => {
               Model Evaluation on Unseen Test Districts
             </h1>
             <p className={`text-xs max-w-3xl leading-relaxed ${isDark ? 'text-[#7A9187]' : 'text-[#526458]'}`}>
-              Assessing spatial transferability by holding out 5 entire geographical districts (<code className={`font-semibold ${isDark ? 'text-[#22C55E]' : 'text-[#12382B]'}`}>gondia, nagpur, nashik, palghar, sangli</code>) during training. Below are the actual empirical evaluation metrics and inference predictions recorded in <code className={`font-semibold ${isDark ? 'text-[#22C55E]' : 'text-[#12382B]'}`}>evaluation_metrics.json</code>.
+              Evaluating spatial transferability by holding out 5 entire geographical districts (<code className={`font-semibold ${isDark ? 'text-[#22C55E]' : 'text-[#15803D]'}`}>gondia, nagpur, nashik, palghar, sangli</code>) during training. Below are the evaluation metrics and inference predictions recorded in <code className={`font-semibold ${isDark ? 'text-[#22C55E]' : 'text-[#15803D]'}`}>evaluation_metrics.json</code>.
             </p>
           </div>
 
@@ -65,7 +65,7 @@ export const LosoValidationView: React.FC = () => {
               className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-mono font-semibold shadow-2xs ${
                 isDark
                   ? 'bg-[#0E241C] border-[#183B2B] text-[#22C55E]'
-                  : 'bg-white border-[#CCD2C4] text-[#16A34A]'
+                  : 'bg-[#EEF1EA] border-[#CBD3C5] text-[#16A34A]'
               }`}
             >
               <CheckCircle2 className="w-4 h-4 text-[#22C55E]" />
@@ -80,7 +80,7 @@ export const LosoValidationView: React.FC = () => {
         {/* Metric 1: ROC-AUC */}
         <div
           className={`p-4 rounded-xl border shadow-xs ${
-            isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#E2E6DC] border-[#CCD2C4]'
+            isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#E5EAE0] border-[#CBD3C5]'
           }`}
         >
           <div className={`text-[11px] font-mono flex items-center justify-between uppercase ${isDark ? 'text-[#7A9187]' : 'text-[#526458]'}`}>
@@ -100,7 +100,7 @@ export const LosoValidationView: React.FC = () => {
         {/* Metric 2: F1-Score */}
         <div
           className={`p-4 rounded-xl border shadow-xs ${
-            isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#E2E6DC] border-[#CCD2C4]'
+            isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#E5EAE0] border-[#CBD3C5]'
           }`}
         >
           <div className={`text-[11px] font-mono flex items-center justify-between uppercase ${isDark ? 'text-[#7A9187]' : 'text-[#526458]'}`}>
@@ -120,7 +120,7 @@ export const LosoValidationView: React.FC = () => {
         {/* Metric 3: Accuracy */}
         <div
           className={`p-4 rounded-xl border shadow-xs ${
-            isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#E2E6DC] border-[#CCD2C4]'
+            isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#E5EAE0] border-[#CBD3C5]'
           }`}
         >
           <div className={`text-[11px] font-mono flex items-center justify-between uppercase ${isDark ? 'text-[#7A9187]' : 'text-[#526458]'}`}>
@@ -140,7 +140,7 @@ export const LosoValidationView: React.FC = () => {
         {/* Metric 4: Balanced Accuracy */}
         <div
           className={`p-4 rounded-xl border shadow-xs ${
-            isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#E2E6DC] border-[#CCD2C4]'
+            isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#E5EAE0] border-[#CBD3C5]'
           }`}
         >
           <div className={`text-[11px] font-mono flex items-center justify-between uppercase ${isDark ? 'text-[#7A9187]' : 'text-[#526458]'}`}>
@@ -161,10 +161,10 @@ export const LosoValidationView: React.FC = () => {
       {/* 3. Scientific Limitation & Partition Details */}
       <div
         className={`p-4 rounded-2xl border flex items-start gap-3 shadow-2xs ${
-          isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#EAECE4] border-[#CCD2C4]'
+          isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#EEF1EA] border-[#CBD3C5]'
         }`}
       >
-        <Info className={`w-5 h-5 shrink-0 mt-0.5 ${isDark ? 'text-[#22C55E]' : 'text-[#12382B]'}`} />
+        <Info className={`w-5 h-5 shrink-0 mt-0.5 ${isDark ? 'text-[#22C55E]' : 'text-[#15803D]'}`} />
         <div className="text-xs space-y-1">
           <span className={`font-bold font-mono block ${isDark ? 'text-white' : 'text-[#16221B]'}`}>
             Holdout Interpretation &amp; Class Imbalance Note
@@ -184,13 +184,13 @@ export const LosoValidationView: React.FC = () => {
       {metrics.metricsByCrop && (
         <div
           className={`p-4 sm:p-5 rounded-2xl border space-y-4 shadow-xs ${
-            isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#E2E6DC] border-[#CCD2C4]'
+            isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#E5EAE0] border-[#CBD3C5]'
           }`}
         >
-          <div className={`flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b ${isDark ? 'border-[#14261F]' : 'border-[#CCD2C4]'}`}>
+          <div className={`flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b ${isDark ? 'border-[#14261F]' : 'border-[#CBD3C5]'}`}>
             <div>
               <h3 className={`text-sm font-bold flex items-center gap-2 ${isDark ? 'text-white' : 'text-[#16221B]'}`}>
-                <Sprout className={`w-4 h-4 ${isDark ? 'text-[#22C55E]' : 'text-[#12382B]'}`} />
+                <Sprout className={`w-4 h-4 ${isDark ? 'text-[#22C55E]' : 'text-[#15803D]'}`} />
                 <span>Multi-Crop Kharif Generalization Performance (All 6 Crops)</span>
               </h3>
               <p className={`text-xs mt-0.5 ${isDark ? 'text-[#7A9187]' : 'text-[#526458]'}`}>
@@ -201,7 +201,7 @@ export const LosoValidationView: React.FC = () => {
               className={`px-2.5 py-1 rounded-xl border text-xs font-mono font-bold shadow-2xs ${
                 isDark
                   ? 'bg-[#060D0A] text-[#22C55E] border-[#183B2B]'
-                  : 'bg-white text-[#16A34A] border-[#CCD2C4]'
+                  : 'bg-[#EEF1EA] text-[#16A34A] border-[#CBD3C5]'
               }`}
             >
               Overall ROC-AUC: {(metrics.rocAuc * 100).toFixed(1)}% &middot; F1: {metrics.f1Score.toFixed(3)}
@@ -210,7 +210,7 @@ export const LosoValidationView: React.FC = () => {
 
           <div
             className={`overflow-x-auto border rounded-xl ${
-              isDark ? 'bg-[#060D0A] border-[#14261F]' : 'bg-white border-[#CCD2C4]'
+              isDark ? 'bg-[#060D0A] border-[#14261F]' : 'bg-[#EEF1EA] border-[#CBD3C5]'
             }`}
           >
             <table className="w-full text-left text-xs font-mono">
@@ -218,7 +218,7 @@ export const LosoValidationView: React.FC = () => {
                 className={`border-b ${
                   isDark
                     ? 'bg-[#060D0A] text-[#7A9187] border-[#14261F]'
-                    : 'bg-[#EAECE4] text-[#526458] border-[#CCD2C4]'
+                    : 'bg-[#EEF1EA] text-[#526458] border-[#CBD3C5]'
                 }`}
               >
                 <tr>
@@ -231,11 +231,11 @@ export const LosoValidationView: React.FC = () => {
                   <th className="py-2.5 px-3 text-right">PR-AUC</th>
                 </tr>
               </thead>
-              <tbody className={`divide-y ${isDark ? 'divide-[#14261F]' : 'divide-[#CCD2C4]'}`}>
+              <tbody className={`divide-y ${isDark ? 'divide-[#14261F]' : 'divide-[#CBD3C5]'}`}>
                 {Object.entries(metrics.metricsByCrop).map(([cropName, cMetrics]) => (
                   <tr
                     key={cropName}
-                    className={`transition-colors ${isDark ? 'hover:bg-[#0E241C]/40' : 'hover:bg-[#F2F4EE]'}`}
+                    className={`transition-colors ${isDark ? 'hover:bg-[#0E241C]/40' : 'hover:bg-[#E4E9DF]'}`}
                   >
                     <td className={`py-2 px-3 font-medium flex items-center gap-2 ${isDark ? 'text-white' : 'text-[#16221B]'}`}>
                       <span className="w-2 h-2 rounded-full bg-[#22C55E]" />
@@ -270,17 +270,17 @@ export const LosoValidationView: React.FC = () => {
       {/* 5. Held-out Test District Predictions Table */}
       <div
         className={`p-4 sm:p-5 rounded-2xl border space-y-4 shadow-xs ${
-          isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#E2E6DC] border-[#CCD2C4]'
+          isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#E5EAE0] border-[#CBD3C5]'
         }`}
       >
-        <div className={`flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b ${isDark ? 'border-[#14261F]' : 'border-[#CCD2C4]'}`}>
+        <div className={`flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b ${isDark ? 'border-[#14261F]' : 'border-[#CBD3C5]'}`}>
           <div>
             <h3 className={`text-sm font-bold flex items-center gap-2 ${isDark ? 'text-white' : 'text-[#16221B]'}`}>
-              <Table className={`w-4 h-4 ${isDark ? 'text-[#22C55E]' : 'text-[#12382B]'}`} />
+              <Table className={`w-4 h-4 ${isDark ? 'text-[#22C55E]' : 'text-[#15803D]'}`} />
               <span>Held-out Test District Predictions (20 Seasons Evaluated)</span>
             </h3>
             <p className={`text-xs mt-0.5 ${isDark ? 'text-[#7A9187]' : 'text-[#526458]'}`}>
-              Empirical inference records from unseen test districts withheld during CNN-LSTM training
+              Held-out inference predictions from test districts withheld during CNN-LSTM training
             </p>
           </div>
 
@@ -298,7 +298,7 @@ export const LosoValidationView: React.FC = () => {
 
         <div
           className={`overflow-x-auto border rounded-xl ${
-            isDark ? 'bg-[#060D0A] border-[#14261F]' : 'bg-white border-[#CCD2C4]'
+            isDark ? 'bg-[#060D0A] border-[#14261F]' : 'bg-[#EEF1EA] border-[#CBD3C5]'
           }`}
         >
           <table className="w-full text-left text-xs font-mono">
@@ -306,7 +306,7 @@ export const LosoValidationView: React.FC = () => {
               className={`border-b ${
                 isDark
                   ? 'bg-[#060D0A] text-[#7A9187] border-[#14261F]'
-                  : 'bg-[#EAECE4] text-[#526458] border-[#CCD2C4]'
+                  : 'bg-[#EEF1EA] text-[#526458] border-[#CBD3C5]'
               }`}
             >
               <tr>
@@ -319,13 +319,13 @@ export const LosoValidationView: React.FC = () => {
                 <th className="py-2.5 px-3 text-center">Evaluation</th>
               </tr>
             </thead>
-            <tbody className={`divide-y ${isDark ? 'divide-[#14261F]' : 'divide-[#CCD2C4]'}`}>
+            <tbody className={`divide-y ${isDark ? 'divide-[#14261F]' : 'divide-[#CBD3C5]'}`}>
               {filteredPredictions.map((row, idx) => {
                 const isCorrect = (row.predictedProbability >= 0.5 ? 1 : 0) === row.actualFailure;
                 return (
                   <tr
                     key={idx}
-                    className={`transition-colors ${isDark ? 'hover:bg-[#0E241C]/40' : 'hover:bg-[#F2F4EE]'}`}
+                    className={`transition-colors ${isDark ? 'hover:bg-[#0E241C]/40' : 'hover:bg-[#E4E9DF]'}`}
                   >
                     <td className={`py-2 px-3 font-medium ${isDark ? 'text-white' : 'text-[#16221B]'}`}>{row.district}</td>
                     <td className={`py-2 px-3 ${isDark ? 'text-[#7A9187]' : 'text-[#526458]'}`}>{row.cropYear}</td>

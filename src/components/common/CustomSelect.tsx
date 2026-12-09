@@ -87,12 +87,12 @@ export function CustomSelect<T extends string | number>({
               ? 'bg-[#0E241C] border-[#22C55E] text-white shadow-[0_0_12px_rgba(34,197,94,0.18)]'
               : 'bg-[#060D0A] border-[#14261F] text-[#E8EFEB] hover:border-[#22C55E]/60'
             : isOpen
-            ? 'bg-white border-[#12382B] text-[#16221B] shadow-sm'
-            : 'bg-white border-[#CCD2C4] text-[#16221B] hover:border-[#12382B]'
+            ? 'bg-[#E4E9DF] border-[#7BC496] text-[#15803D] shadow-sm'
+            : 'bg-[#EEF1EA] border-[#CBD3C5] text-[#16221B] hover:bg-[#E4E9DF] hover:border-[#7BC496]'
         } ${buttonClassName}`}
       >
         {icon && (
-          <span className={`shrink-0 ${isDark ? 'text-[#22C55E]' : 'text-[#12382B]'}`}>
+          <span className={`shrink-0 ${isDark ? 'text-[#22C55E]' : 'text-[#15803D]'}`}>
             {icon}
           </span>
         )}
@@ -128,7 +128,7 @@ export function CustomSelect<T extends string | number>({
           } min-w-[170px] ${
             isDark
               ? 'bg-[#091410] border-[#14261F] shadow-[0_8px_32px_rgba(0,0,0,0.8)]'
-              : 'bg-white border-[#CCD2C4] shadow-xl'
+              : 'bg-[#EEF1EA] border-[#CBD3C5] shadow-xl'
           } ${menuClassName}`}
         >
           {options.map(option => {
@@ -146,10 +146,10 @@ export function CustomSelect<T extends string | number>({
                   isSelected
                     ? isDark
                       ? 'bg-[#0E241C] text-[#22C55E] font-bold'
-                      : 'bg-[#12382B] text-white font-bold'
+                      : 'bg-[#D6EEDD] text-[#15803D] font-bold'
                     : isDark
                     ? 'text-[#E8EFEB] hover:bg-[#122A20]'
-                    : 'text-[#16221B] hover:bg-[#F2F4EE]'
+                    : 'text-[#16221B] hover:bg-[#E4E9DF]'
                 }`}
               >
                 <div className="flex items-center gap-2 min-w-0">
@@ -162,7 +162,7 @@ export function CustomSelect<T extends string | number>({
                           isSelected
                             ? isDark
                               ? 'text-[#22C55E]/80'
-                              : 'text-emerald-100'
+                              : 'text-[#2C5B49]'
                             : isDark
                             ? 'text-[#7A9187]'
                             : 'text-[#718277]'
@@ -181,10 +181,10 @@ export function CustomSelect<T extends string | number>({
                         isSelected
                           ? isDark
                             ? 'bg-[#0D241B] text-[#22C55E] border border-[#173D2C]'
-                            : 'bg-white/20 text-white'
+                            : 'bg-[#C5E7D0] text-[#15803D]'
                           : isDark
                           ? 'bg-[#060D0A] text-[#7A9187] border border-[#14261F]'
-                          : 'bg-[#EAECE4] text-[#526458]'
+                          : 'bg-[#E5EAE0] text-[#526458]'
                       }`}
                     >
                       {option.badge}

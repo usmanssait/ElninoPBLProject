@@ -16,13 +16,13 @@ export const SeasonalClimateCard: React.FC<SeasonalClimateCardProps> = ({ classN
       className={`rounded-2xl p-3.5 sm:p-4 flex flex-col justify-between shadow-xs transition-colors ${
         isDark
           ? 'bg-[#091410] border border-[#14261F]'
-          : 'bg-[#E2E6DC] border border-[#CCD2C4]'
+          : 'bg-[#E5EAE0] border border-[#CBD3C5]'
       } ${className}`}
     >
       {/* 1. Header */}
       <div
         className={`flex items-center justify-between pb-2 border-b ${
-          isDark ? 'border-[#14261F]/60' : 'border-[#CCD2C4]'
+          isDark ? 'border-[#14261F]/60' : 'border-[#CBD3C5]'
         }`}
       >
         <span
@@ -44,7 +44,7 @@ export const SeasonalClimateCard: React.FC<SeasonalClimateCardProps> = ({ classN
           className={`p-3 sm:p-3.5 rounded-xl border flex flex-col justify-between transition-colors ${
             isDark
               ? 'bg-[#060D0A] border-[#14261F] hover:border-[#38BDF8]/40'
-              : 'bg-[#EAECE4] border-[#CCD2C4] hover:border-[#0284C7]/40'
+              : 'bg-[#EEF1EA] border-[#CBD3C5] hover:border-[#0284C7]/40'
           }`}
         >
           <div
@@ -78,7 +78,7 @@ export const SeasonalClimateCard: React.FC<SeasonalClimateCardProps> = ({ classN
           className={`p-3 sm:p-3.5 rounded-xl border flex flex-col justify-between transition-colors ${
             isDark
               ? 'bg-[#060D0A] border-[#14261F] hover:border-[#D93838]/40'
-              : 'bg-[#EAECE4] border-[#CCD2C4] hover:border-[#DC2626]/40'
+              : 'bg-[#EEF1EA] border-[#CBD3C5] hover:border-[#DC2626]/40'
           }`}
         >
           <div
@@ -120,7 +120,7 @@ export const SeasonalClimateCard: React.FC<SeasonalClimateCardProps> = ({ classN
           className={`p-3 sm:p-3.5 rounded-xl border flex flex-col justify-between transition-colors ${
             isDark
               ? 'bg-[#060D0A] border-[#14261F] hover:border-[#22C55E]/40'
-              : 'bg-[#EAECE4] border-[#CCD2C4] hover:border-[#12382B]/40'
+              : 'bg-[#EEF1EA] border-[#CBD3C5] hover:border-[#15803D]/40'
           }`}
         >
           <div
@@ -129,7 +129,7 @@ export const SeasonalClimateCard: React.FC<SeasonalClimateCardProps> = ({ classN
             }`}
           >
             <Sprout
-              className={`w-4 h-4 shrink-0 ${isDark ? 'text-[#22C55E]' : 'text-[#12382B]'}`}
+              className={`w-4 h-4 shrink-0 ${isDark ? 'text-[#22C55E]' : 'text-[#15803D]'}`}
             />
             <span className="truncate">Spatial Scope</span>
           </div>
@@ -153,7 +153,7 @@ export const SeasonalClimateCard: React.FC<SeasonalClimateCardProps> = ({ classN
       {/* 3. Bottom Meta Row */}
       <div
         className={`flex items-center justify-between text-[10px] sm:text-[11px] font-mono pt-1.5 border-t ${
-          isDark ? 'border-[#14261F]/60 text-[#7A9187]' : 'border-[#CCD2C4] text-[#526458]'
+          isDark ? 'border-[#14261F]/60 text-[#7A9187]' : 'border-[#CBD3C5] text-[#526458]'
         }`}
       >
         <span>IMD Gridded: 0.25°</span>

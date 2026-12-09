@@ -1,8 +1,8 @@
-# Machine Learning Model Documentation: Spatiotemporal CNN-LSTM for Kharif Rice Failure
+# Machine Learning Model Documentation: Spatiotemporal CNN–LSTM Framework for Maharashtra Kharif Crop Failure Prediction
 
-**Project**: Spatiotemporal Deep Learning Framework for All-Kharif Crop Failure Prediction Under Meteorological & ENSO Anomalies  
+**Project**: Spatiotemporal CNN–LSTM Framework for Maharashtra Kharif Crop Failure Prediction  
 **Target Crop**: Kharif Rice (*Oryza sativa*) in Canonical Producing Belts of Maharashtra, India  
-**Version**: 2.1 (Audited Data Pipeline & Multi-Year Dataset Alignment)  
+**Version**: 2.1 (Data Pipeline & Multi-Year Dataset Alignment)  
 **Date**: October 2026  
 
 ---
@@ -62,7 +62,7 @@ $$y_i = \mathbb{I}\left(\frac{Y_{i, t} - \bar{Y}_{i, \text{Olympic}}}{\bar{Y}_{i
 
 ## 3. Preprocessing, Cloud Masking & Imputation Pipeline
 
-Tropical monsoon cloud cover is a fundamental challenge for optical remote sensing over India. The pipeline resolves this with mathematical rigor:
+Tropical monsoon cloud cover is a key challenge for optical remote sensing over India. The pipeline handles cloud gaps as follows:
 
 1. **Scene Classification Layer (SCL) Filtering**:
    - Only clear land pixels (SCL = 4: Vegetation, 5: Bare Soil, 6: Water, 7: Unclassified) are admitted.
@@ -150,7 +150,7 @@ where:
 
 ---
 
-## 6. Empirical Evaluation & Benchmark Comparisons
+## 6. Model Evaluation & Benchmark Comparisons
 
 All evaluations enforce **strict grouped splits by district**: all patches of a district are kept together so no spatial autocorrelation leaks between train and test sets.
 
@@ -191,7 +191,7 @@ In each fold, an entire Kharif season is held out from training and evaluated st
 
 ---
 
-## 7. Transparent Data Integrity & Limitation Disclosures
+## 7. Data Coverage & Scope Notes
 
 1. **Current Local GeoTIFF Coverage**:
    - The local raster directory (`data/Maharashtra_Sentinel2_Rice_Patches...`) contains **20 GeoTIFF patches from Kharif 2019 only**.
@@ -200,7 +200,7 @@ In each fold, an entire Kharif season is held out from training and evaluated st
    - **True end-to-end multi-year raster verification requires exporting the 2020–2022 GeoTIFFs using `scripts/extract_sentinel2_cropland.js` in Google Earth Engine.**
 2. **ENSO Anomaly Window in Training Range**:
    - The available satellite archive covers 2019–2022. During these years, June–August mean ONI values were $+0.30^\circ\text{C}$ (2019), $-0.40^\circ\text{C}$ (2020), $-0.43^\circ\text{C}$ (2021), and $-0.97^\circ\text{C}$ (2022).
-   - None of the training seasons experienced a full-blown strong El Niño ($\text{ONI} \ge +1.5^\circ\text{C}$, like 2015 or 1997). The model demonstrates sensitivity to precipitation deficits and vegetation vigor anomalies, but full empirical validation under extreme El Niño conditions requires synthetic stress testing or historical hindcasting.
+   - None of the training seasons experienced a strong El Niño ($\text{ONI} \ge +1.5^\circ\text{C}$, like 2015 or 1997). Model evaluation under extreme El Niño conditions therefore uses parametric scenario simulation or historical hindcasting.
 3. **Rice-Only Model Framing**:
    - All Sentinel-2 patches are centered on verified rice fields derived from the 10m India Rice classification layer.
    - The model must NOT be applied to non-rice crops (Soybean, Cotton, Bajra) without retraining on dedicated crop-specific parcels.

@@ -26,7 +26,7 @@ export const KpiCards: React.FC<KpiCardsProps> = ({ className = '' }) => {
         className={`p-3.5 rounded-xl border flex items-center justify-between transition-colors shadow-xs ${
           isDark
             ? 'bg-[#091410] border-[#14261F] hover:border-[#1E3A2F]'
-            : 'bg-[#E2E6DC] border-[#CCD2C4] hover:border-[#12382B]/40'
+            : 'bg-[#E5EAE0] border-[#CBD3C5] hover:border-[#7BC496]'
         }`}
       >
         <div className="space-y-0.5">
@@ -54,7 +54,7 @@ export const KpiCards: React.FC<KpiCardsProps> = ({ className = '' }) => {
           className={`w-9 h-9 rounded-xl border flex items-center justify-center shrink-0 ${
             isDark
               ? 'bg-[#0D241B] border-[#173D2C] text-[#22C55E]'
-              : 'bg-[#D8DECFC0] border-[#CCD2C4] text-[#12382B]'
+              : 'bg-[#D6EEDD] border-[#7BC496] text-[#15803D]'
           }`}
         >
           <Sprout className="w-5 h-5" />
@@ -66,7 +66,7 @@ export const KpiCards: React.FC<KpiCardsProps> = ({ className = '' }) => {
         className={`p-3.5 rounded-xl border flex items-center justify-between transition-colors shadow-xs ${
           isDark
             ? 'bg-[#091410] border-[#14261F] hover:border-[#1E3A2F]'
-            : 'bg-[#E2E6DC] border-[#CCD2C4] hover:border-[#DC2626]/40'
+            : 'bg-[#E5EAE0] border-[#CBD3C5] hover:border-[#DC2626]/40'
         }`}
       >
         <div className="space-y-0.5">
@@ -110,7 +110,7 @@ export const KpiCards: React.FC<KpiCardsProps> = ({ className = '' }) => {
         className={`p-3.5 rounded-xl border flex items-center justify-between transition-colors shadow-xs ${
           isDark
             ? 'bg-[#091410] border-[#14261F] hover:border-[#1E3A2F]'
-            : 'bg-[#E2E6DC] border-[#CCD2C4] hover:border-[#16A34A]/40'
+            : 'bg-[#E5EAE0] border-[#CBD3C5] hover:border-[#16A34A]/40'
         }`}
       >
         <div className="space-y-0.5">
@@ -154,7 +154,7 @@ export const KpiCards: React.FC<KpiCardsProps> = ({ className = '' }) => {
         className={`p-3.5 rounded-xl border flex items-center justify-between transition-colors shadow-xs ${
           isDark
             ? 'bg-[#091410] border-[#14261F] hover:border-[#1E3A2F]'
-            : 'bg-[#E2E6DC] border-[#CCD2C4] hover:border-[#12382B]/40'
+            : 'bg-[#E5EAE0] border-[#CBD3C5] hover:border-[#7BC496]'
         }`}
       >
         <div className="space-y-0.5">
@@ -194,7 +194,7 @@ export const KpiCards: React.FC<KpiCardsProps> = ({ className = '' }) => {
         className={`p-3.5 rounded-xl border flex items-center justify-between transition-colors shadow-xs ${
           isDark
             ? 'bg-[#091410] border-[#14261F] hover:border-[#1E3A2F]'
-            : 'bg-[#E2E6DC] border-[#CCD2C4] hover:border-[#0284C7]/40'
+            : 'bg-[#E5EAE0] border-[#CBD3C5] hover:border-[#0284C7]/40'
         }`}
       >
         <div className="space-y-0.5">
@@ -215,7 +215,7 @@ export const KpiCards: React.FC<KpiCardsProps> = ({ className = '' }) => {
             </span>
           </div>
           <span className={`text-[10px] font-mono block ${isDark ? 'text-[#6A8177]' : 'text-[#718277]'}`}>
-            Rice Belt Seasonal Mean
+            {selectedCrop === 'ALL' ? 'Monitored Districts Mean' : `${selectedCrop} Districts Mean`}
           </span>
         </div>
         <div
@@ -234,7 +234,7 @@ export const KpiCards: React.FC<KpiCardsProps> = ({ className = '' }) => {
         className={`p-3.5 rounded-xl border flex items-center justify-between transition-colors shadow-xs ${
           isDark
             ? 'bg-[#091410] border-[#14261F] hover:border-[#1E3A2F]'
-            : 'bg-[#E2E6DC] border-[#CCD2C4] hover:border-[#12382B]/40'
+            : 'bg-[#E5EAE0] border-[#CBD3C5] hover:border-[#7BC496]'
         }`}
       >
         <div className="space-y-0.5">

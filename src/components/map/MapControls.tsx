@@ -28,11 +28,11 @@ export const MapControls: React.FC<MapControlsProps> = ({
           className={`w-8 h-8 rounded-lg border flex items-center justify-center transition-colors cursor-pointer shadow-md ${
             isDark
               ? 'bg-[#0C1B15]/90 hover:bg-[#122A20] border-[#163327] text-white'
-              : 'bg-white/95 hover:bg-white border-[#CCD2C4] text-[#16221B]'
+              : 'bg-[#EEF1EA]/92 hover:bg-[#E4E9DF] border-[#CBD3C5] text-[#16221B]'
           }`}
           title="Zoom In"
         >
-          <ZoomIn className={`w-4 h-4 ${isDark ? 'text-[#A4B8AF]' : 'text-[#12382B]'}`} />
+          <ZoomIn className={`w-4 h-4 ${isDark ? 'text-[#A4B8AF]' : 'text-[#15803D]'}`} />
         </button>
         <button
           type="button"
@@ -40,11 +40,11 @@ export const MapControls: React.FC<MapControlsProps> = ({
           className={`w-8 h-8 rounded-lg border flex items-center justify-center transition-colors cursor-pointer shadow-md ${
             isDark
               ? 'bg-[#0C1B15]/90 hover:bg-[#122A20] border-[#163327] text-white'
-              : 'bg-white/95 hover:bg-white border-[#CCD2C4] text-[#16221B]'
+              : 'bg-[#EEF1EA]/92 hover:bg-[#E4E9DF] border-[#CBD3C5] text-[#16221B]'
           }`}
           title="Zoom Out"
         >
-          <ZoomOut className={`w-4 h-4 ${isDark ? 'text-[#A4B8AF]' : 'text-[#12382B]'}`} />
+          <ZoomOut className={`w-4 h-4 ${isDark ? 'text-[#A4B8AF]' : 'text-[#15803D]'}`} />
         </button>
         <button
           type="button"
@@ -52,17 +52,17 @@ export const MapControls: React.FC<MapControlsProps> = ({
           className={`w-8 h-8 rounded-lg border flex items-center justify-center transition-colors cursor-pointer shadow-md ${
             isDark
               ? 'bg-[#0C1B15]/90 hover:bg-[#122A20] border-[#163327] text-white'
-              : 'bg-white/95 hover:bg-white border-[#CCD2C4] text-[#16221B]'
+              : 'bg-[#EEF1EA]/92 hover:bg-[#E4E9DF] border-[#CBD3C5] text-[#16221B]'
           }`}
           title="Reset Position"
         >
-          <RotateCcw className={`w-3.5 h-3.5 ${isDark ? 'text-[#A4B8AF]' : 'text-[#12382B]'}`} />
+          <RotateCcw className={`w-3.5 h-3.5 ${isDark ? 'text-[#A4B8AF]' : 'text-[#15803D]'}`} />
         </button>
         <div
           className={`px-1 py-0.5 rounded-md border text-[9px] font-mono text-center select-none shadow-xs font-semibold ${
             isDark
               ? 'bg-[#0C1B15]/90 border-[#163327] text-[#7A9187]'
-              : 'bg-white/95 border-[#CCD2C4] text-[#526458]'
+              : 'bg-[#EEF1EA]/92 border-[#CBD3C5] text-[#526458]'
           }`}
         >
           {Math.round(zoomLevel * 100)}%
@@ -75,10 +75,10 @@ export const MapControls: React.FC<MapControlsProps> = ({
           className={`hidden sm:flex items-center gap-2 px-2.5 py-1 rounded-lg border text-[10px] font-mono backdrop-blur-xs shadow-md ${
             isDark
               ? 'bg-[#0C1B15]/90 border-[#163327] text-[#849B90]'
-              : 'bg-white/95 border-[#CCD2C4] text-[#16221B]'
+              : 'bg-[#EEF1EA]/92 border-[#CBD3C5] text-[#16221B]'
           }`}
         >
-          <span className={`font-semibold ${isDark ? 'text-[#22C55E]' : 'text-[#12382B]'}`}>Pan: Drag</span>
+          <span className={`font-semibold ${isDark ? 'text-[#22C55E]' : 'text-[#15803D]'}`}>Pan: Drag</span>
           <span className={isDark ? 'text-[#2C4A3C]' : 'text-[#A4B0A4]'}>·</span>
           <span>Zoom: Scroll Wheel</span>
           <span className={isDark ? 'text-[#2C4A3C]' : 'text-[#A4B0A4]'}>·</span>
@@ -88,13 +88,13 @@ export const MapControls: React.FC<MapControlsProps> = ({
           className={`w-8 h-8 rounded-full border flex flex-col items-center justify-center shadow-md ${
             isDark
               ? 'bg-[#0C1B15]/80 border-[#163327]'
-              : 'bg-white/95 border-[#CCD2C4]'
+              : 'bg-[#EEF1EA]/92 border-[#CBD3C5]'
           }`}
         >
-          <span className={`text-[11px] font-bold font-mono leading-none ${isDark ? 'text-[#22C55E]' : 'text-[#12382B]'}`}>
+          <span className={`text-[11px] font-bold font-mono leading-none ${isDark ? 'text-[#22C55E]' : 'text-[#15803D]'}`}>
             N
           </span>
-          <span className={`text-[9px] leading-none ${isDark ? 'text-[#22C55E]' : 'text-[#12382B]'}`}>
+          <span className={`text-[9px] leading-none ${isDark ? 'text-[#22C55E]' : 'text-[#15803D]'}`}>
             ▲
           </span>
         </div>
@@ -105,7 +105,7 @@ export const MapControls: React.FC<MapControlsProps> = ({
         className={`absolute bottom-3.5 left-3.5 z-20 pointer-events-none select-none flex flex-col gap-1 font-mono text-[9px] p-1.5 rounded-lg border shadow-xs ${
           isDark
             ? 'bg-[#0C1B15]/80 border-[#163327] text-[#7A9187]'
-            : 'bg-white/95 border-[#CCD2C4] text-[#526458]'
+            : 'bg-[#EEF1EA]/92 border-[#CBD3C5] text-[#526458]'
         }`}
       >
         <div className="flex justify-between w-28 text-[9px] font-semibold">
@@ -116,13 +116,13 @@ export const MapControls: React.FC<MapControlsProps> = ({
         </div>
         <div
           className={`h-1 w-28 flex border ${
-            isDark ? 'bg-[#14261F] border-[#213F33]' : 'bg-[#CCD2C4] border-[#B0B8A6]'
+            isDark ? 'bg-[#14261F] border-[#213F33]' : 'bg-[#CBD3C5] border-[#B0BBA9]'
           }`}
         >
-          <div className={`w-1/4 h-full ${isDark ? 'bg-white' : 'bg-[#12382B]'}`}></div>
-          <div className={`w-1/4 h-full ${isDark ? 'bg-[#14261F]' : 'bg-white'}`}></div>
-          <div className={`w-1/4 h-full ${isDark ? 'bg-white' : 'bg-[#12382B]'}`}></div>
-          <div className={`w-1/4 h-full ${isDark ? 'bg-[#14261F]' : 'bg-white'}`}></div>
+          <div className={`w-1/4 h-full ${isDark ? 'bg-white' : 'bg-[#16221B]'}`}></div>
+          <div className={`w-1/4 h-full ${isDark ? 'bg-[#14261F]' : 'bg-[#EEF1EA]'}`}></div>
+          <div className={`w-1/4 h-full ${isDark ? 'bg-white' : 'bg-[#16221B]'}`}></div>
+          <div className={`w-1/4 h-full ${isDark ? 'bg-[#14261F]' : 'bg-[#EEF1EA]'}`}></div>
         </div>
       </div>
     </>

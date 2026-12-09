@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect, useCallback } from 'react';
+import React, { useState, useRef, useEffect, useCallback, useMemo } from 'react';
 import { useDashboard } from '../../context/DashboardContext';
 import { useAppTheme } from '../../context/ThemeContext';
 import {
@@ -56,17 +56,24 @@ export const DistrictChoropleth: React.FC<DistrictChoroplethProps> = ({
 
   const { isDark } = useAppTheme();
 
-  // Helper to clamp pan offsets so user can never pan Maharashtra out of view
+  // Helper to clamp pan offsets proportionally to zoom so outer districts stay reachable without exposing map edges
   const clampPanOffset = useCallback(
     (x: number, y: number, zoom: number): { x: number; y: number } => {
       const el = containerRef.current;
       const width = el ? el.clientWidth : 750;
       const height = el ? el.clientHeight : 520;
 
-      // At zoom 1.0, allow elastic navigation without losing the state
-      // As zoom increases, allow proportional panning to reach every corner
-      const maxPanX = Math.max(80, ((zoom - 0.65) / zoom) * (width * 0.75));
-      const maxPanY = Math.max(65, ((zoom - 0.65) / zoom) * (height * 0.75));
+      const baseScale = Math.min(width / 860, Math.min(height, 560) / 713);
+      const svgW = 860 * baseScale;
+      const svgH = 713 * baseScale;
+
+      const stateReachX = svgW * zoom * 0.52;
+      const stateReachY = svgH * zoom * 0.52;
+      const imgLimitX = Math.max(80, 1480 * baseScale * zoom - width * 0.5);
+      const imgLimitY = Math.max(65, 1140 * baseScale * zoom - height * 0.5);
+
+      const maxPanX = Math.max(80, Math.min(stateReachX, imgLimitX));
+      const maxPanY = Math.max(65, Math.min(stateReachY, imgLimitY));
 
       return {
         x: Math.max(-maxPanX, Math.min(maxPanX, x)),
@@ -190,18 +197,22 @@ export const DistrictChoropleth: React.FC<DistrictChoroplethProps> = ({
     (distId: string, isSelected: boolean, isHovered: boolean) => {
       const isMonitored = monitoredDistrictsForCrop.some(d => d.id === distId);
 
-      // Non-monitored districts: neutral translucent smoke glass (no muddy green)
+      // Non-monitored / no-data districts: light veil so underlying relief stays visible with subtle borders
       if (!isMonitored) {
         return {
           fill: isDark
-            ? isHovered ? 'rgba(38, 50, 68, 0.40)' : 'rgba(24, 32, 44, 0.20)'
-            : isHovered ? 'rgba(100, 116, 139, 0.30)' : 'rgba(148, 163, 184, 0.16)',
-          stroke: isSelected
-            ? '#38BDF8'
+            ? isHovered
+              ? 'rgba(30, 44, 62, 0.34)'
+              : 'rgba(12, 20, 28, 0.16)'
             : isHovered
-            ? (isDark ? 'rgba(203, 213, 225, 0.60)' : 'rgba(71, 85, 105, 0.65)')
-            : (isDark ? 'rgba(148, 163, 184, 0.22)' : 'rgba(100, 116, 139, 0.28)'),
-          strokeWidth: isSelected ? 2.4 : isHovered ? 1.4 : 0.75,
+            ? 'rgba(220, 228, 220, 0.40)'
+            : 'rgba(244, 247, 242, 0.20)',
+          stroke: isSelected
+            ? (isDark ? '#38BDF8' : '#0284C7')
+            : isHovered
+            ? (isDark ? 'rgba(226, 232, 240, 0.70)' : 'rgba(30, 41, 59, 0.65)')
+            : (isDark ? 'rgba(203, 213, 225, 0.38)' : 'rgba(51, 65, 85, 0.34)'),
+          strokeWidth: isSelected ? 2.4 : isHovered ? 1.4 : 0.9,
           isMonitored: false,
         };
       }
@@ -332,6 +343,18 @@ export const DistrictChoropleth: React.FC<DistrictChoroplethProps> = ({
     [mode, currentYearMetrics, inSeasonModelPredictions, monitoredDistrictsForCrop, isDark]
   );
 
+  const sortedPolygons = useMemo(() => {
+    const monitoredSet = new Set(monitoredDistrictsForCrop.map(d => d.id));
+    return [...MAHARASHTRA_GEOJSON_POLYGONS].sort((a, b) => {
+      const rank = (id: string) => {
+        if (id === selectedDistrictId) return 3;
+        if (id === hoveredDistrictId) return 2;
+        return monitoredSet.has(id) ? 1 : 0;
+      };
+      return rank(a.id) - rank(b.id);
+    });
+  }, [monitoredDistrictsForCrop, hoveredDistrictId, selectedDistrictId]);
+
   const getDistrictLabel = (poly: GeoDistrictPolygon, zoom: number) => {
     if (poly.id === 'mumbai_city') {
       if (zoom < 1.6) return null;
@@ -357,13 +380,13 @@ export const DistrictChoropleth: React.FC<DistrictChoroplethProps> = ({
       className={`rounded-2xl p-3.5 relative overflow-hidden shadow-xs transition-colors ${
         isDark
           ? 'bg-[#091410] border border-[#14261F]'
-          : 'bg-[#E2E6DC] border border-[#CCD2C4]'
+          : 'bg-[#E5EAE0] border border-[#CBD3C5]'
       } ${className}`}
     >
       {/* Map Header & Legend Row */}
       <div
         className={`flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-2.5 border-b ${
-          isDark ? 'border-[#14261F]' : 'border-[#CCD2C4]'
+          isDark ? 'border-[#14261F]' : 'border-[#CBD3C5]'
         }`}
       >
         <div>
@@ -421,8 +444,8 @@ export const DistrictChoropleth: React.FC<DistrictChoroplethProps> = ({
             <span
               className="w-2.5 h-2.5 rounded-full border shadow-xs"
               style={{
-                backgroundColor: isDark ? 'rgba(38, 50, 68, 0.50)' : 'rgba(148, 163, 184, 0.35)',
-                borderColor: isDark ? '#475569' : '#94A3B8',
+                backgroundColor: isDark ? 'rgba(30, 41, 59, 0.65)' : 'rgba(226, 232, 240, 0.75)',
+                borderColor: isDark ? 'rgba(203, 213, 225, 0.65)' : 'rgba(51, 65, 85, 0.55)',
               }}
             />
             <span
@@ -435,7 +458,7 @@ export const DistrictChoropleth: React.FC<DistrictChoroplethProps> = ({
           </div>
           <div
             className={`flex items-center gap-1.5 pl-2 border-l ${
-              isDark ? 'border-[#14261F]' : 'border-[#CCD2C4]'
+              isDark ? 'border-[#14261F]' : 'border-[#CBD3C5]'
             }`}
           >
             <span className="w-2 h-2 rounded-full bg-[#38BDF8] animate-pulse" />
@@ -444,12 +467,12 @@ export const DistrictChoropleth: React.FC<DistrictChoroplethProps> = ({
                 isDark ? 'text-[#67E8F9]' : 'text-[#0284C7]'
               }`}
             >
-              Sentinel-2 DEM Layer
+              DEM Shaded Relief
             </span>
           </div>
           <div
             className={`flex items-center gap-1.5 pl-2 border-l ${
-              isDark ? 'border-[#14261F]' : 'border-[#CCD2C4]'
+              isDark ? 'border-[#14261F]' : 'border-[#CBD3C5]'
             }`}
           >
             <button
@@ -459,10 +482,10 @@ export const DistrictChoropleth: React.FC<DistrictChoroplethProps> = ({
                 showLabels
                   ? isDark
                     ? 'bg-[#0E241C] text-[#22C55E] border-[#22C55E]'
-                    : 'bg-[#12382B] text-white border-[#12382B]'
+                    : 'bg-[#D6EEDD] text-[#15803D] border-[#7BC496] font-semibold'
                   : isDark
                   ? 'bg-[#060D0A] border-[#14261F] text-[#7A9187] hover:text-white hover:border-[#22C55E]'
-                  : 'bg-white border-[#CCD2C4] text-[#526458] hover:text-[#16221B]'
+                  : 'bg-[#EEF1EA] border-[#CBD3C5] text-[#526458] hover:bg-[#E4E9DF] hover:text-[#15803D] hover:border-[#7BC496]'
               }`}
             >
               Labels: {showLabels ? 'ON' : 'OFF'}
@@ -506,8 +529,17 @@ export const DistrictChoropleth: React.FC<DistrictChoroplethProps> = ({
             willChange: isDragging || isWheeling ? 'transform' : 'auto',
           }}
         >
-          {/* SVG Definitions for Selection Glow */}
+          {/* SVG Definitions for Selection Glow & Subtle State Shadow */}
           <defs>
+            <filter id="state-subtle-shadow" x="-12%" y="-12%" width="124%" height="124%">
+              <feDropShadow
+                dx="0"
+                dy="1.0"
+                stdDeviation="2.2"
+                floodColor={isDark ? '#02060A' : '#1E293B'}
+                floodOpacity={isDark ? '0.32' : '0.15'}
+              />
+            </filter>
             <filter id="glass-selection-glow" x="-30%" y="-30%" width="160%" height="160%">
               <feDropShadow
                 dx="0"
@@ -519,28 +551,31 @@ export const DistrictChoropleth: React.FC<DistrictChoroplethProps> = ({
             </filter>
           </defs>
 
-          {/* Layer 0: High-Resolution GEE Sentinel-2 + DEM Satellite Terrain Background */}
-          {/* Theme-tuned filter removes artificial tint and balances light mode contrast */}
+          {/* Layer 0: Dual-Resolution Georeferenced Physical Relief Basemap (Day / Dark Parity) */}
           <g className="map-terrain-layer pointer-events-none" style={{ pointerEvents: 'none' }}>
             <image
-              href="/images/maharashtra_satellite_terrain_sentinel2_dem.webp"
+              href={isDark ? './images/maharashtra_relief_dark.webp' : './images/maharashtra_relief_day.webp'}
               x="-1091.8"
               y="-859.9"
               width="3089.8"
               height="2394.6"
               preserveAspectRatio="none"
-              style={{
-                pointerEvents: 'none',
-                filter: isDark
-                  ? 'brightness(0.95) contrast(1.08) saturate(1.06)'
-                  : 'brightness(1.08) contrast(0.98) saturate(1.02)',
-              }}
+              style={{ pointerEvents: 'none' }}
+            />
+            <image
+              href={isDark ? './images/maharashtra_relief_core_dark.webp' : './images/maharashtra_relief_core_day.webp'}
+              x="-267.80"
+              y="-152.37"
+              width="1338.92"
+              height="1034.01"
+              preserveAspectRatio="none"
+              style={{ pointerEvents: 'none' }}
             />
           </g>
 
-          {/* Layer 1: District Polygons with Apple Liquid Glass Translucency */}
-          <g className="map-polygons-layer">
-            {MAHARASHTRA_GEOJSON_POLYGONS.map(poly => {
+          {/* Layer 1: District Polygons with Subtle State Shadow & Z-Ordered Borders */}
+          <g className="map-polygons-layer" filter="url(#state-subtle-shadow)">
+            {sortedPolygons.map(poly => {
               const isSelected = selectedDistrictId === poly.id;
               const isHovered = hoveredDistrictId === poly.id;
               const glassStyle = getDistrictGlassStyle(poly.id, isSelected, isHovered);
@@ -614,8 +649,8 @@ export const DistrictChoropleth: React.FC<DistrictChoroplethProps> = ({
                       width={badgeWidth}
                       height={badgeHeight}
                       rx={badgeRadius}
-                      fill={isDark ? 'rgba(5, 13, 10, 0.88)' : 'rgba(255, 255, 255, 0.92)'}
-                      stroke={isSelected ? '#38BDF8' : isDark ? '#4ADE80' : '#12382B'}
+                      fill={isDark ? 'rgba(5, 13, 10, 0.88)' : 'rgba(238, 241, 234, 0.94)'}
+                      stroke={isSelected ? '#38BDF8' : isDark ? '#4ADE80' : '#15803D'}
                       strokeWidth={Math.max(0.8, 1.2 / Math.pow(zoomLevel, 0.72))}
                       filter="drop-shadow(0 2px 4px rgba(0,0,0,0.4))"
                     />
@@ -640,7 +675,7 @@ export const DistrictChoropleth: React.FC<DistrictChoroplethProps> = ({
                     stroke={
                       isSelected || isHovered
                         ? 'none'
-                        : isDark ? 'rgba(4, 11, 8, 0.92)' : 'rgba(255, 255, 255, 0.95)'
+                        : isDark ? 'rgba(4, 11, 8, 0.92)' : 'rgba(238, 241, 234, 0.95)'
                     }
                     strokeWidth={
                       isSelected || isHovered

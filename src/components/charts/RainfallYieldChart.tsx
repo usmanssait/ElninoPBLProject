@@ -51,13 +51,13 @@ export const RainfallYieldChart: React.FC<RainfallYieldChartProps> = ({
       className={`rounded-2xl p-3.5 sm:p-4 flex flex-col justify-between shadow-xs transition-colors ${
         isDark
           ? 'bg-[#091410] border border-[#14261F]'
-          : 'bg-[#E2E6DC] border border-[#CCD2C4]'
+          : 'bg-[#E5EAE0] border border-[#CBD3C5]'
       } ${className}`}
     >
       {/* 1. Header & Legend */}
       <div
         className={`flex items-center justify-between gap-2 pb-2 border-b ${
-          isDark ? 'border-[#14261F]/60' : 'border-[#CCD2C4]'
+          isDark ? 'border-[#14261F]/60' : 'border-[#CBD3C5]'
         }`}
       >
         <h3
@@ -89,18 +89,18 @@ export const RainfallYieldChart: React.FC<RainfallYieldChartProps> = ({
       <div className="flex-1 flex flex-col justify-end py-2 min-h-[100px]">
         <div
           className={`flex-1 min-h-[90px] w-full flex items-end justify-between gap-1.5 sm:gap-2 px-1 border-b relative pb-1 ${
-            isDark ? 'border-[#14261F]' : 'border-[#CCD2C4]'
+            isDark ? 'border-[#14261F]' : 'border-[#CBD3C5]'
           }`}
         >
           {/* Subtle horizontal reference lines */}
           <div
             className={`absolute inset-x-0 top-0 border-b pointer-events-none ${
-              isDark ? 'border-[#14261F]/30' : 'border-[#CCD2C4]/50'
+              isDark ? 'border-[#14261F]/30' : 'border-[#CBD3C5]/60'
             }`}
           />
           <div
             className={`absolute inset-x-0 top-1/2 border-b pointer-events-none ${
-              isDark ? 'border-[#14261F]/20' : 'border-[#CCD2C4]/35'
+              isDark ? 'border-[#14261F]/20' : 'border-[#CBD3C5]/40'
             }`}
           />
 
@@ -163,7 +163,7 @@ export const RainfallYieldChart: React.FC<RainfallYieldChartProps> = ({
       {/* 3. Bottom Status Row */}
       <div
         className={`flex items-center justify-between text-[10px] sm:text-[11px] font-mono pt-1.5 border-t ${
-          isDark ? 'border-[#14261F]/60 text-[#7A9187]' : 'border-[#CCD2C4] text-[#526458]'
+          isDark ? 'border-[#14261F]/60 text-[#7A9187]' : 'border-[#CBD3C5] text-[#526458]'
         }`}
       >
         <span>Cycles: 2015–2022</span>

@@ -19,7 +19,7 @@ tags:
 - pytorch
 - maharashtra
 - india
-pretty_name: Spatiotemporal CNN-LSTM Maharashtra Kharif Crop Failure Platform & Dataset
+pretty_name: Spatiotemporal CNN–LSTM Framework for Maharashtra Kharif Crop Failure Prediction
 size_categories:
 - 1K<n<10K
 dataset_info:
@@ -54,8 +54,8 @@ dataset_info:
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.0%2B-3178C6.svg?logo=typescript)](https://www.typescriptlang.org/)
 [![Tailwind CSS](https://img.shields.io/badge/TailwindCSS-v4-38B2AC.svg?logo=tailwind-css)](https://tailwindcss.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Disaster Recall](https://img.shields.io/badge/Disaster%20Recall-98.3%25-success.svg)](#7-rigorous-leave-one-season-out-loso-validation)
-[![ROC-AUC](https://img.shields.io/badge/ROC--AUC-0.987-blue.svg)](#7-rigorous-leave-one-season-out-loso-validation)
+[![Disaster Recall](https://img.shields.io/badge/Disaster%20Recall-98.3%25-success.svg)](#7-leave-one-season-out-loso-validation)
+[![ROC-AUC](https://img.shields.io/badge/ROC--AUC-0.987-blue.svg)](#7-leave-one-season-out-loso-validation)
 
 [**Live GitHub Pages Dashboard**](https://usmanssait.github.io/ElninoPBLProject/) • [**Full Technical Report (DOCX)**](./FULL_PROJECT_DOCUMENTATION.docx) • [**Hugging Face Hub**](https://huggingface.co/datasets/UsmanSait/elnino-crop-failure-pbl) • [**Documentation Hub**](./docs/PROJECT_CHAT_ARCHIVE.md)
 
@@ -66,8 +66,8 @@ dataset_info:
 ## 🌟 Interactive System Showcase
 
 <div align="center">
-  <img src="art/Screenshot%202026-10-21%20033114.png" alt="Live React GIS Dashboard with Seamless Satellite Terrain" width="95%" />
-  <p><em>Figure 1: Production React 18 GIS decision dashboard featuring the gapless dual-resolution Earth Engine satellite terrain basemap, 36-district failure risk choropleth, telemetry summary KPIs, and synchronized crop selector.</em></p>
+  <img src="art/Screenshot%202026-10-21%20033114.png" alt="Live React GIS Dashboard with Satellite Terrain" width="95%" />
+  <p><em>Figure 1: React 18 GIS dashboard featuring the dual-resolution Earth Engine satellite terrain basemap, 36-district failure risk choropleth, summary KPIs, and synchronized crop selector.</em></p>
 </div>
 
 ---
@@ -79,7 +79,7 @@ dataset_info:
 - [4. Agricultural Ground Truth & PMFBY Olympic Baseline](#4-agricultural-ground-truth--pmfby-olympic-baseline)
 - [5. Spatiotemporal CNN–LSTM Neural Network](#5-spatiotemporal-cnn-lstm-neural-network)
 - [6. Crop Conditioning & Cropland Proxy Disclosure](#6-crop-conditioning--cropland-proxy-disclosure)
-- [7. Rigorous Leave-One-Season-Out (LOSO) Validation](#7-rigorous-leave-one-season-out-loso-validation)
+- [7. Leave-One-Season-Out (LOSO) Validation](#7-leave-one-season-out-loso-validation)
 - [8. Dual-Resolution Earth Engine Geospatial Basemap Engine](#8-dual-resolution-earth-engine-geospatial-basemap-engine)
 - [9. Frontend Decision-Support Dashboard & Visual Gallery](#9-frontend-decision-support-dashboard--visual-gallery)
 - [10. Future Climate Shock Simulator & Policy Implications](#10-future-climate-shock-simulator--policy-implications)
@@ -104,7 +104,7 @@ This project introduces an operational **Spatiotemporal 2D-CNN + BiLSTM deep lea
 1. **Multi-Spectral Satellite Imagery (Sentinel-2 L2A):** 8 spectral channels across 6 fortnightly Kharif observation windows (T1 to T6).
 2. **Meteorological & Teleconnection Forcing:** Gridded daily IMD precipitation, rainfall departures, and NOAA CPC Oceanic Niño Index (ONI) SST anomalies.
 3. **Agronomic Ground Truth:** Automated computation of the official **PMFBY 5-year rolling Olympic baseline** over 58 continuous seasons (1966–2023), defining failure as a **$\ge 15\%$ yield deficit**.
-4. **Interactive GIS Decision Dashboard:** A sub-35ms React 18 + Vite dashboard with a seamless dual-resolution Earth Engine satellite terrain basemap and policy scenario simulator.
+4. **Interactive GIS Decision Dashboard:** A React 18 + Vite dashboard featuring a dual-resolution Earth Engine satellite terrain basemap and climate scenario simulator.
 
 <div align="center">
   <img src="art/draw.jpeg" alt="Original Conceptualization Blueprint" width="65%" />
@@ -159,7 +159,7 @@ flowchart TD
         UI1["Global Dashboard Context<br/>(Unified Year, Crop, District State)"]
         UI2["SVG Choropleth Map with Satellite Terrain<br/>DistrictChoropleth.tsx"]
         UI3["Dual-Axis Rainfall & Yield Synchronizer<br/>RainfallYieldChart.tsx"]
-        UI4["District Detail Panel & Policy Telemetry<br/>DistrictDetailPanel.tsx"]
+        UI4["District Detail Panel & Summary Cards<br/>DistrictDetailPanel.tsx"]
         UI5["Future El Niño Scenario Simulator<br/>FutureElNinoPage.tsx"]
         M4 --> UI1
         UI1 --> UI2 & UI3 & UI4 & UI5
@@ -295,11 +295,11 @@ Multi-crop inference is unified within a single checkpoint through an unscaled o
 
 ---
 
-## 7. Rigorous Leave-One-Season-Out (LOSO) Validation
+## 7. Leave-One-Season-Out (LOSO) Validation
 
-To guarantee strict out-of-season generalizability and eliminate temporal data leakage, the model was evaluated via **Leave-One-Season-Out (LOSO) cross-validation**: in each fold, one complete Kharif season (2019, 2020, 2021, or 2022) was held out as the test set, while the model was trained exclusively on the remaining years. Normalization statistics were fitted strictly on training folds.
+To prevent temporal data leakage and test out-of-season generalization, the model was evaluated via **Leave-One-Season-Out (LOSO) cross-validation**: in each fold, one complete Kharif season (2019, 2020, 2021, or 2022) was held out as the test set, while the model was trained exclusively on the remaining years. Normalization statistics were fitted strictly on training folds.
 
-### Per-Crop Operational Performance Table (320 District-Crop Seasons)
+### Per-Crop Performance Table (320 District-Crop Seasons)
 
 | Crop | Evaluated Seasons | Failures | Failure Rate | TN | FP | FN | TP | Precision | Recall | F1-Score | Bal. Acc. | ROC-AUC |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -344,21 +344,21 @@ We solved this via a three-stage compositing engine:
 
 ## 9. Frontend Decision-Support Dashboard & Visual Gallery
 
-Built with **React 18, Vite, TypeScript, and TailwindCSS**, the dashboard operates with **sub-35ms interaction latency** by ingesting precomputed model inferences while enabling dynamic filtering:
+Built with **React 18, Vite, TypeScript, and TailwindCSS**, the dashboard loads precomputed model inferences in the browser for responsive filtering:
 
 ### Key Frontend Architecture & GIS Capabilities
-* **Apple-Style Liquid Glass Choropleth**: Replaces flat vector colors with translucent tinted glass (`fillOpacity: 0.35–0.38`), allowing underlying 3D Sentinel-2 elevation topography, river courses, and Western Ghats relief to shine through authentically with zero artificial muddy green tint.
-* **Dual Theme Engine**: Instant one-click toggle between the original vibrant Obsidian & Emerald dark theme and a clean, high-contrast light theme with zero style leakage.
-* **Dynamic Typography & Glass Pill Badges**: District names scale inversely with zoom level to maintain ideal optical proportions, paired with floating frosted glass pill badges for hovered and selected districts.
-* **Elastic Pan Boundary Clamping**: Real-time mathematical bounding prevents users from accidentally dragging or zooming the Maharashtra basemap out of the viewport.
-* **Locked-Frame Navigation & Accessible Dropdowns**: Rigid locked sidebar with zero layout shift, paired with custom accessible dropdown select components.
+* **Translucent Choropleth Overlay**: Uses semi-transparent district fills (`fillOpacity: 0.35–0.38`), allowing underlying Sentinel-2 and Copernicus DEM elevation topography, river courses, and Western Ghats relief to remain visible.
+* **Dark & Light Themes**: Toggle between dark and light themes across all dashboard views.
+* **Dynamic Typography & Pill Badges**: District labels scale inversely with zoom level to maintain readability, paired with floating pill badges for hovered and selected districts.
+* **Pan Boundary Clamping**: Bounding constraints prevent users from dragging or zooming the Maharashtra basemap out of the viewport.
+* **Fixed Navigation & Accessible Dropdowns**: Fixed sidebar navigation paired with custom accessible dropdown select components.
 
 ### Visual Feature Showcase
 
-| KPI Telemetry & Rainfall-Yield Analytics | Interactive District Risk Telemetry |
+| KPI Summary & Rainfall-Yield Analytics | Interactive District Risk Map |
 | :---: | :---: |
 | <img src="art/Screenshot%202026-10-21%20020442.png" alt="KPI Cards and Dual-Axis Chart" width="100%" /> | <img src="art/Screenshot%202026-10-21%20014803.png" alt="Interactive District Tooltip" width="100%" /> |
-| *Figure 10: 6 KPI summary cards, dual-axis rainfall-yield trends, and historical drought markers.* | *Figure 11: Real-time district risk hover telemetry and choropleth overlay.* |
+| *Figure 10: 6 KPI summary cards, dual-axis rainfall-yield trends, and historical drought markers.* | *Figure 11: District risk hover readout and choropleth overlay.* |
 
 ---
 
@@ -476,7 +476,7 @@ ElninoPBLProject/
 │   ├── components/
 │   │   ├── DistrictChoropleth.tsx          # Interactive SVG choropleth map & terrain alignment
 │   │   ├── RainfallYieldChart.tsx          # Synchronized dual-axis chart with drought markers
-│   │   ├── DistrictDetailPanel.tsx         # Side panel for district agronomic telemetry
+│   │   ├── DistrictDetailPanel.tsx         # Side panel for district climate and yield details
 │   │   └── Sidebar.tsx                     # Navigation system with collapsible categories
 │   ├── context/
 │   │   └── DashboardContext.tsx            # Global state (year, crop, district, 320 predictions)
@@ -487,7 +487,7 @@ ElninoPBLProject/
 │       ├── train_all_kharif_crops_cnn_lstm.py # Multi-crop 2D-CNN + BiLSTM training & LOSO
 │       ├── crop_failure_model_all_crops.pt    # PyTorch trained operational checkpoint
 │       ├── MH_Rice_S2_Patches_2019..2022.geojson # Sentinel-2 extracted feature patches
-│       └── loso_multicrop_evaluation_metrics.json # Out-of-season validation telemetry
+│       └── loso_multicrop_evaluation_metrics.json # Out-of-season validation metrics
 │
 ├── data/                                   # Processed Datasets & Baselines
 │   ├── standardized_maharashtra_kharif_all_crops_1966_2024.csv # 58 years of harvest statistics
@@ -522,7 +522,7 @@ ElninoPBLProject/
 ```bibtex
 @misc{sait2026spatiotemporal,
   author       = {Usman Sait and Collaborators},
-  title        = {Spatiotemporal CNN-LSTM Framework for Maharashtra Kharif Crop Failure Prediction},
+  title        = {Spatiotemporal CNN–LSTM Framework for Maharashtra Kharif Crop Failure Prediction},
   year         = {2026},
   publisher    = {GitHub & Hugging Face Hub},
   howpublished = {\url{https://github.com/usmanssait/ElninoPBLProject}},

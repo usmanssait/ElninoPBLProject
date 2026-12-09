@@ -13,14 +13,14 @@ export const AboutProjectPage: React.FC = () => {
       {/* Header */}
       <div
         className={`border rounded-2xl p-4 sm:p-5 shadow-xs ${
-          isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#E2E6DC] border-[#CCD2C4]'
+          isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#E5EAE0] border-[#CBD3C5]'
         }`}
       >
         <h1 className={`text-xl sm:text-2xl font-bold tracking-tight font-serif ${isDark ? 'text-white' : 'text-[#16221B]'}`}>
-          About Spatiotemporal Crop Risk Analytics System
+          Spatiotemporal CNN–LSTM Framework for Maharashtra Kharif Crop Failure Prediction
         </h1>
         <p className={`text-xs mt-1 font-medium ${isDark ? 'text-[#7A9187]' : 'text-[#526458]'}`}>
-          Undergraduate B.Tech PBL Research Framework for Crop Failure Early Warning during El Niño Events across Maharashtra
+          B.Tech Project-Based Learning (PBL) research on Kharif crop failure early warning during El Niño events across Maharashtra
         </p>
       </div>
 
@@ -28,31 +28,31 @@ export const AboutProjectPage: React.FC = () => {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div
           className={`rounded-2xl border p-5 sm:p-6 space-y-3 shadow-xs ${
-            isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#E2E6DC] border-[#CCD2C4]'
+            isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#E5EAE0] border-[#CBD3C5]'
           }`}
         >
           <div className="flex items-center gap-2 font-bold text-sm">
-            <Info className={`w-4 h-4 ${isDark ? 'text-[#22C55E]' : 'text-[#12382B]'}`} />
+            <Info className={`w-4 h-4 ${isDark ? 'text-[#22C55E]' : 'text-[#15803D]'}`} />
             <span className={`font-serif ${isDark ? 'text-white' : 'text-[#16221B]'}`}>Research Motivation & Objective</span>
           </div>
           <p className={`text-xs leading-relaxed ${isDark ? 'text-[#7A9187]' : 'text-[#526458]'}`}>
-            El Niño episodes induce erratic southwest monsoon rainfall patterns across central and peninsular India, leading to localized agricultural distress. This system integrates multi-spectral Sentinel-2 satellite imagery, daily IMD gridded rainfall, and NOAA ONI sea surface temperatures into a spatiotemporal CNN-BiLSTM neural network to predict crop failure up to 60–75 days prior to harvest.
+            El Niño events disrupt southwest monsoon rainfall across Maharashtra, causing localized crop stress and yield loss. This project combines Sentinel-2 multispectral satellite imagery, IMD 0.25° gridded daily rainfall, and NOAA ONI sea surface temperatures in a spatiotemporal CNN-BiLSTM model to predict Kharif crop failure 60–75 days before harvest.
           </p>
         </div>
 
         <div
           className={`rounded-2xl border p-5 sm:p-6 space-y-3 shadow-xs ${
-            isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#E2E6DC] border-[#CCD2C4]'
+            isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#E5EAE0] border-[#CBD3C5]'
           }`}
         >
           <div className="flex items-center gap-2 font-bold text-sm">
             <CheckCircle2 className="w-4 h-4 text-[#22C55E]" />
-            <span className={`font-serif ${isDark ? 'text-white' : 'text-[#16221B]'}`}>Operational Coverage &amp; Agronomic Scope</span>
+            <span className={`font-serif ${isDark ? 'text-white' : 'text-[#16221B]'}`}>Geographic Coverage &amp; Crop Scope</span>
           </div>
           <div className="space-y-2 text-xs font-mono">
             <div
               className={`p-3 rounded-xl border shadow-2xs ${
-                isDark ? 'bg-[#060D0A] border-[#14261F]' : 'bg-white border-[#CCD2C4]'
+                isDark ? 'bg-[#060D0A] border-[#14261F]' : 'bg-[#EEF1EA] border-[#CBD3C5]'
               }`}
             >
               <span className="text-[#22C55E] font-bold block">Primary Paddy (Rice) Belts:</span>
@@ -62,12 +62,12 @@ export const AboutProjectPage: React.FC = () => {
             </div>
             <div
               className={`p-3 rounded-xl border shadow-2xs ${
-                isDark ? 'bg-[#060D0A] border-[#14261F]' : 'bg-white border-[#CCD2C4]'
+                isDark ? 'bg-[#060D0A] border-[#14261F]' : 'bg-[#EEF1EA] border-[#CBD3C5]'
               }`}
             >
-              <span className="text-[#38BDF8] font-bold block">Comparative Kharif Crops:</span>
+              <span className="text-[#38BDF8] font-bold block">All-Kharif Crops Covered:</span>
               <span className={`text-[11px] font-sans block mt-0.5 ${isDark ? 'text-[#7A9187]' : 'text-[#526458]'}`}>
-                Yield sensitivity profiles and empirical response modeling across Maharashtra Kharif staples: Rice, Soybean, Cotton, Bajra, Jowar, and Tur (Pigeon Pea).
+                Historical yield analysis and crop failure modeling across six Maharashtra Kharif crops: Rice, Soybean, Cotton, Bajra, Jowar, and Tur (Pigeon Pea).
               </span>
             </div>
           </div>
@@ -77,12 +77,12 @@ export const AboutProjectPage: React.FC = () => {
       {/* Code Inspection & Reference Scripts Collapsibles */}
       <div className="space-y-3 pt-2">
         <h2 className={`text-sm font-bold tracking-tight font-serif ${isDark ? 'text-white' : 'text-[#16221B]'}`}>
-          Reference Code & Execution Pipelines
+          Reference Code &amp; Processing Scripts
         </h2>
 
         <Collapsible
           title="Python Preprocessing & Visualization Scripts (Click to Inspect)"
-          icon={<Terminal className={`w-4 h-4 ${isDark ? 'text-[#22C55E]' : 'text-[#12382B]'}`} />}
+          icon={<Terminal className={`w-4 h-4 ${isDark ? 'text-[#22C55E]' : 'text-[#15803D]'}`} />}
           defaultOpen={false}
         >
           <div className="pt-2">
@@ -92,7 +92,7 @@ export const AboutProjectPage: React.FC = () => {
 
         <Collapsible
           title="Standalone PyTorch CNN-LSTM Training & Inference Code"
-          icon={<FileCode2 className={`w-4 h-4 ${isDark ? 'text-[#22C55E]' : 'text-[#12382B]'}`} />}
+          icon={<FileCode2 className={`w-4 h-4 ${isDark ? 'text-[#22C55E]' : 'text-[#15803D]'}`} />}
           defaultOpen={false}
         >
           <div className="pt-2">

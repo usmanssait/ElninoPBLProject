@@ -27,19 +27,19 @@ export const Collapsible: React.FC<CollapsibleProps> = ({
       className={`rounded-xl border overflow-hidden transition-all shadow-2xs ${
         isDark
           ? 'border-[#294338] bg-[#102019]'
-          : 'border-[#CCD2C4] bg-[#EAECE4]'
+          : 'border-[#CBD3C5] bg-[#EEF1EA]'
       } ${className}`}
     >
       <button
         type="button"
         onClick={() => setIsOpen(prev => !prev)}
         className={`w-full flex items-center justify-between p-3 text-left transition-colors cursor-pointer select-none ${
-          isDark ? 'hover:bg-[#14271F]' : 'hover:bg-[#E2E6DC]'
+          isDark ? 'hover:bg-[#14271F]' : 'hover:bg-[#E4E9DF]'
         }`}
       >
         <div className="flex items-center gap-2 min-w-0">
           {icon && (
-            <span className={`shrink-0 ${isDark ? 'text-[#39B8C4]' : 'text-[#12382B]'}`}>
+            <span className={`shrink-0 ${isDark ? 'text-[#39B8C4]' : 'text-[#15803D]'}`}>
               {icon}
             </span>
           )}
@@ -56,7 +56,7 @@ export const Collapsible: React.FC<CollapsibleProps> = ({
           <ChevronDown
             className={`w-4 h-4 transition-transform duration-200 ${
               isDark ? 'text-[#9BAFA4]' : 'text-[#526458]'
-            } ${isOpen ? (isDark ? 'rotate-180 text-[#39B8C4]' : 'rotate-180 text-[#12382B]') : ''}`}
+            } ${isOpen ? (isDark ? 'rotate-180 text-[#39B8C4]' : 'rotate-180 text-[#15803D]') : ''}`}
           />
         </div>
       </button>
@@ -66,7 +66,7 @@ export const Collapsible: React.FC<CollapsibleProps> = ({
           className={`p-3 border-t text-xs animate-in fade-in duration-150 ${
             isDark
               ? 'border-[#294338] text-[#9BAFA4]'
-              : 'border-[#CCD2C4] text-[#3E5146]'
+              : 'border-[#CBD3C5] text-[#3E5146]'
           }`}
         >
           {children}

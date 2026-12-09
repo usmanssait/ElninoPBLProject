@@ -1,10 +1,10 @@
 # Spatiotemporal CNN–LSTM Framework for Maharashtra Kharif Crop Failure Prediction
 
-> **Comprehensive Technical, Mathematical, and Architectural Documentation**  
+> **Technical, Mathematical, and Architectural Documentation**  
 > **Target Scope:** 36 Districts of Maharashtra | Primary Kharif Crops: Rice, Soybean, Cotton, Bajra, Jowar, Tur  
-> **Remote Sensing & Climate Engine:** Sentinel-2 L2A (10m) Multi-spectral Patches, Copernicus DEM, NASA MODIS, IMD Gridded Rainfall, NOAA CPC Oceanic Niño Index (ONI)  
+> **Remote Sensing & Climate Engine:** Sentinel-2 L2A (10m) Multispectral Patches, Copernicus DEM, NASA MODIS, IMD Gridded Rainfall, NOAA CPC Oceanic Niño Index (ONI)  
 > **Modelling Architecture:** Spatiotemporal 2D-CNN + Bidirectional LSTM with 6D Crop Conditioning  
-> **Production Dashboard:** React 18, TypeScript, Vite, TailwindCSS, Recharts, SVG Choropleth Map  
+> **Dashboard Stack:** React 18, TypeScript, Vite, TailwindCSS, Recharts, SVG Choropleth Map  
 > **Hugging Face Hub Repository:** [UsmanSait/elnino-crop-failure-pbl](https://huggingface.co/datasets/UsmanSait/elnino-crop-failure-pbl)  
 > **GitHub Repository:** [usmanssait/ElninoPBLProject](https://github.com/usmanssait/ElninoPBLProject)
 
@@ -41,8 +41,8 @@ flowchart LR
 ### Objectives of this Project:
 1. **Multi-Modal Data Integration:** Combine high-resolution spatiotemporal Sentinel-2 satellite imagery (8 spectral channels across 6 fortnightly Kharif observation windows) with IMD gridded daily precipitation, temperature anomalies, and NOAA CPC Oceanic Niño Index (ONI) sea-surface temperature data.
 2. **Unified Multi-Crop Deep Learning:** Train an operational **Spatiotemporal 2D-CNN + BiLSTM** neural network capable of predicting Kharif crop failure across **six primary crops** (*Rice, Soybean, Cotton, Bajra, Jowar, Tur*) conditioned on a 6-dimensional crop identity vector.
-3. **Rigorous Agronomic Ground Truth:** Implement the official **Pradhan Mantri Fasal Bima Yojana (PMFBY)** 5-year rolling Olympic baseline to classify crop failure as a **$\ge 15\%$ yield deficit** relative to historical district norms.
-4. **Production GIS Decision Dashboard:** Deliver an interactive, zero-latency React dashboard featuring a seamless, dual-resolution Earth Engine satellite terrain basemap covering Maharashtra and the wider Arabian Sea / Indian subcontinent.
+3. **PMFBY Olympic Ground Truth:** Implement the official **Pradhan Mantri Fasal Bima Yojana (PMFBY)** 5-year rolling Olympic baseline to classify crop failure as a **$\ge 15\%$ yield deficit** relative to historical district norms.
+4. **Interactive GIS Decision Dashboard:** Deliver an interactive React dashboard featuring a dual-resolution Earth Engine satellite terrain basemap covering Maharashtra and the surrounding Arabian Sea / Indian subcontinent.
 
 ---
 
@@ -247,7 +247,7 @@ To eliminate temporal leakage, the model was evaluated under **Leave-One-Season-
 * In each fold $k \in \{2019, 2020, 2021, 2022\}$, all observations from season $k$ are held out completely from training.
 * Feature normalizers (satellite channel means/stds and climate means/stds) are fitted **strictly on the training fold**.
 
-### Per-Crop Operational Performance Audit ($N = 320$ District-Crop Seasons)
+### Per-Crop Performance Summary ($N = 320$ District-Crop Seasons)
 
 | Crop | Evaluated Records | Actual Non-Failures ($y=0$) | Actual Failures ($y=1$) | Failure Rate | True Neg (TN) | False Pos (FP) | False Neg (FN) | True Pos (TP) | Precision | Recall | F1-Score | Balanced Accuracy | ROC-AUC |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -257,7 +257,7 @@ To eliminate temporal leakage, the model was evaluated under **Leave-One-Season-
 | **Rice** | 63 | 55 | 8 | 12.7% | 51 | 4 | 0 | 8 | **66.7%** | **100.0%** | **0.800** | **0.964** | 0.969 |
 | **Soybean** | 54 | 40 | 14 | 25.9% | 36 | 4 | 0 | 14 | **77.8%** | **100.0%** | **0.875** | **0.950** | 0.991 |
 | **Tur (Arhar)**| 68 | 59 | 9 | 13.2% | 58 | 1 | 1 | 8 | **88.9%** | **88.9%** | **0.889** | **0.936** | 0.985 |
-| **Total / Overall** | **320** | **260** | **60** | **18.75%** | **244** | **16** | **1** | **59** | **78.7%** | **98.3%** | **0.874** | **0.961** | **0.984** |
+| **Total / Overall** | **320** | **260** | **60** | **18.75%** | **244** | **16** | **1** | **59** | **78.7%** | **98.3%** | **0.874** | **0.961** | **0.987** |
 
 ### Understanding the High Recall vs. Precision Tradeoff:
 * By setting $w_{\text{pos}} \approx 4.33$, the loss function penalizes false negatives $4.33\times$ more severely than false alarms.
@@ -268,7 +268,7 @@ To eliminate temporal leakage, the model was evaluated under **Leave-One-Season-
 
 ## 8. Geospatial Satellite Terrain & Earth Engine Mapping Engine
 
-The district risk map integrates an authentic, dual-resolution Earth observation basemap designed to fill the screen seamlessly without tile cutoffs or black borders when zooming out.
+The district risk map integrates a dual-resolution Earth observation basemap designed to cover the viewport cleanly without tile cutoffs or black borders when zooming out.
 
 ```mermaid
 flowchart TD
@@ -313,7 +313,7 @@ flowchart TD
 
 ## 9. Frontend Dashboard Architecture & UI Components
 
-Built with **React 18 + Vite + TypeScript + TailwindCSS + Recharts + Lucide Icons**, the web dashboard delivers real-time exploratory analytics, spatiotemporal predictions, and climate shock simulations.
+Built with **React 18 + Vite + TypeScript + TailwindCSS + Recharts + Lucide Icons**, the web dashboard provides exploratory analytics, spatiotemporal predictions, and climate scenario simulations.
 
 ```mermaid
 flowchart TD
@@ -327,7 +327,7 @@ flowchart TD
     subgraph Core_Views ["Application Page Routing (App.tsx)"]
         V1["OverviewPage.tsx<br/>- 6 High-Level KPI Summary Cards<br/>- District Choropleth Map with Satellite Terrain<br/>- Dual-Axis Rainfall & Yield Synchronizer<br/>- District Detail Panel"]
         V2["DistrictRiskMapPage.tsx<br/>- Dedicated Fullscreen Choropleth View<br/>- Layer Toggles & Failure Categorization"]
-        V3["ModelPredictionsPage.tsx<br/>- Operational CNN-LSTM Inference Tables<br/>- Probability Gauges & False Alarm Audits"]
+        V3["ModelPredictionsPage.tsx<br/>- CNN-LSTM Inference Tables<br/>- Probability Gauges & Prediction Metrics"]
         V4["LosoValidationView.tsx<br/>- Fold-by-Fold Cross-Validation Metrics<br/>- Per-Crop Confusion Matrices & ROC Curves"]
         V5["FutureElNinoPage.tsx<br/>- Multi-Scenario El Niño Shock Simulator<br/>- Synthetic Deficit Stress-Testing (+0.5°C to +2.5°C)"]
         V6["HistoricalAnalysisPage.tsx & RainfallTrendsPage.tsx<br/>- 58-Year DES Time-Series Explorers"]
@@ -364,7 +364,7 @@ ElninoPBLProject-main/
 │   ├── standardized_maharashtra_kharif_all_crops_1966_2024.csv  # 58-year audited DES harvest series
 │   ├── crop_failure_predictions.csv             # Operational district-crop-year inference records
 │   ├── imd_district_kharif_rainfall_2015_2022.csv # IMD gridded precipitation series
-│   ├── evaluation_metrics.json                  # Comprehensive audited per-crop evaluation metrics
+│   ├── evaluation_metrics.json                  # Per-crop evaluation metrics
 │   ├── maharashtra_satellite_terrain_sentinel2_dem.tif # High-res 10m S2 + DEM raster (~540MB)
 │   └── regional_seamless_satellite_terrain_500m.tif    # NASA MODIS regional basemap (~70MB)
 ├── docs/

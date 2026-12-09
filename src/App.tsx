@@ -40,8 +40,8 @@ function DashboardLayout({ activeTab, setActiveTab, onBackToLanding }: Dashboard
 
   return (
     <div
-      className={`h-screen w-screen overflow-hidden flex flex-col lg:flex-row font-sans selection:bg-[#12382B] selection:text-white ${
-        isDark ? 'bg-[#060D0A] text-white' : 'bg-[#EAECE4] text-[#16221B]'
+      className={`h-screen w-screen overflow-hidden flex flex-col lg:flex-row font-sans selection:bg-[#D6EEDD] selection:text-[#15803D] ${
+        isDark ? 'bg-[#060D0A] text-white' : 'bg-[#EEF1EA] text-[#16221B]'
       }`}
     >
       {/* Grouped Locked Sidebar with Return to Home Button */}
@@ -58,7 +58,7 @@ function DashboardLayout({ activeTab, setActiveTab, onBackToLanding }: Dashboard
           className={`sticky top-0 z-30 px-3 sm:px-5 lg:px-6 py-2.5 backdrop-blur-md border-b flex items-center justify-between gap-3 shadow-2xs ${
             isDark
               ? 'bg-[#060D0A]/90 border-[#14261F]'
-              : 'bg-[#EAECE4]/90 border-[#CCD2C4]/70'
+              : 'bg-[#E5EAE0]/90 border-[#CBD3C5]'
           }`}
         >
           {/* Left: Breadcrumbs & Current View */}
@@ -91,7 +91,7 @@ function DashboardLayout({ activeTab, setActiveTab, onBackToLanding }: Dashboard
               className={`hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-[10px] font-mono shadow-2xs ${
                 isDark
                   ? 'bg-[#091410] border-[#14261F] text-[#7A9187]'
-                  : 'bg-white border-[#CCD2C4] text-[#526458]'
+                  : 'bg-[#EEF1EA] border-[#CBD3C5] text-[#526458]'
               }`}
             >
               <Activity className="w-3 h-3 text-[#22C55E] animate-pulse" />

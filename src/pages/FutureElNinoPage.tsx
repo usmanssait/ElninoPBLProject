@@ -50,14 +50,14 @@ export const FutureElNinoPage: React.FC = () => {
       {/* Header */}
       <div
         className={`border rounded-2xl p-4 sm:p-5 shadow-xs ${
-          isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#E2E6DC] border-[#CCD2C4]'
+          isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#E5EAE0] border-[#CBD3C5]'
         }`}
       >
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <div className="flex items-center gap-2">
               <h1 className={`text-xl sm:text-2xl font-bold tracking-tight font-serif ${isDark ? 'text-white' : 'text-[#16221B]'}`}>
-                Future El Niño Scenario Simulation & Feasibility Audit
+                Future El Niño Scenario Simulation
               </h1>
               <span
                 className={`px-2 py-0.5 rounded-lg text-[10px] font-mono font-bold border ${
@@ -66,20 +66,20 @@ export const FutureElNinoPage: React.FC = () => {
                     : 'bg-[#FEF3C7] text-[#D97706] border-[#FDE68A]'
                 }`}
               >
-                Prospective Modeling
+                Scenario Simulation
               </span>
             </div>
             <p className={`text-xs mt-1 font-medium ${isDark ? 'text-[#7A9187]' : 'text-[#526458]'}`}>
-              Evaluate district failure vulnerability under hypothetical Pacific SST anomalies and monsoon rainfall deficit scenarios
+              Evaluate district crop failure risk under simulated Pacific SST (ONI) anomalies, monsoon rainfall deficits, and canopy NDVI conditions
             </p>
           </div>
         </div>
       </div>
 
-      {/* Scientific Feasibility Card */}
+      {/* Simulation Methodology Card */}
       <div
         className={`rounded-2xl border p-4 sm:p-5 space-y-3 shadow-xs ${
-          isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#E2E6DC] border-[#CCD2C4]'
+          isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#E5EAE0] border-[#CBD3C5]'
         }`}
       >
         <div className="flex items-start gap-3">
@@ -87,17 +87,17 @@ export const FutureElNinoPage: React.FC = () => {
             className={`w-10 h-10 rounded-xl border flex items-center justify-center shrink-0 shadow-2xs ${
               isDark
                 ? 'bg-[#060D0A] border-[#14261F] text-[#22C55E]'
-                : 'bg-white border-[#CCD2C4] text-[#12382B]'
+                : 'bg-[#EEF1EA] border-[#CBD3C5] text-[#15803D]'
             }`}
           >
             <Compass className="w-5 h-5" />
           </div>
           <div>
             <h3 className={`text-sm font-bold ${isDark ? 'text-white' : 'text-[#16221B]'}`}>
-              Physical Prerequisites for In-Season Deployment
+              Inputs for In-Season Forecasting vs. Scenario Simulation
             </h3>
             <p className={`text-xs mt-1 leading-relaxed ${isDark ? 'text-[#7A9187]' : 'text-[#526458]'}`}>
-              Genuine spatiotemporal forecasting requires observed Sentinel-2 L2A surface reflectance arrays and gridded IMD rainfall records. The simulator below evaluates sensitivity using physics-informed empirical response surfaces calibrated to historical ENSO shocks.
+              In-season CNN-LSTM forecasting uses observed Sentinel-2 L2A surface reflectance imagery and gridded IMD rainfall records. For future climate scenarios, this simulator estimates district risk using a parametric sensitivity model driven by ONI anomalies, rainfall departure, and canopy NDVI.
             </p>
           </div>
         </div>
@@ -119,14 +119,14 @@ export const FutureElNinoPage: React.FC = () => {
                   isSelected
                     ? isDark
                       ? 'bg-[#0E241C] text-white border-[#22C55E]/60 shadow-[0_0_12px_rgba(34,197,94,0.18)]'
-                      : 'bg-[#12382B] text-white border-[#12382B] shadow-xs'
+                      : 'bg-[#D6EEDD] text-[#15803D] border-[#7BC496] shadow-xs'
                     : isDark
                     ? 'bg-[#091410] border-[#14261F] hover:bg-[#0E241C]/60 text-[#E8EFEB]'
-                    : 'bg-[#E2E6DC] border-[#CCD2C4] hover:bg-[#D9DED3] text-[#16221B]'
+                    : 'bg-[#E5EAE0] border-[#CBD3C5] hover:bg-[#DCE3D6] text-[#16221B]'
                 }`}
               >
                 <div className="flex items-center justify-between font-mono">
-                  <span className={`text-xs font-bold ${isSelected ? 'text-white' : isDark ? 'text-white' : 'text-[#16221B]'}`}>
+                  <span className={`text-xs font-bold ${isSelected ? (isDark ? 'text-white' : 'text-[#15803D]') : isDark ? 'text-white' : 'text-[#16221B]'}`}>
                     {sc.name}
                   </span>
                   <span
@@ -134,10 +134,10 @@ export const FutureElNinoPage: React.FC = () => {
                       isSelected
                         ? isDark
                           ? 'text-[#22C55E]'
-                          : 'text-emerald-200'
+                          : 'text-[#15803D]'
                         : isDark
                         ? 'text-[#22C55E]'
-                        : 'text-[#12382B]'
+                        : 'text-[#15803D]'
                     }`}
                   >
                     {sc.oniSstAnomaly > 0 ? `+${sc.oniSstAnomaly}` : sc.oniSstAnomaly}°C
@@ -145,7 +145,7 @@ export const FutureElNinoPage: React.FC = () => {
                 </div>
                 <p
                   className={`text-[11px] mt-1 leading-snug line-clamp-2 ${
-                    isSelected ? (isDark ? 'text-[#A3B8AF]' : 'text-emerald-100/80') : (isDark ? 'text-[#7A9187]' : 'text-[#526458]')
+                    isSelected ? (isDark ? 'text-[#A3B8AF]' : 'text-[#2C5B49]') : (isDark ? 'text-[#7A9187]' : 'text-[#526458]')
                   }`}
                 >
                   {sc.description}
@@ -155,10 +155,10 @@ export const FutureElNinoPage: React.FC = () => {
                     isSelected
                       ? isDark
                         ? 'border-[#183B2B] text-[#22C55E]'
-                        : 'border-emerald-800 text-emerald-200'
+                        : 'border-[#7BC496] text-[#15803D]'
                       : isDark
                       ? 'border-[#14261F] text-[#7A9187]'
-                      : 'border-[#CCD2C4] text-[#718277]'
+                      : 'border-[#CBD3C5] text-[#718277]'
                   }`}
                 >
                   <span>Rain: {sc.rainfallDeparturePct}%</span>
@@ -175,11 +175,11 @@ export const FutureElNinoPage: React.FC = () => {
         {/* Sliders (4 cols) */}
         <div
           className={`lg:col-span-4 rounded-2xl border p-4 sm:p-5 space-y-4 shadow-xs ${
-            isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#E2E6DC] border-[#CCD2C4]'
+            isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#E5EAE0] border-[#CBD3C5]'
           }`}
         >
-          <div className={`flex items-center gap-2 pb-2 border-b ${isDark ? 'border-[#14261F]' : 'border-[#CCD2C4]'}`}>
-            <Sliders className={`w-4 h-4 ${isDark ? 'text-[#22C55E]' : 'text-[#12382B]'}`} />
+          <div className={`flex items-center gap-2 pb-2 border-b ${isDark ? 'border-[#14261F]' : 'border-[#CBD3C5]'}`}>
+            <Sliders className={`w-4 h-4 ${isDark ? 'text-[#22C55E]' : 'text-[#15803D]'}`} />
             <h3 className={`text-sm font-bold ${isDark ? 'text-white' : 'text-[#16221B]'}`}>Scenario Parameters</h3>
           </div>
 
@@ -262,7 +262,7 @@ export const FutureElNinoPage: React.FC = () => {
           {/* Summary */}
           <div
             className={`p-3.5 rounded-xl border text-xs font-mono space-y-1.5 shadow-2xs ${
-              isDark ? 'bg-[#060D0A] border-[#14261F]' : 'bg-white border-[#CCD2C4]'
+              isDark ? 'bg-[#060D0A] border-[#14261F]' : 'bg-[#EEF1EA] border-[#CBD3C5]'
             }`}
           >
             <div className={`flex justify-between ${isDark ? 'text-[#7A9187]' : 'text-[#526458]'}`}>
@@ -283,17 +283,17 @@ export const FutureElNinoPage: React.FC = () => {
         {/* District Projected Risks Table (8 cols) */}
         <div
           className={`lg:col-span-8 rounded-2xl border p-4 sm:p-5 shadow-xs space-y-3 ${
-            isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#E2E6DC] border-[#CCD2C4]'
+            isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#E5EAE0] border-[#CBD3C5]'
           }`}
         >
-          <div className={`flex items-center justify-between pb-2 border-b ${isDark ? 'border-[#14261F]' : 'border-[#CCD2C4]'}`}>
+          <div className={`flex items-center justify-between pb-2 border-b ${isDark ? 'border-[#14261F]' : 'border-[#CBD3C5]'}`}>
             <h3 className={`text-sm font-bold ${isDark ? 'text-white' : 'text-[#16221B]'}`}>District Failure Risk Projections</h3>
             <span className={`text-[10px] font-mono ${isDark ? 'text-[#7A9187]' : 'text-[#526458]'}`}>24 Rice Districts</span>
           </div>
 
           <div
             className={`overflow-x-auto max-h-[460px] border rounded-xl shadow-2xs ${
-              isDark ? 'bg-[#060D0A] border-[#14261F]' : 'bg-white border-[#CCD2C4]'
+              isDark ? 'bg-[#060D0A] border-[#14261F]' : 'bg-[#EEF1EA] border-[#CBD3C5]'
             }`}
           >
             <table className="w-full text-left text-xs font-mono">
@@ -301,7 +301,7 @@ export const FutureElNinoPage: React.FC = () => {
                 className={`sticky top-0 border-b ${
                   isDark
                     ? 'bg-[#060D0A] text-[#7A9187] border-[#14261F]'
-                    : 'bg-[#EAECE4] text-[#526458] border-[#CCD2C4]'
+                    : 'bg-[#EEF1EA] text-[#526458] border-[#CBD3C5]'
                 }`}
               >
                 <tr>
@@ -312,7 +312,7 @@ export const FutureElNinoPage: React.FC = () => {
                   <th className="py-2.5 px-3 text-center">Category</th>
                 </tr>
               </thead>
-              <tbody className={`divide-y ${isDark ? 'divide-[#14261F]' : 'divide-[#CCD2C4]'}`}>
+              <tbody className={`divide-y ${isDark ? 'divide-[#14261F]' : 'divide-[#CBD3C5]'}`}>
                 {simulationResults.map(r => {
                   const isSelected = selectedDistrictId === r.districtId;
                   const isHigh = r.riskCategory === 'High Failure Probability';
@@ -326,19 +326,19 @@ export const FutureElNinoPage: React.FC = () => {
                         isSelected
                           ? isDark
                             ? 'bg-[#0E241C] text-[#22C55E]'
-                            : 'bg-[#12382B] text-white'
+                            : 'bg-[#D6EEDD] text-[#15803D]'
                           : isDark
                           ? 'hover:bg-[#0E241C]/40 text-[#E8EFEB]'
-                          : 'hover:bg-[#F4F6F2] text-[#16221B]'
+                          : 'hover:bg-[#E4E9DF] text-[#16221B]'
                       }`}
                     >
-                      <td className={`py-2 px-3 font-sans font-medium ${isSelected ? (isDark ? 'text-[#22C55E]' : 'text-white') : (isDark ? 'text-white' : 'text-[#16221B]')}`}>
+                      <td className={`py-2 px-3 font-sans font-medium ${isSelected ? (isDark ? 'text-[#22C55E]' : 'text-[#15803D] font-bold') : (isDark ? 'text-white' : 'text-[#16221B]')}`}>
                         {r.districtName}
                       </td>
                       <td className="py-2 px-2 text-right tabular-nums font-bold">
                         {(r.failureProbability * 100).toFixed(1)}%
                       </td>
-                      <td className={`py-2 px-2 text-right tabular-nums ${isSelected ? (isDark ? 'text-[#A3B8AF]' : 'text-emerald-100') : (isDark ? 'text-[#7A9187]' : 'text-[#526458]')}`}>
+                      <td className={`py-2 px-2 text-right tabular-nums ${isSelected ? (isDark ? 'text-[#A3B8AF]' : 'text-[#2C5B49]') : (isDark ? 'text-[#7A9187]' : 'text-[#526458]')}`}>
                         {r.projectedYieldTonnesHa.toFixed(2)} t/ha
                       </td>
                       <td
@@ -346,7 +346,7 @@ export const FutureElNinoPage: React.FC = () => {
                           isSelected
                             ? isDark
                               ? 'text-[#22C55E]'
-                              : 'text-white'
+                              : 'text-[#15803D]'
                             : r.projectedAnomalyPct < -10
                             ? isDark
                               ? 'text-[#F87171]'

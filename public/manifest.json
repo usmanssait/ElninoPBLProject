@@ -1,7 +1,7 @@
 {
   "short_name": "KharifRice",
-  "name": "Maharashtra Kharif Rice Crop Failure Early Warning System",
-  "description": "Spatiotemporal Deep Learning (CNN-LSTM) Early Warning Platform for Maharashtra Kharif Rice",
+  "name": "Spatiotemporal CNN–LSTM Framework for Maharashtra Kharif Crop Failure Prediction",
+  "description": "Spatiotemporal CNN–LSTM deep learning model and interactive GIS dashboard for Maharashtra Kharif crop failure prediction.",
   "icons": [
     {
       "src": "/favicon.ico",
@@ -9,7 +9,7 @@
       "type": "image/x-icon"
     }
   ],
-  "start_url": "/",
+  "start_url": "./",
   "background_color": "#192116",
   "theme_color": "#232A20",
   "display": "standalone"

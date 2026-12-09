@@ -12,13 +12,13 @@ export const ModelArchitectureView: React.FC = () => {
       {/* 1. Header Banner */}
       <div
         className={`border rounded-2xl p-4 sm:p-5 shadow-xs ${
-          isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#E2E6DC] border-[#CCD2C4]'
+          isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#E5EAE0] border-[#CBD3C5]'
         }`}
       >
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-1">
             <div className="flex items-center gap-2 text-xs font-mono">
-              <span className={`font-semibold uppercase tracking-wider ${isDark ? 'text-[#22C55E]' : 'text-[#12382B]'}`}>
+              <span className={`font-semibold uppercase tracking-wider ${isDark ? 'text-[#22C55E]' : 'text-[#15803D]'}`}>
                 Model Architecture
               </span>
               <span aria-hidden="true" className={isDark ? 'text-[#3E5146]' : 'text-[#889B8F]'}>·</span>
@@ -37,7 +37,7 @@ export const ModelArchitectureView: React.FC = () => {
               className={`px-3 py-1.5 rounded-xl border font-bold shadow-xs ${
                 isDark
                   ? 'bg-[#0E241C] border-[#183B2B] text-[#22C55E]'
-                  : 'bg-white border-[#CCD2C4] text-[#12382B]'
+                  : 'bg-[#EEF1EA] border-[#CBD3C5] text-[#15803D]'
               }`}
             >
               17,449 Trainable Parameters (PyTorch Verified)
@@ -49,12 +49,12 @@ export const ModelArchitectureView: React.FC = () => {
       {/* 2. Visual Pipeline Flow Diagram - Responsive Grid */}
       <div
         className={`border rounded-2xl p-4 sm:p-5 shadow-xs space-y-4 w-full overflow-hidden ${
-          isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#E2E6DC] border-[#CCD2C4]'
+          isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#E5EAE0] border-[#CBD3C5]'
         }`}
       >
-        <div className={`flex items-center justify-between border-b pb-3 flex-wrap gap-2 ${isDark ? 'border-[#14261F]' : 'border-[#CCD2C4]'}`}>
+        <div className={`flex items-center justify-between border-b pb-3 flex-wrap gap-2 ${isDark ? 'border-[#14261F]' : 'border-[#CBD3C5]'}`}>
           <h3 className={`text-sm font-bold flex items-center gap-2 ${isDark ? 'text-white' : 'text-[#16221B]'}`}>
-            <Layers className={`w-4 h-4 ${isDark ? 'text-[#22C55E]' : 'text-[#12382B]'}`} />
+            <Layers className={`w-4 h-4 ${isDark ? 'text-[#22C55E]' : 'text-[#15803D]'}`} />
             <span>Multi-Crop Spatiotemporal Tensor Transformation Pipeline</span>
           </h3>
           <span className={`text-xs font-mono ${isDark ? 'text-[#7A9187]' : 'text-[#526458]'}`}>
@@ -66,25 +66,25 @@ export const ModelArchitectureView: React.FC = () => {
           {/* Stage 1 */}
           <div
             className={`p-4 rounded-xl border flex flex-col justify-between shadow-2xs ${
-              isDark ? 'bg-[#060D0A] border-[#14261F]' : 'bg-white border-[#CCD2C4]'
+              isDark ? 'bg-[#060D0A] border-[#14261F]' : 'bg-[#EEF1EA] border-[#CBD3C5]'
             }`}
           >
             <div>
-              <div className={`text-[10px] font-mono uppercase font-semibold ${isDark ? 'text-[#22C55E]' : 'text-[#12382B]'}`}>
+              <div className={`text-[10px] font-mono uppercase font-semibold ${isDark ? 'text-[#22C55E]' : 'text-[#15803D]'}`}>
                 Stage 1: Multi-Modal Inputs
               </div>
               <h4 className={`text-sm font-bold mt-1 ${isDark ? 'text-white' : 'text-[#16221B]'}`}>
                 Satellite &amp; Climate + Crop
               </h4>
               <div className="mt-3 space-y-2 text-xs font-mono">
-                <div className={`p-2.5 rounded-lg border ${isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#EAECE4] border-[#CCD2C4]'}`}>
+                <div className={`p-2.5 rounded-lg border ${isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#EEF1EA] border-[#CBD3C5]'}`}>
                   <span className={`block text-[10px] ${isDark ? 'text-[#7A9187]' : 'text-[#526458]'}`}>SENTINEL-2 SPATIAL TENSOR:</span>
                   <span className={`font-bold ${isDark ? 'text-white' : 'text-[#16221B]'}`}>[B, 6, 8, 32, 32]</span>
                   <span className={`block text-[10px] mt-0.5 ${isDark ? 'text-[#7A9187]' : 'text-[#718277]'}`}>
                     8 channels (B2-4, B8, B11-12, NDVI, NDWI)
                   </span>
                 </div>
-                <div className={`p-2.5 rounded-lg border ${isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#EAECE4] border-[#CCD2C4]'}`}>
+                <div className={`p-2.5 rounded-lg border ${isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#EEF1EA] border-[#CBD3C5]'}`}>
                   <span className={`block text-[10px] ${isDark ? 'text-[#7A9187]' : 'text-[#526458]'}`}>CLIMATE + CROP FEATURE TENSOR:</span>
                   <span className="text-[#38BDF8] font-bold">[B, 6, 10]</span>
                   <span className={`block text-[10px] mt-0.5 ${isDark ? 'text-[#7A9187]' : 'text-[#718277]'}`}>
@@ -93,109 +93,109 @@ export const ModelArchitectureView: React.FC = () => {
                 </div>
               </div>
             </div>
-            <div className={`mt-3 pt-2 border-t flex items-center justify-between text-[11px] font-mono ${isDark ? 'border-[#14261F] text-[#7A9187]' : 'border-[#CCD2C4] text-[#526458]'}`}>
+            <div className={`mt-3 pt-2 border-t flex items-center justify-between text-[11px] font-mono ${isDark ? 'border-[#14261F] text-[#7A9187]' : 'border-[#CBD3C5] text-[#526458]'}`}>
               <span>Step 1 of 4</span>
-              <ArrowRight className={`w-3.5 h-3.5 ${isDark ? 'text-[#22C55E]' : 'text-[#12382B]'}`} />
+              <ArrowRight className={`w-3.5 h-3.5 ${isDark ? 'text-[#22C55E]' : 'text-[#15803D]'}`} />
             </div>
           </div>
 
           {/* Stage 2 */}
           <div
             className={`p-4 rounded-xl border flex flex-col justify-between shadow-2xs ${
-              isDark ? 'bg-[#060D0A] border-[#14261F]' : 'bg-white border-[#CCD2C4]'
+              isDark ? 'bg-[#060D0A] border-[#14261F]' : 'bg-[#EEF1EA] border-[#CBD3C5]'
             }`}
           >
             <div>
-              <div className={`text-[10px] font-mono uppercase font-semibold ${isDark ? 'text-[#22C55E]' : 'text-[#12382B]'}`}>
+              <div className={`text-[10px] font-mono uppercase font-semibold ${isDark ? 'text-[#22C55E]' : 'text-[#15803D]'}`}>
                 Stage 2: Spatial Encoder
               </div>
               <h4 className={`text-sm font-bold mt-1 ${isDark ? 'text-white' : 'text-[#16221B]'}`}>
                 2D-CNN + BN (4,728 params)
               </h4>
               <div className={`mt-3 space-y-1.5 text-[11px] font-mono ${isDark ? 'text-[#7A9187]' : 'text-[#526458]'}`}>
-                <div className={`p-2 rounded-lg border ${isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#EAECE4] border-[#CCD2C4]'}`}>
+                <div className={`p-2 rounded-lg border ${isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#EEF1EA] border-[#CBD3C5]'}`}>
                   Conv2d(8&rarr;16, 3x3) + BN + MaxPool (1,200 params)
                 </div>
-                <div className={`p-2 rounded-lg border ${isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#EAECE4] border-[#CCD2C4]'}`}>
+                <div className={`p-2 rounded-lg border ${isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#EEF1EA] border-[#CBD3C5]'}`}>
                   Conv2d(16&rarr;24, 3x3) + BN + MaxPool (3,528 params)
                 </div>
-                <div className={`p-2 rounded-lg border ${isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#EAECE4] border-[#CCD2C4]'}`}>
+                <div className={`p-2 rounded-lg border ${isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#EEF1EA] border-[#CBD3C5]'}`}>
                   AdaptiveAvgPool2d((1, 1)) + Flatten
                 </div>
-                <div className={`p-2 rounded-lg border font-bold ${isDark ? 'bg-[#091410] border-[#14261F] text-[#22C55E]' : 'bg-[#EAECE4] border-[#CCD2C4] text-[#12382B]'}`}>
+                <div className={`p-2 rounded-lg border font-bold ${isDark ? 'bg-[#091410] border-[#14261F] text-[#22C55E]' : 'bg-[#EEF1EA] border-[#CBD3C5] text-[#15803D]'}`}>
                   Spatial Vector: [B, 6, 24]
                 </div>
               </div>
             </div>
-            <div className={`mt-3 pt-2 border-t flex items-center justify-between text-[11px] font-mono ${isDark ? 'border-[#14261F] text-[#7A9187]' : 'border-[#CCD2C4] text-[#526458]'}`}>
+            <div className={`mt-3 pt-2 border-t flex items-center justify-between text-[11px] font-mono ${isDark ? 'border-[#14261F] text-[#7A9187]' : 'border-[#CBD3C5] text-[#526458]'}`}>
               <span>Step 2 of 4</span>
-              <ArrowRight className={`w-3.5 h-3.5 ${isDark ? 'text-[#22C55E]' : 'text-[#12382B]'}`} />
+              <ArrowRight className={`w-3.5 h-3.5 ${isDark ? 'text-[#22C55E]' : 'text-[#15803D]'}`} />
             </div>
           </div>
 
           {/* Stage 3 */}
           <div
             className={`p-4 rounded-xl border flex flex-col justify-between shadow-2xs ${
-              isDark ? 'bg-[#060D0A] border-[#14261F]' : 'bg-white border-[#CCD2C4]'
+              isDark ? 'bg-[#060D0A] border-[#14261F]' : 'bg-[#EEF1EA] border-[#CBD3C5]'
             }`}
           >
             <div>
-              <div className={`text-[10px] font-mono uppercase font-semibold ${isDark ? 'text-[#22C55E]' : 'text-[#12382B]'}`}>
+              <div className={`text-[10px] font-mono uppercase font-semibold ${isDark ? 'text-[#22C55E]' : 'text-[#15803D]'}`}>
                 Stage 3: Sequence Core
               </div>
               <h4 className={`text-sm font-bold mt-1 ${isDark ? 'text-white' : 'text-[#16221B]'}`}>
                 BiLSTM (11,520 params)
               </h4>
               <div className="mt-3 space-y-2 text-xs font-mono">
-                <div className={`p-2.5 rounded-lg border ${isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#EAECE4] border-[#CCD2C4]'}`}>
+                <div className={`p-2.5 rounded-lg border ${isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#EEF1EA] border-[#CBD3C5]'}`}>
                   <span className={`block text-[10px] ${isDark ? 'text-[#7A9187]' : 'text-[#526458]'}`}>TIME-STEP FUSED TENSOR:</span>
                   <span className={`font-bold ${isDark ? 'text-white' : 'text-[#16221B]'}`}>[B, 6, 34]</span>
                   <span className={`block text-[10px] mt-0.5 ${isDark ? 'text-[#7A9187]' : 'text-[#718277]'}`}>
                     24 spatial + 10 climate/crop features
                   </span>
                 </div>
-                <div className={`p-2.5 rounded-lg border ${isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#EAECE4] border-[#CCD2C4]'}`}>
+                <div className={`p-2.5 rounded-lg border ${isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#EEF1EA] border-[#CBD3C5]'}`}>
                   <span className={`block text-[10px] ${isDark ? 'text-[#7A9187]' : 'text-[#526458]'}`}>1-LAYER BiLSTM HIDDEN:</span>
-                  <span className={`font-bold ${isDark ? 'text-[#22C55E]' : 'text-[#12382B]'}`}>[B, 48]</span>
+                  <span className={`font-bold ${isDark ? 'text-[#22C55E]' : 'text-[#15803D]'}`}>[B, 48]</span>
                   <span className={`block text-[10px] mt-0.5 ${isDark ? 'text-[#7A9187]' : 'text-[#718277]'}`}>
                     hidden=24 bidirectional (24x2)
                   </span>
                 </div>
               </div>
             </div>
-            <div className={`mt-3 pt-2 border-t flex items-center justify-between text-[11px] font-mono ${isDark ? 'border-[#14261F] text-[#7A9187]' : 'border-[#CCD2C4] text-[#526458]'}`}>
+            <div className={`mt-3 pt-2 border-t flex items-center justify-between text-[11px] font-mono ${isDark ? 'border-[#14261F] text-[#7A9187]' : 'border-[#CBD3C5] text-[#526458]'}`}>
               <span>Step 3 of 4</span>
-              <ArrowRight className={`w-3.5 h-3.5 ${isDark ? 'text-[#22C55E]' : 'text-[#12382B]'}`} />
+              <ArrowRight className={`w-3.5 h-3.5 ${isDark ? 'text-[#22C55E]' : 'text-[#15803D]'}`} />
             </div>
           </div>
 
           {/* Stage 4 */}
           <div
             className={`p-4 rounded-xl border flex flex-col justify-between shadow-2xs ${
-              isDark ? 'bg-[#060D0A] border-[#14261F]' : 'bg-white border-[#CCD2C4]'
+              isDark ? 'bg-[#060D0A] border-[#14261F]' : 'bg-[#EEF1EA] border-[#CBD3C5]'
             }`}
           >
             <div>
-              <div className={`text-[10px] font-mono uppercase font-semibold ${isDark ? 'text-[#22C55E]' : 'text-[#12382B]'}`}>
+              <div className={`text-[10px] font-mono uppercase font-semibold ${isDark ? 'text-[#22C55E]' : 'text-[#15803D]'}`}>
                 Stage 4: Prediction Head
               </div>
               <h4 className={`text-sm font-bold mt-1 ${isDark ? 'text-white' : 'text-[#16221B]'}`}>
                 Classification Head (1,201 params)
               </h4>
               <div className="mt-3 space-y-2 text-xs font-mono">
-                <div className={`p-2.5 rounded-lg border ${isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#EAECE4] border-[#CCD2C4]'}`}>
+                <div className={`p-2.5 rounded-lg border ${isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#EEF1EA] border-[#CBD3C5]'}`}>
                   <span className={`block text-[10px] ${isDark ? 'text-[#7A9187]' : 'text-[#526458]'}`}>DENSE PROJECTION:</span>
                   <span className={`block ${isDark ? 'text-[#A3B8AF]' : 'text-[#3E5146]'}`}>Linear(48&rarr;24) + ReLU + Dropout(0.30)</span>
                   <span className={`block ${isDark ? 'text-[#A3B8AF]' : 'text-[#3E5146]'}`}>Linear(24&rarr;1) Logits</span>
                 </div>
-                <div className={`p-2.5 rounded-lg border ${isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#EAECE4] border-[#CCD2C4]'}`}>
-                  <span className={`block text-[10px] font-bold ${isDark ? 'text-[#22C55E]' : 'text-[#12382B]'}`}>MODEL OUTPUT:</span>
+                <div className={`p-2.5 rounded-lg border ${isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#EEF1EA] border-[#CBD3C5]'}`}>
+                  <span className={`block text-[10px] font-bold ${isDark ? 'text-[#22C55E]' : 'text-[#15803D]'}`}>MODEL OUTPUT:</span>
                   <span className={`font-bold text-xs ${isDark ? 'text-white' : 'text-[#16221B]'}`}>Crop-Failure Probability</span>
                   <span className={`block text-[10px] mt-0.5 ${isDark ? 'text-[#7A9187]' : 'text-[#718277]'}`}>Sigmoid P(failure) &isin; [0, 1]</span>
                 </div>
               </div>
             </div>
-            <div className={`mt-3 pt-2 border-t flex items-center justify-between text-[11px] font-mono font-bold ${isDark ? 'border-[#14261F] text-[#22C55E]' : 'border-[#CCD2C4] text-[#12382B]'}`}>
+            <div className={`mt-3 pt-2 border-t flex items-center justify-between text-[11px] font-mono font-bold ${isDark ? 'border-[#14261F] text-[#22C55E]' : 'border-[#CBD3C5] text-[#15803D]'}`}>
               <span>Final Output</span>
               <span>P &isin; [0, 1]</span>
             </div>
@@ -207,20 +207,20 @@ export const ModelArchitectureView: React.FC = () => {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div
           className={`p-4 sm:p-5 rounded-2xl border space-y-3 shadow-xs ${
-            isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#E2E6DC] border-[#CCD2C4]'
+            isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#E5EAE0] border-[#CBD3C5]'
           }`}
         >
-          <div className={`flex items-center gap-2 text-xs font-mono font-semibold ${isDark ? 'text-[#22C55E]' : 'text-[#12382B]'}`}>
-            <ShieldCheck className={`w-4 h-4 ${isDark ? 'text-[#22C55E]' : 'text-[#12382B]'}`} />
+          <div className={`flex items-center gap-2 text-xs font-mono font-semibold ${isDark ? 'text-[#22C55E]' : 'text-[#15803D]'}`}>
+            <ShieldCheck className={`w-4 h-4 ${isDark ? 'text-[#22C55E]' : 'text-[#15803D]'}`} />
             <span>TEMPORAL CUTOFF &amp; LEAD TIME</span>
           </div>
           <h4 className={`text-base font-bold ${isDark ? 'text-white' : 'text-[#16221B]'}`}>August 31 In-Season Horizon</h4>
           <p className={`text-xs leading-relaxed ${isDark ? 'text-[#7A9187]' : 'text-[#526458]'}`}>
-            The model strictly stops ingesting data on <strong className={isDark ? 'text-white' : 'text-[#16221B]'}>August 31</strong> of Kharif season $t$. Harvest yields (October–November) and post-August rains are withheld during inference.
+            The model stops accepting data on <strong className={isDark ? 'text-white' : 'text-[#16221B]'}>August 31</strong> of each Kharif season. Harvest yields (October–November) and post-August rains are excluded during inference.
           </p>
           <div
             className={`p-3.5 rounded-xl border text-xs font-mono space-y-1.5 shadow-2xs ${
-              isDark ? 'bg-[#060D0A] border-[#14261F] text-[#7A9187]' : 'bg-white border-[#CCD2C4] text-[#526458]'
+              isDark ? 'bg-[#060D0A] border-[#14261F] text-[#7A9187]' : 'bg-[#EEF1EA] border-[#CBD3C5] text-[#526458]'
             }`}
           >
             <div className="flex justify-between">
@@ -240,7 +240,7 @@ export const ModelArchitectureView: React.FC = () => {
 
         <div
           className={`p-4 sm:p-5 rounded-2xl border space-y-3 shadow-xs ${
-            isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#E2E6DC] border-[#CCD2C4]'
+            isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#E5EAE0] border-[#CBD3C5]'
           }`}
         >
           <div className="flex items-center gap-2 text-xs font-mono text-amber-500 font-semibold">
@@ -249,16 +249,16 @@ export const ModelArchitectureView: React.FC = () => {
           </div>
           <h4 className={`text-base font-bold ${isDark ? 'text-white' : 'text-[#16221B]'}`}>Weighted BCEWithLogitsLoss</h4>
           <p className={`text-xs leading-relaxed ${isDark ? 'text-[#7A9187]' : 'text-[#526458]'}`}>
-            Severe crop failure occurs in only ~13% of historical district-years (10 failures vs 65 resilient groups). The training pipeline applied a positive class weight to penalize missed crop failures heavily.
+            Crop failures are a minority class (18.8% of district-seasons in the multi-crop dataset, and 13.3% in the rice-only set). The training pipeline computes dynamic positive class weighting (negative / positive count) to penalize missed crop failures.
           </p>
           <div
             className={`p-3.5 rounded-xl border text-xs font-mono space-y-1.5 shadow-2xs ${
-              isDark ? 'bg-[#060D0A] border-[#14261F] text-[#7A9187]' : 'bg-white border-[#CCD2C4] text-[#526458]'
+              isDark ? 'bg-[#060D0A] border-[#14261F] text-[#7A9187]' : 'bg-[#EEF1EA] border-[#CBD3C5] text-[#526458]'
             }`}
           >
             <div className={`font-semibold ${isDark ? 'text-white' : 'text-[#16221B]'}`}>Loss Formulation:</div>
             <div className={`font-mono font-medium ${isDark ? 'text-[#A3B8AF]' : 'text-[#3E5146]'}`}>
-              BCEWithLogitsLoss(pos_weight = 6.5)
+              BCEWithLogitsLoss(pos_weight = neg_count / pos_count)
             </div>
             <div className={`text-[10px] mt-1 ${isDark ? 'text-[#7A9187]' : 'text-[#718277]'}`}>
               Final training loss converged from {MODEL_EVALUATION_SUMMARY.lossFirstLast[0].toFixed(3)} down to {MODEL_EVALUATION_SUMMARY.lossFirstLast[1].toFixed(3)}.

@@ -33,7 +33,7 @@ export const HistoricalAnalysisPage: React.FC = () => {
       {/* Header */}
       <div
         className={`flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b ${
-          isDark ? 'border-[#14261F]' : 'border-[#CCD2C4]'
+          isDark ? 'border-[#14261F]' : 'border-[#CBD3C5]'
         }`}
       >
         <div>
@@ -42,21 +42,21 @@ export const HistoricalAnalysisPage: React.FC = () => {
               isDark ? 'text-white' : 'text-[#16221B]'
             }`}
           >
-            Historical Baseline Audit &amp; Ground Truth Engine
+            Historical Yield Baselines &amp; Ground Truth Comparison
           </h1>
           <p
             className={`text-xs mt-0.5 font-medium ${
               isDark ? 'text-[#7A9187]' : 'text-[#526458]'
             }`}
           >
-            Rigorous zero-leakage yield baseline comparison: Prior 5-Year Rolling vs. Prior Expanding historical yield averages
+            Zero-leakage yield baseline comparison: Prior 5-Year Rolling vs. Prior Expanding historical yield averages
           </p>
         </div>
 
         {/* View Switcher */}
         <div
           className={`flex items-center gap-1.5 p-1 rounded-xl border shadow-xs ${
-            isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-white border-[#CCD2C4]'
+            isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#EEF1EA] border-[#CBD3C5]'
           }`}
         >
           <button
@@ -65,7 +65,7 @@ export const HistoricalAnalysisPage: React.FC = () => {
               baselineView === 'strict'
                 ? isDark
                   ? 'bg-[#0E241C] text-[#22C55E] border border-[#22C55E]/40 font-bold shadow-xs'
-                  : 'bg-[#12382B] text-white font-bold shadow-xs'
+                  : 'bg-[#D6EEDD] text-[#15803D] border border-[#7BC496] font-bold shadow-xs'
                 : isDark
                 ? 'text-[#7A9187] hover:text-white'
                 : 'text-[#526458] hover:text-[#16221B]'
@@ -79,7 +79,7 @@ export const HistoricalAnalysisPage: React.FC = () => {
               baselineView === 'expanding'
                 ? isDark
                   ? 'bg-[#0E241C] text-[#22C55E] border border-[#22C55E]/40 font-bold shadow-xs'
-                  : 'bg-[#12382B] text-white font-bold shadow-xs'
+                  : 'bg-[#D6EEDD] text-[#15803D] border border-[#7BC496] font-bold shadow-xs'
                 : isDark
                 ? 'text-[#7A9187] hover:text-white'
                 : 'text-[#526458] hover:text-[#16221B]'
@@ -94,7 +94,7 @@ export const HistoricalAnalysisPage: React.FC = () => {
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
         <div
           className={`p-4 rounded-2xl border shadow-xs ${
-            isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#E2E6DC] border-[#CCD2C4]'
+            isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#E5EAE0] border-[#CBD3C5]'
           }`}
         >
           <span
@@ -131,7 +131,7 @@ export const HistoricalAnalysisPage: React.FC = () => {
 
         <div
           className={`p-4 rounded-2xl border shadow-xs ${
-            isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#E2E6DC] border-[#CCD2C4]'
+            isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#E5EAE0] border-[#CBD3C5]'
           }`}
         >
           <span
@@ -168,7 +168,7 @@ export const HistoricalAnalysisPage: React.FC = () => {
 
         <div
           className={`p-4 rounded-2xl border shadow-xs ${
-            isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#E2E6DC] border-[#CCD2C4]'
+            isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#E5EAE0] border-[#CBD3C5]'
           }`}
         >
           <span
@@ -199,7 +199,7 @@ export const HistoricalAnalysisPage: React.FC = () => {
 
         <div
           className={`p-4 rounded-2xl border shadow-xs ${
-            isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#E2E6DC] border-[#CCD2C4]'
+            isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#E5EAE0] border-[#CBD3C5]'
           }`}
         >
           <span
@@ -234,7 +234,7 @@ export const HistoricalAnalysisPage: React.FC = () => {
         className={`p-4 rounded-2xl border text-xs leading-relaxed space-y-1 shadow-2xs ${
           isDark
             ? 'bg-[#091410] border-[#14261F] text-[#A3B8AF]'
-            : 'bg-[#EAECE4] border-[#CCD2C4] text-[#3E5146]'
+            : 'bg-[#EEF1EA] border-[#CBD3C5] text-[#3E5146]'
         }`}
       >
         <div
@@ -242,7 +242,7 @@ export const HistoricalAnalysisPage: React.FC = () => {
             isDark ? 'text-[#22C55E]' : 'text-[#16221B]'
           }`}
         >
-          <ShieldCheck className={`w-4 h-4 ${isDark ? 'text-[#22C55E]' : 'text-[#12382B]'}`} />
+          <ShieldCheck className={`w-4 h-4 ${isDark ? 'text-[#22C55E]' : 'text-[#15803D]'}`} />
           <span>Zero Lookahead Bias Guarantee</span>
         </div>
         <p>
@@ -253,12 +253,12 @@ export const HistoricalAnalysisPage: React.FC = () => {
       {/* Labeled Records Table */}
       <div
         className={`rounded-2xl border overflow-hidden shadow-xs ${
-          isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-white border-[#CCD2C4]'
+          isDark ? 'bg-[#091410] border-[#14261F]' : 'bg-[#EEF1EA] border-[#CBD3C5]'
         }`}
       >
         <div
           className={`p-4 border-b flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
-            isDark ? 'bg-[#060D0A] border-[#14261F]' : 'bg-[#EAECE4] border-[#CCD2C4]'
+            isDark ? 'bg-[#060D0A] border-[#14261F]' : 'bg-[#EEF1EA] border-[#CBD3C5]'
           }`}
         >
           <div>
@@ -288,7 +288,7 @@ export const HistoricalAnalysisPage: React.FC = () => {
               className={`sticky top-0 border-b z-10 ${
                 isDark
                   ? 'bg-[#060D0A] text-[#7A9187] border-[#14261F]'
-                  : 'bg-[#EAECE4] text-[#526458] border-[#CCD2C4]'
+                  : 'bg-[#EEF1EA] text-[#526458] border-[#CBD3C5]'
               }`}
             >
               <tr>
@@ -300,14 +300,14 @@ export const HistoricalAnalysisPage: React.FC = () => {
                 <th className="py-2.5 px-4 text-center">Observed Status</th>
               </tr>
             </thead>
-            <tbody className={`divide-y ${isDark ? 'divide-[#14261F]' : 'divide-[#CCD2C4]'}`}>
+            <tbody className={`divide-y ${isDark ? 'divide-[#14261F]' : 'divide-[#CBD3C5]'}`}>
               {filteredLabels.map((row, idx) => {
                 const isFail = row.failureLabel === 1;
                 return (
                   <tr
                     key={`${row.districtId}-${row.year}-${idx}`}
                     className={`transition-colors ${
-                      isDark ? 'hover:bg-[#0E241C]/40' : 'hover:bg-[#F2F4EE]'
+                      isDark ? 'hover:bg-[#0E241C]/40' : 'hover:bg-[#E4E9DF]'
                     }`}
                   >
                     <td
