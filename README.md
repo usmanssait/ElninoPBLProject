@@ -1,74 +1,21 @@
----
-license: mit
-task_categories:
-- time-series-forecasting
-- tabular-classification
-- image-classification
-task_ids:
-- multivariate-time-series-forecasting
-- tabular-multi-class-classification
-tags:
-- climate-change
-- agriculture
-- remote-sensing
-- sentinel-2
-- earth-observation
-- el-nino
-- crop-failure
-- deep-learning
-- pytorch
-- maharashtra
-- india
-pretty_name: Spatiotemporal CNN–LSTM Framework for Maharashtra Kharif Crop Failure Prediction
-size_categories:
-- 1K<n<10K
-dataset_info:
-  features:
-  - name: district
-    dtype: string
-  - name: crop
-    dtype: string
-  - name: year
-    dtype: int64
-  - name: yield_kg_ha
-    dtype: float64
-  - name: baseline_yield_olympic_kg_ha
-    dtype: float64
-  - name: yield_anomaly_pct
-    dtype: float64
-  - name: crop_failure_label_15pct
-    dtype: int64
----
+# Spatiotemporal CNN–LSTM Framework for Maharashtra Kharif Crop Failure Prediction
 
-<div align="center">
-
-# 🛰️ Spatiotemporal CNN–LSTM Framework for Maharashtra Kharif Crop Failure Prediction
-
-### *An Operational Multi-Crop Deep Learning & Geospatial Analytics System for ENSO-Driven Agricultural Shock Early Warning*
+Multi-crop spatiotemporal deep learning model and interactive GIS dashboard for predicting Kharif crop failure across Maharashtra using Sentinel-2 imagery, IMD gridded rainfall, and NOAA Oceanic Niño Index (ONI) data.
 
 [![Live Dashboard](https://img.shields.io/badge/Live%20Dashboard-GitHub%20Pages-15803D.svg?logo=githubpages)](https://usmanssait.github.io/ElninoPBLProject/)
-[![Hugging Face Dataset](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Dataset%20Hub-FFD21E.svg)](https://huggingface.co/datasets/UsmanSait/elnino-crop-failure-pbl)
-[![GitHub Repository](https://img.shields.io/badge/GitHub-Repository-181717.svg?logo=github)](https://github.com/usmanssait/ElninoPBLProject)
-[![Python Version](https://img.shields.io/badge/Python-3.10%20%7C%203.11%20%7C%203.12-3776AB.svg?logo=python)](https://www.python.org/)
+[![Hugging Face Dataset](https://img.shields.io/badge/Hugging%20Face-Full%20Dataset%20%26%20Weights-FFD21E.svg)](https://huggingface.co/datasets/UsmanSait/elnino-crop-failure-pbl)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.0%2B-EE4C2C.svg?logo=pytorch)](https://pytorch.org/)
 [![React 19](https://img.shields.io/badge/React-19-61DAFB.svg?logo=react)](https://react.dev/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-7.0-3178C6.svg?logo=typescript)](https://www.typescriptlang.org/)
-[![Tailwind CSS](https://img.shields.io/badge/TailwindCSS-v4-38B2AC.svg?logo=tailwind-css)](https://tailwindcss.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
-[![Disaster Recall](https://img.shields.io/badge/Disaster%20Recall-98.3%25-success.svg)](#7-leave-one-season-out-loso-validation)
-[![ROC-AUC](https://img.shields.io/badge/ROC--AUC-0.987-blue.svg)](#7-leave-one-season-out-loso-validation)
 
-**[🌐 Live Dashboard](https://usmanssait.github.io/ElninoPBLProject/)** • **[📄 Technical Report (MD)](./FULL_PROJECT_DOCUMENTATION.md)** • **[📘 Technical Report (DOCX)](./FULL_PROJECT_DOCUMENTATION.docx)** • **[🤗 Hugging Face Hub](https://huggingface.co/datasets/UsmanSait/elnino-crop-failure-pbl)** • **[🗂️ Chat Archive](./docs/PROJECT_CHAT_ARCHIVE.md)**
-
-</div>
+[Live Dashboard](https://usmanssait.github.io/ElninoPBLProject/) · [Technical Documentation (MD)](./FULL_PROJECT_DOCUMENTATION.md) · [Technical Report (DOCX)](./FULL_PROJECT_DOCUMENTATION.docx) · [Hugging Face Hub](https://huggingface.co/datasets/UsmanSait/elnino-crop-failure-pbl) · [Chat Archive](./docs/PROJECT_CHAT_ARCHIVE.md)
 
 > [!IMPORTANT]
-> **Looking for the full datasets, Sentinel-2 rasters, and trained model files?**
-> Because GitHub restricts files larger than 100 MB, please download the complete project archive (including the 3.14 GB classification raster, Sentinel-2 GeoTIFF patches, and PyTorch checkpoints) from **[Hugging Face Hub — `UsmanSait/elnino-crop-failure-pbl`](https://huggingface.co/datasets/UsmanSait/elnino-crop-failure-pbl)** (see [Section 11](#11-hugging-face-hub-dataset--model-repository) for Python & Git LFS download commands).
+> **Full datasets, Sentinel-2 rasters, and trained model checkpoints** exceed GitHub's 100 MB file limit and are hosted on [Hugging Face Hub (`UsmanSait/elnino-crop-failure-pbl`)](https://huggingface.co/datasets/UsmanSait/elnino-crop-failure-pbl). See [Section 11](#11-hugging-face-hub-dataset--model-repository) for download instructions.
 
 ---
 
-## 🌟 Interactive System Showcase
+## Dashboard Preview
 
 | Light Mode (Harmonized Botanical Sage) | Dark Mode (Obsidian & Emerald) |
 | :---: | :---: |
@@ -77,7 +24,7 @@ dataset_info:
 
 ---
 
-## 📑 Quick Navigation
+## Contents
 1. [Executive Summary & Problem Statement](#1-executive-summary--problem-statement)
 2. [End-to-End System Architecture](#2-end-to-end-system-architecture)
 3. [Multi-Source Data Ingestion & Provenance](#3-multi-source-data-ingestion--provenance)
@@ -97,19 +44,19 @@ dataset_info:
 
 ## 1. Executive Summary & Problem Statement
 
-Maharashtra is one of India's foremost agricultural states, producing a massive portion of the nation's pulses, cotton, oilseeds, and coarse grains. However, **over 70% of Maharashtra's cultivated Kharif acreage is rainfed** and exceptionally sensitive to meteorological anomalies driven by the **El Niño Southern Oscillation (ENSO)** and the **Indian Ocean Dipole (IOD)**.
+Over **70% of Maharashtra's Kharif acreage is rainfed** and sensitive to monsoon variability driven by the **El Niño–Southern Oscillation (ENSO)** and the **Indian Ocean Dipole (IOD)**.
 
-### The Agronomic Crisis
-* **Meteorological Disruption:** Equatorial Pacific sea-surface warming (Niño 3.4 SST anomalies) disrupts the seasonal monsoon trough, causing delayed monsoon onset, extended mid-season dry spells (often lasting 3 to 5 consecutive weeks), and depleted root-zone soil moisture.
-* **Severe Crop Yield Collapse:** Drought-sensitive staples suffer catastrophic yield failure—particularly **Rice** in the Konkan coastal belt and eastern Vidarbha, **Soybean** in Marathwada, **Cotton** across Vidarbha, and coarse cereals (**Bajra** and **Jowar**) in rain-shadow western plateau zones.
-* **The Legacy CCE Bottleneck:** Current crop insurance settlement under the *Pradhan Mantri Fasal Bima Yojana (PMFBY)* depends on manual Crop Cutting Experiments (CCEs). These manual surveys suffer from administrative delays of **4 to 9 months post-harvest**, human measurement errors, and a total inability to execute proactive, in-season agronomic relief before harvest collapse occurs.
+### Problem
+* **Monsoon Disruption:** Equatorial Pacific sea-surface warming (Niño 3.4 SST anomalies) weakens the monsoon trough, causing delayed onset, mid-season dry spells (3–5 weeks), and depleted root-zone soil moisture.
+* **Crop Yield Losses:** Drought-sensitive crops face severe yield deficits—especially **Rice** (Konkan and eastern Vidarbha), **Soybean** (Marathwada), **Cotton** (Vidarbha), and coarse cereals (**Bajra** and **Jowar**) across western rain-shadow districts.
+* **Delayed Ground Surveys:** Crop insurance assessment under *Pradhan Mantri Fasal Bima Yojana (PMFBY)* relies on manual Crop Cutting Experiments (CCEs), which can take 4–9 months post-harvest and cannot provide in-season early warning.
 
-### Our Solution
-This project introduces an operational **Spatiotemporal 2D-CNN + BiLSTM deep learning early warning framework** that combines:
-1. **Multi-Spectral Satellite Imagery (Sentinel-2 L2A):** 8 spectral channels across 6 fortnightly Kharif observation windows (T1 to T6).
-2. **Meteorological & Teleconnection Forcing:** Gridded daily IMD precipitation, rainfall departures, and NOAA CPC Oceanic Niño Index (ONI) SST anomalies.
-3. **Agronomic Ground Truth:** Automated computation of the official **PMFBY 5-year rolling Olympic baseline** over 58 continuous seasons (1966–2023), defining failure as a **$\ge 15\%$ yield deficit**.
-4. **Interactive GIS Decision Dashboard:** A React 19 + Vite 8 dashboard featuring a georeferenced dual-resolution 4K DEM + biome shaded relief basemap (Light & Dark modes) and climate scenario simulator.
+### Approach
+This project combines a **Spatiotemporal 2D-CNN + BiLSTM** model with an interactive GIS dashboard:
+1. **Sentinel-2 L2A Imagery:** 8 spectral channels across 6 fortnightly Kharif windows (T1–T6, June–August).
+2. **Climate Forcing:** Gridded daily IMD rainfall, rainfall departures, and NOAA CPC Oceanic Niño Index (ONI) SST anomalies.
+3. **Ground Truth:** Automated **PMFBY 5-year rolling Olympic baseline** across 58 seasons (1966–2023), labeling crop failure at a **$\ge 15\%$ yield deficit**.
+4. **GIS Dashboard:** React 19 + Vite 8 interface with a dual-resolution 4K DEM shaded-relief basemap (Light & Dark modes) and climate scenario simulator.
 
 <div align="center">
   <img src="art/Planning.jpeg" alt="Original Conceptualization Blueprint" width="65%" />
@@ -295,8 +242,8 @@ Multi-crop inference is unified within a single checkpoint through an unscaled o
 * **Jowar:** `[0, 0, 0, 0, 1, 0]`
 * **Tur (Pigeon Pea):** `[0, 0, 0, 0, 0, 1]`
 
-> 🔍 **Academic & Remote Sensing Methodology Disclosure:**  
-> In the current Sentinel-2 dataset, patches were sampled across verified agricultural cropland parcels within canonical districts. The multi-crop neural network pairs these regional cropland patches with each crop's one-hot identity vector and official DES yield label. Consequently, the satellite branch operates as a **REGIONAL VEGETATIVE CANOPY AND MOISTURE PROXY** (reflecting district-wide vegetative vigor via NDVI and moisture stress via NDWI), while the crop conditioning vector modulates physiological vulnerability. The model does **NOT** view field-level segmented crop polygons (e.g., exclusively delineated cotton or soybean boundaries).
+> **Methodology Note (Cropland Proxy):**
+> Sentinel-2 patches are sampled over verified agricultural cropland parcels within canonical districts and paired with each crop's one-hot identity vector and official DES yield label. The satellite branch therefore acts as a **regional vegetative canopy and moisture proxy** (NDVI/NDWI), while the crop conditioning vector modulates crop-specific vulnerability. The model does not use field-level segmented crop-type polygons.
 
 ---
 
@@ -366,7 +313,7 @@ Built with **React 19, Vite 8, TypeScript, and Tailwind CSS v4**, the dashboard 
 
 ## 10. Future Climate Shock Simulator & Policy Implications
 
-The **Future El Niño Scenario Simulator** (`src/pages/FutureElNinoPage.tsx`) transitions the platform into a forward-looking policy instrument, allowing users to inject synthetic Pacific sea-surface temperature warming shocks (+0.5°C to +2.5°C Niño 3.4 anomalies) and evaluate crop-specific failure probabilities across Maharashtra's agro-climatic zones.
+The **Future El Niño Scenario Simulator** (`src/pages/FutureElNinoPage.tsx`) evaluates crop-specific failure probabilities under synthetic Niño 3.4 SST warming shocks (+0.5°C to +2.5°C) across Maharashtra's agro-climatic zones.
 
 ### Agronomic Policy Recommendations
 1. **Rice (Konkan & Eastern Vidarbha):** Highest sensitivity to dry spells during tillering. A 20% rainfall deficit during July triggers over 85% crop failure probability. *Policy Action: Mandate early nursery sowing and promote Alternate Wetting and Drying (AWD).*
@@ -378,8 +325,7 @@ The **Future El Niño Scenario Simulator** (`src/pages/FutureElNinoPage.tsx`) tr
 
 ## 11. Hugging Face Hub Dataset & Model Repository
 
-All large satellite rasters, multi-crop GeoJSON patches, and trained PyTorch checkpoints are hosted on **Hugging Face Hub**:  
-👉 **[huggingface.co/datasets/UsmanSait/elnino-crop-failure-pbl](https://huggingface.co/datasets/UsmanSait/elnino-crop-failure-pbl)**
+All large satellite rasters, multi-crop GeoJSON patches, and trained PyTorch checkpoints are hosted on **Hugging Face Hub**: [huggingface.co/datasets/UsmanSait/elnino-crop-failure-pbl](https://huggingface.co/datasets/UsmanSait/elnino-crop-failure-pbl).
 
 ### Programmatic Download via Python
 
@@ -543,6 +489,4 @@ ElninoPBLProject/
 
 ---
 
-<div align="center">
-  <sub>Engineered with ❤️ for Indian Agricultural Resilience • Open-Source under the MIT License</sub>
-</div>
+Licensed under the [MIT License](https://opensource.org/licenses/MIT).
