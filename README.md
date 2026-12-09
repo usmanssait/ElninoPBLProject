@@ -46,18 +46,19 @@ dataset_info:
 
 ### *An Operational Multi-Crop Deep Learning & Geospatial Analytics System for ENSO-Driven Agricultural Shock Early Warning*
 
+[![Live Dashboard](https://img.shields.io/badge/Live%20Dashboard-GitHub%20Pages-15803D.svg?logo=githubpages)](https://usmanssait.github.io/ElninoPBLProject/)
 [![Hugging Face Dataset](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Dataset%20Hub-FFD21E.svg)](https://huggingface.co/datasets/UsmanSait/elnino-crop-failure-pbl)
 [![GitHub Repository](https://img.shields.io/badge/GitHub-Repository-181717.svg?logo=github)](https://github.com/usmanssait/ElninoPBLProject)
 [![Python Version](https://img.shields.io/badge/Python-3.10%20%7C%203.11%20%7C%203.12-3776AB.svg?logo=python)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.0%2B-EE4C2C.svg?logo=pytorch)](https://pytorch.org/)
-[![React 18](https://img.shields.io/badge/React-18%2F19-61DAFB.svg?logo=react)](https://react.dev/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.0%2B-3178C6.svg?logo=typescript)](https://www.typescriptlang.org/)
+[![React 19](https://img.shields.io/badge/React-19-61DAFB.svg?logo=react)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-7.0-3178C6.svg?logo=typescript)](https://www.typescriptlang.org/)
 [![Tailwind CSS](https://img.shields.io/badge/TailwindCSS-v4-38B2AC.svg?logo=tailwind-css)](https://tailwindcss.com/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
 [![Disaster Recall](https://img.shields.io/badge/Disaster%20Recall-98.3%25-success.svg)](#7-leave-one-season-out-loso-validation)
 [![ROC-AUC](https://img.shields.io/badge/ROC--AUC-0.987-blue.svg)](#7-leave-one-season-out-loso-validation)
 
-[**Live GitHub Pages Dashboard**](https://usmanssait.github.io/ElninoPBLProject/) • [**Full Technical Report (DOCX)**](./FULL_PROJECT_DOCUMENTATION.docx) • [**Hugging Face Hub**](https://huggingface.co/datasets/UsmanSait/elnino-crop-failure-pbl) • [**Documentation Hub**](./docs/PROJECT_CHAT_ARCHIVE.md)
+**[🌐 Live Dashboard](https://usmanssait.github.io/ElninoPBLProject/)** • **[📄 Technical Report (MD)](./FULL_PROJECT_DOCUMENTATION.md)** • **[📘 Technical Report (DOCX)](./FULL_PROJECT_DOCUMENTATION.docx)** • **[🤗 Hugging Face Hub](https://huggingface.co/datasets/UsmanSait/elnino-crop-failure-pbl)** • **[🗂️ Chat Archive](./docs/PROJECT_CHAT_ARCHIVE.md)**
 
 </div>
 
@@ -65,28 +66,28 @@ dataset_info:
 
 ## 🌟 Interactive System Showcase
 
-<div align="center">
-  <img src="art/Screenshot%202026-10-21%20033114.png" alt="Live React GIS Dashboard with Satellite Terrain" width="95%" />
-  <p><em>Figure 1: React 18 GIS dashboard featuring the dual-resolution Earth Engine satellite terrain basemap, 36-district failure risk choropleth, summary KPIs, and synchronized crop selector.</em></p>
-</div>
+| Light Mode (Harmonized Botanical Sage) | Dark Mode (Obsidian & Emerald) |
+| :---: | :---: |
+| <img src="public/images/dashboard_preview_light.png" alt="Maharashtra Kharif Crop Failure Dashboard — Light Mode" width="100%" /> | <img src="public/images/dashboard_preview_dark.png" alt="Maharashtra Kharif Crop Failure Dashboard — Dark Mode" width="100%" /> |
+| *Figure 1a: Light Mode GIS dashboard with georeferenced 4K DEM shaded relief, 36-district choropleth, KPI summary cards, and District Insights panel.* | *Figure 1b: Dark Mode GIS dashboard with matching dark DEM relief basemap, emerald `#22C55E` accents, and synchronized crop/year controls.* |
 
 ---
 
-## 📑 Table of Contents
-- [1. Executive Summary & Problem Statement](#1-executive-summary--problem-statement)
-- [2. End-to-End System Architecture](#2-end-to-end-system-architecture)
-- [3. Multi-Source Data Ingestion & Provenance](#3-multi-source-data-ingestion--provenance)
-- [4. Agricultural Ground Truth & PMFBY Olympic Baseline](#4-agricultural-ground-truth--pmfby-olympic-baseline)
-- [5. Spatiotemporal CNN–LSTM Neural Network](#5-spatiotemporal-cnn-lstm-neural-network)
-- [6. Crop Conditioning & Cropland Proxy Disclosure](#6-crop-conditioning--cropland-proxy-disclosure)
-- [7. Leave-One-Season-Out (LOSO) Validation](#7-leave-one-season-out-loso-validation)
-- [8. Dual-Resolution Earth Engine Geospatial Basemap Engine](#8-dual-resolution-earth-engine-geospatial-basemap-engine)
-- [9. Frontend Decision-Support Dashboard & Visual Gallery](#9-frontend-decision-support-dashboard--visual-gallery)
-- [10. Future Climate Shock Simulator & Policy Implications](#10-future-climate-shock-simulator--policy-implications)
-- [11. Hugging Face Hub Dataset & Model Repository](#11-hugging-face-hub-dataset--model-repository)
-- [12. Quickstart & Local Reproduction](#12-quickstart--local-reproduction)
-- [13. Repository Structure & Code Inventory](#13-repository-structure--code-inventory)
-- [14. Academic Citation & Acknowledgments](#14-academic-citation--acknowledgments)
+## 📑 Quick Navigation
+1. [Executive Summary & Problem Statement](#1-executive-summary--problem-statement)
+2. [End-to-End System Architecture](#2-end-to-end-system-architecture)
+3. [Multi-Source Data Ingestion & Provenance](#3-multi-source-data-ingestion--provenance)
+4. [Agricultural Ground Truth & PMFBY Olympic Baseline](#4-agricultural-ground-truth--pmfby-olympic-baseline)
+5. [Spatiotemporal CNN–LSTM Neural Network](#5-spatiotemporal-cnnlstm-neural-network)
+6. [Crop Conditioning & Cropland Proxy Disclosure](#6-crop-conditioning--cropland-proxy-disclosure)
+7. [Leave-One-Season-Out (LOSO) Validation](#7-leave-one-season-out-loso-validation)
+8. [Dual-Resolution Cartographic DEM Relief Basemap](#8-dual-resolution-cartographic-dem-relief-basemap)
+9. [Frontend Decision-Support Dashboard & Visual Gallery](#9-frontend-decision-support-dashboard--visual-gallery)
+10. [Future Climate Shock Simulator & Policy Implications](#10-future-climate-shock-simulator--policy-implications)
+11. [Hugging Face Hub Dataset & Model Repository](#11-hugging-face-hub-dataset--model-repository)
+12. [Quickstart & Local Reproduction](#12-quickstart--local-reproduction)
+13. [Repository Structure & Code Inventory](#13-repository-structure--code-inventory)
+14. [Academic Citation & Acknowledgments](#14-academic-citation--acknowledgments)
 
 ---
 
@@ -104,10 +105,10 @@ This project introduces an operational **Spatiotemporal 2D-CNN + BiLSTM deep lea
 1. **Multi-Spectral Satellite Imagery (Sentinel-2 L2A):** 8 spectral channels across 6 fortnightly Kharif observation windows (T1 to T6).
 2. **Meteorological & Teleconnection Forcing:** Gridded daily IMD precipitation, rainfall departures, and NOAA CPC Oceanic Niño Index (ONI) SST anomalies.
 3. **Agronomic Ground Truth:** Automated computation of the official **PMFBY 5-year rolling Olympic baseline** over 58 continuous seasons (1966–2023), defining failure as a **$\ge 15\%$ yield deficit**.
-4. **Interactive GIS Decision Dashboard:** A React 18 + Vite dashboard featuring a dual-resolution Earth Engine satellite terrain basemap and climate scenario simulator.
+4. **Interactive GIS Decision Dashboard:** A React 19 + Vite 8 dashboard featuring a georeferenced dual-resolution 4K DEM + biome shaded relief basemap (Light & Dark modes) and climate scenario simulator.
 
 <div align="center">
-  <img src="art/draw.jpeg" alt="Original Conceptualization Blueprint" width="65%" />
+  <img src="art/Planning.jpeg" alt="Original Conceptualization Blueprint" width="65%" />
   <p><em>Figure 2: Original engineering conceptualization and data flow blueprint sketched during project architecture design.</em></p>
 </div>
 
@@ -167,8 +168,8 @@ flowchart TD
 ```
 
 <div align="center">
-  <img src="art/implementation.jpeg" alt="System Implementation Blueprint" width="75%" />
-  <p><em>Figure 4: Detailed engineering implementation schematic showing data boundaries, normalization modules, and dashboard state management.</em></p>
+  <img src="art/Frontend.jpeg" alt="System Implementation Blueprint" width="75%" />
+  <p><em>Figure 4: Frontend layout and engineering implementation schematic showing data boundaries and dashboard structure.</em></p>
 </div>
 
 ---
@@ -321,55 +322,47 @@ To prevent temporal data leakage and test out-of-season generalization, the mode
 
 ---
 
-## 8. Dual-Resolution Earth Engine Geospatial Basemap Engine
+## 8. Dual-Resolution Cartographic DEM Relief Basemap
 
-Standard geospatial GIS setups suffer from coastal "stepping dropouts" because land-only Digital Elevation Models (such as Copernicus DEM GLO-30) abruptly end at the coastline, producing jarring black margins in oceanic waters.
+To eliminate coastline artifacts and ensure crisp topographic detail across both Light and Dark modes, the dashboard uses a deterministic, georeferenced dual-resolution shaded-relief basemap generated by [`scripts/generate_cartographic_relief_maps.py`](./scripts/generate_cartographic_relief_maps.py):
+1. **Subcontinental Wide Layer (`3840×2976`, `[62°E–92°E, 8°N–30°N]`):** SRTM + ETOPO1 Terrarium DEM combined with smoothed biome shading (`maharashtra_relief_day.webp` and `maharashtra_relief_dark.webp`), projected to SVG viewBox `(0, 0, 860, 713)` at `x = -1091.8, y = -859.9, width = 3089.8, height = 2394.6`.
+2. **High-DPI Maharashtra Core (`4096×3160`, `[70°E–83°E, 14°N–23.5°N]`):** Feathered RGBA detail layer (`maharashtra_relief_core_day.webp` and `maharashtra_relief_core_dark.webp`) aligned to `0.00 px` against `Maharashtra.Districts.geojson` with 100% Light/Dark terrain feature parity.
 
-We solved this via a three-stage compositing engine:
-1. **Google Earth Engine MODIS Export (`scripts/extract_sentinel2_cropland.js` & `export_satellite_terrain_background.js`):** Composited NASA MODIS 8-day surface reflectance (MOD09A1 500m) across a broad subcontinental bounding box `[62.0°E, 8.0°N, 92.0°E, 30.0°N]`. Because MODIS images ocean and land in a continuous grid, it never terminates at the coast.
-2. **Python Dual-Resolution Blending (`scripts/combine_wide_satellite_terrain.py`):** Blended the 500m MODIS canvas with the high-resolution Maharashtra core (10m Sentinel-2 + Copernicus DEM) using a 20-pixel Gaussian-blurred alpha transition mask and color-ratio balancing.
-3. **SVG Affine Coordinate Mapping:** Projected the combined raster to the React SVG viewBox `(0, 0, 860, 713)` with exact offsets: `x = -1091.8 px, y = -859.9 px, width = 3089.8 px, height = 2394.6 px`.
+| Light Mode DEM Relief | Dark Mode DEM Relief |
+| :---: | :---: |
+| <img src="public/images/maharashtra_relief_day.webp" alt="Light Mode Cartographic DEM Relief Map" width="100%" /> | <img src="public/images/maharashtra_relief_dark.webp" alt="Dark Mode Cartographic DEM Relief Map" width="100%" /> |
+| *Figure 8a: Daylight cartographic DEM + biome shaded relief basemap.* | *Figure 8b: Dark-mode cartographic DEM + biome shaded relief basemap.* |
 
 <div align="center">
   <img src="art/Earth%20engine.png" alt="Google Earth Engine Extraction Pipeline" width="85%" />
-  <p><em>Figure 8: Google Earth Engine JavaScript code editor running the automated satellite extraction pipeline and task queue.</em></p>
-</div>
-
-<div align="center">
-  <img src="art/Western%20India%20Satellite%20Terrain%20Map.png" alt="Western India Satellite Terrain Reference Map" width="85%" />
-  <p><em>Figure 9: Regional Western India satellite terrain reference map covering the Arabian Sea, Western Ghats, and the Deccan Plateau.</em></p>
+  <p><em>Figure 9: Google Earth Engine JavaScript code editor running the automated Sentinel-2 patch extraction pipeline.</em></p>
 </div>
 
 ---
 
 ## 9. Frontend Decision-Support Dashboard & Visual Gallery
 
-Built with **React 18, Vite, TypeScript, and TailwindCSS**, the dashboard loads precomputed model inferences in the browser for responsive filtering:
+Built with **React 19, Vite 8, TypeScript, and Tailwind CSS v4**, the dashboard loads precomputed model inferences in the browser for responsive filtering:
 
 ### Key Frontend Architecture & GIS Capabilities
-* **Translucent Choropleth Overlay**: Uses semi-transparent district fills (`fillOpacity: 0.35–0.38`), allowing underlying Sentinel-2 and Copernicus DEM elevation topography, river courses, and Western Ghats relief to remain visible.
-* **Dark & Light Themes**: Toggle between dark and light themes across all dashboard views.
-* **Dynamic Typography & Pill Badges**: District labels scale inversely with zoom level to maintain readability, paired with floating pill badges for hovered and selected districts.
-* **Pan Boundary Clamping**: Bounding constraints prevent users from dragging or zooming the Maharashtra basemap out of the viewport.
+* **Translucent Choropleth Overlay**: Uses semi-transparent district fills (`fillOpacity: 0.35–0.38`) with subtle visible no-data borders and light state perimeter shadowing so underlying Western Ghats and Deccan relief remains legible.
+* **Harmonized Light & Dark Themes**: Full theme parity across all dashboard views—3-tier botanical sage Light Mode with `#15803D` emerald accents and Obsidian & Emerald Dark Mode.
+* **Dynamic Typography & Pill Badges**: District labels scale inversely with zoom level, paired with floating pill badges for hovered and selected districts.
+* **Zoom-Aware Pan Clamping**: Allows smooth panning to outer districts at up to `5.0x` zoom while keeping basemap edges bounded at `0.75x`.
 * **Fixed Navigation & Accessible Dropdowns**: Fixed sidebar navigation paired with custom accessible dropdown select components.
 
 ### Visual Feature Showcase
 
 | KPI Summary & Rainfall-Yield Analytics | Interactive District Risk Map |
 | :---: | :---: |
-| <img src="art/Screenshot%202026-10-21%20020442.png" alt="KPI Cards and Dual-Axis Chart" width="100%" /> | <img src="art/Screenshot%202026-10-21%20014803.png" alt="Interactive District Tooltip" width="100%" /> |
-| *Figure 10: 6 KPI summary cards, dual-axis rainfall-yield trends, and historical drought markers.* | *Figure 11: District risk hover readout and choropleth overlay.* |
+| <img src="public/images/analytics_preview.png" alt="KPI Cards and Dual-Axis Chart" width="100%" /> | <img src="art/Screenshot%202026-10-21%20014803.png" alt="Interactive District Tooltip" width="100%" /> |
+| *Figure 10: Historical rainfall-yield analytics and seasonal climate indicators.* | *Figure 11: District risk hover readout and choropleth overlay.* |
 
 ---
 
 ## 10. Future Climate Shock Simulator & Policy Implications
 
-The **Future El Niño Scenario Simulator** (`FutureElNinoPage.tsx`) transitions the platform into a forward-looking policy instrument, allowing users to inject synthetic Pacific sea-surface temperature warming shocks (+0.5°C to +2.5°C Niño 3.4 anomalies) and evaluate crop-specific failure probabilities:
-
-<div align="center">
-  <img src="art/Screenshot%202026-10-21%20020537.png" alt="Future El Niño Simulator" width="85%" />
-  <p><em>Figure 12: Future El Niño climate scenario simulation interface modeling failure probabilities under synthetic SST warming.</em></p>
-</div>
+The **Future El Niño Scenario Simulator** (`src/pages/FutureElNinoPage.tsx`) transitions the platform into a forward-looking policy instrument, allowing users to inject synthetic Pacific sea-surface temperature warming shocks (+0.5°C to +2.5°C Niño 3.4 anomalies) and evaluate crop-specific failure probabilities across Maharashtra's agro-climatic zones.
 
 ### Agronomic Policy Recommendations
 1. **Rice (Konkan & Eastern Vidarbha):** Highest sensitivity to dry spells during tillering. A 20% rainfall deficit during July triggers over 85% crop failure probability. *Policy Action: Mandate early nursery sowing and promote Alternate Wetting and Drying (AWD).*
@@ -441,10 +434,10 @@ npm run dev
 python CNN_LSTM_Training/CropFailureProject/train_all_kharif_crops_cnn_lstm.py
 ```
 
-### 3. Re-generate Dual-Resolution Satellite Basemap
+### 3. Re-generate Dual-Resolution DEM Relief Basemaps
 ```bash
-# Blend regional MODIS 500m canvas with high-res Maharashtra core
-python scripts/combine_wide_satellite_terrain.py -i data/regional_seamless_satellite_terrain_500m.tif
+# Generate Light and Dark 4K georeferenced DEM + biome relief WebP layers
+python scripts/generate_cartographic_relief_maps.py
 ```
 
 ### 4. Build Full Word (.docx) Technical Report
@@ -470,17 +463,25 @@ ElninoPBLProject/
 ├── README.md                               # Unified GitHub & Hugging Face Dataset Card
 ├── hf_sync.py                              # Hugging Face Hub synchronizer
 ├── sync_chat.py                            # Dialogue archive synchronizer
-├── package.json                            # React 18, Vite, TypeScript, Tailwind dependencies
+├── package.json                            # React 19, Vite 8, TypeScript, Tailwind v4 dependencies
 │
 ├── src/                                    # Frontend Application Source
 │   ├── components/
-│   │   ├── DistrictChoropleth.tsx          # Interactive SVG choropleth map & terrain alignment
-│   │   ├── RainfallYieldChart.tsx          # Synchronized dual-axis chart with drought markers
-│   │   ├── DistrictDetailPanel.tsx         # Side panel for district climate and yield details
+│   │   ├── map/DistrictChoropleth.tsx      # Interactive SVG choropleth map & terrain alignment
+│   │   ├── charts/RainfallYieldChart.tsx   # Synchronized dual-axis chart with drought markers
+│   │   ├── panels/DistrictDetailPanel.tsx  # Side panel for district climate and yield details
 │   │   └── Sidebar.tsx                     # Navigation system with collapsible categories
 │   ├── context/
 │   │   └── DashboardContext.tsx            # Global state (year, crop, district, 320 predictions)
-│   └── pages/                              # Overview, Risk Map, Model Evaluation, Future El Niño
+│   └── pages/                              # Home, Overview, Risk Map, Model Evaluation, Future El Niño
+│
+├── public/images/                          # Dashboard Previews & Dual-Res DEM Relief WebPs
+│   ├── dashboard_preview_light.png         # Harmonized Light Mode overview preview
+│   ├── dashboard_preview_dark.png          # Obsidian & Emerald Dark Mode overview preview
+│   ├── maharashtra_relief_day.webp         # 4K daylight wide relief basemap
+│   ├── maharashtra_relief_dark.webp        # 4K dark-mode wide relief basemap
+│   ├── maharashtra_relief_core_day.webp    # High-DPI daylight Maharashtra core
+│   └── maharashtra_relief_core_dark.webp   # High-DPI dark-mode Maharashtra core
 │
 ├── CNN_LSTM_Training/                      # Deep Learning & Evaluation Engine
 │   └── CropFailureProject/
@@ -495,16 +496,15 @@ ElninoPBLProject/
 │   └── crop_failure_predictions.csv        # Precomputed inferences for dashboard serving
 │
 ├── scripts/                                # Geospatial & Document Generators
-│   ├── build_word_documentation.py         # Word .docx generator with 14 visual figures
-│   ├── combine_wide_satellite_terrain.py   # Dual-resolution satellite terrain blender
+│   ├── generate_cartographic_relief_maps.py # Georeferenced 4K DEM + biome relief generator
+│   ├── build_word_documentation.py         # Word .docx generator
 │   └── extract_sentinel2_cropland.js       # Google Earth Engine patch export script
 │
-├── art/                                    # High-Resolution Visual Assets & Screenshots (14 files)
-│   ├── Screenshot 2026-10-21 033114.png    # Live React dashboard screenshot
-│   ├── Western India Satellite Terrain Map.png # Regional terrain reference
+├── art/                                    # Project Planning, GEE & Reference Visuals
+│   ├── Planning.jpeg                       # Conceptual architectural blueprint
+│   ├── Frontend.jpeg                       # Frontend implementation schematic
 │   ├── Earth engine.png                    # GEE Code Editor & task queue screenshot
-│   ├── draw.jpeg                           # Conceptual architectural blueprint
-│   └── implementation.jpeg                 # System implementation schematic
+│   └── Sattelite.png                       # Sentinel-2 multi-spectral composition
 │
 └── docs/
     ├── images/                             # Architectural vector diagrams
