@@ -62,6 +62,10 @@ dataset_info:
 
 </div>
 
+> [!IMPORTANT]
+> **Looking for the full datasets, Sentinel-2 rasters, and trained model files?**
+> Because GitHub restricts files larger than 100 MB, please download the complete project archive (including the 3.14 GB classification raster, Sentinel-2 GeoTIFF patches, and PyTorch checkpoints) from **[Hugging Face Hub — `UsmanSait/elnino-crop-failure-pbl`](https://huggingface.co/datasets/UsmanSait/elnino-crop-failure-pbl)** (see [Section 11](#11-hugging-face-hub-dataset--model-repository) for Python & Git LFS download commands).
+
 ---
 
 ## 🌟 Interactive System Showcase
